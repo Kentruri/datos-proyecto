@@ -1,0 +1,202 @@
+table 'Fact Ventas Internet'
+	lineageTag: ec259633-9591-4026-9f13-0adde3de2cad
+
+	column VentaKey
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 1b91712b-1578-44e8-97d7-400ff30a107e
+		summarizeBy: none
+		sourceColumn: venta_key
+
+	column OrdenNumero
+		dataType: string
+		lineageTag: a014c944-0b8c-417e-9fe0-6355f995d6e1
+		summarizeBy: none
+		sourceColumn: orden_numero
+
+	column Linea
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d128f24d-f21b-469f-9ace-d426541089d9
+		summarizeBy: none
+		sourceColumn: linea
+
+	column Revision
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c0bb4f6a-6189-4e44-a8c7-e7e29465586d
+		summarizeBy: none
+		sourceColumn: revision
+
+	column FechaOrdenKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5ed683dd-ab42-4cd7-95dd-6733148bd28a
+		summarizeBy: none
+		sourceColumn: fecha_orden_key
+
+	column FechaVencimientoKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d85e126e-73a5-4e59-8757-7f03575708ce
+		summarizeBy: none
+		sourceColumn: fecha_vencimiento_key
+
+	column FechaEnvioKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 52dcf8f7-3923-4b62-a482-4ad0b03742c1
+		summarizeBy: none
+		sourceColumn: fecha_envio_key
+
+	column ProductoKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ee4ebfd4-1883-4527-985f-7d8709c65b41
+		summarizeBy: none
+		sourceColumn: producto_key
+
+	column ClienteKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 24324d3d-90d7-4ec0-aa87-0c52ba62149b
+		summarizeBy: none
+		sourceColumn: cliente_key
+
+	column TerritorioKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f6e29ddb-2397-4b5f-bfa6-909ff9ba4ece
+		summarizeBy: none
+		sourceColumn: territorio_key
+
+	column PromocionKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: de7ded33-4413-41d8-a474-d331cef05428
+		summarizeBy: none
+		sourceColumn: promocion_key
+
+	column MonedaKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a27855f7-1762-46a5-a776-c6e3e595d073
+		summarizeBy: none
+		sourceColumn: moneda_key
+
+	column Cantidad
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 4801b493-2d8c-44f1-90f5-3edb88089c76
+		summarizeBy: none
+		sourceColumn: cantidad
+
+	column PrecioUnitario
+		dataType: decimal
+		formatString: "$"#,##0.00
+		lineageTag: 641c9ac1-d884-474a-b952-e495996dff0a
+		summarizeBy: none
+		sourceColumn: precio_unitario
+
+	column DescuentoUnitario
+		dataType: decimal
+		isHidden
+		formatString: 0.0000
+		lineageTag: f3ce9b24-a57e-4cfb-8973-0337476f90ca
+		summarizeBy: none
+		sourceColumn: descuento_unitario
+
+	column MontoBruto
+		dataType: decimal
+		isHidden
+		formatString: "$"#,##0.00
+		lineageTag: 706ab0d7-9459-4f89-a1ab-7834ba5b1269
+		summarizeBy: none
+		sourceColumn: monto_bruto
+
+	column DescuentoTotal
+		dataType: decimal
+		formatString: "$"#,##0.00
+		lineageTag: 65614d9b-a815-4c32-a12e-9f5eeaa9f0d7
+		summarizeBy: none
+		sourceColumn: descuento_total
+
+	column VentaNeta
+		dataType: decimal
+		formatString: "$"#,##0.00
+		lineageTag: d13aa226-b6df-48fe-bb47-abde94bbfcff
+		summarizeBy: none
+		sourceColumn: venta_neta
+
+	column CostoUnitario
+		dataType: decimal
+		isHidden
+		formatString: "$"#,##0.00
+		lineageTag: 88613bbd-2141-4bd0-8aca-e805f88134ed
+		summarizeBy: none
+		sourceColumn: costo_unitario
+
+	column CostoTotal
+		dataType: decimal
+		formatString: "$"#,##0.00
+		lineageTag: 02e48cfb-bdf5-49ff-92c7-d056a1caa7d2
+		summarizeBy: none
+		sourceColumn: costo_total
+
+	column Impuesto
+		dataType: decimal
+		isHidden
+		formatString: "$"#,##0.00
+		lineageTag: 397fbdf0-b8a1-474e-a286-76408453509a
+		summarizeBy: none
+		sourceColumn: impuesto
+
+	column Flete
+		dataType: decimal
+		isHidden
+		formatString: "$"#,##0.00
+		lineageTag: bb233de8-e5b9-48c4-a226-3aa2acd3f222
+		summarizeBy: none
+		sourceColumn: flete
+
+	column TotalLinea
+		dataType: decimal
+		isHidden
+		formatString: "$"#,##0.00
+		lineageTag: 6801394c-ef03-4b7f-ab27-8b5e71de0d0c
+		summarizeBy: none
+		sourceColumn: total_linea
+
+	column CarrierTrackingNumber
+		dataType: string
+		isHidden
+		lineageTag: 825b24e3-5f3c-4df7-b818-49f058b1b476
+		summarizeBy: none
+		sourceColumn: carrier_tracking_number
+
+	partition 'Fact Ventas Internet' = m
+		mode: directQuery
+		source =
+				let
+					Origen = PostgreSQL.Database(ServidorPostgres, BaseDatosPostgres),
+					dm = Origen{[Schema="dm",Item="fact_ventas_internet"]}[Data],
+					sel = Table.SelectColumns(dm, {"venta_key", "orden_numero", "linea", "revision", "fecha_orden_key", "fecha_vencimiento_key", "fecha_envio_key", "producto_key", "cliente_key", "territorio_key", "promocion_key", "moneda_key", "cantidad", "precio_unitario", "descuento_unitario", "monto_bruto", "descuento_total", "venta_neta", "costo_unitario", "costo_total", "impuesto", "flete", "total_linea", "carrier_tracking_number"})
+				in
+					sel
+
+		annotation PBI_ResultType = Table
+
+		annotation PBI_NavigationStepName = Navigation
+

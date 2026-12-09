@@ -1,0 +1,91 @@
+table 'Dim Territorio'
+	lineageTag: 784adfc0-5c62-4e56-a3f5-5ee751b73293
+
+	measure Territorios = DISTINCTCOUNT('Dim Territorio'[TerritorioID])
+		formatString: #,##0
+		lineageTag: 426e992a-d2db-4d45-8ea7-5c4c5dbc12ed
+
+	column TerritorioKey
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 329e3cb9-4cd1-4010-9f03-e7b99bb0cce8
+		summarizeBy: none
+		sourceColumn: territorio_key
+
+	column TerritorioID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 27822ad7-b1f0-40e8-886c-655412df9976
+		summarizeBy: none
+		sourceColumn: territory_id
+
+	column Territorio
+		dataType: string
+		lineageTag: ce21dd4d-6b48-40ab-98f1-2f0b0a17a253
+		summarizeBy: none
+		sourceColumn: territorio_nombre
+
+	column CodigoPais
+		dataType: string
+		lineageTag: e70f6f04-169f-4f43-8141-e6635d902b9a
+		summarizeBy: none
+		sourceColumn: codigo_pais
+
+	column Pais
+		dataType: string
+		lineageTag: d5372ff3-35da-40ba-a996-3c7dad4748d7
+		summarizeBy: none
+		sourceColumn: pais
+
+	column Grupo
+		dataType: string
+		lineageTag: 4123d510-7eb3-4138-a8a8-654d87310d48
+		summarizeBy: none
+		sourceColumn: grupo
+
+	column VentasYTD
+		dataType: decimal
+		formatString: "$"#,##0
+		lineageTag: 7e247b48-6a93-4d05-8c52-c4b747fc06ff
+		summarizeBy: none
+		sourceColumn: ventas_ytd
+
+	column VentasAnioAnterior
+		dataType: decimal
+		formatString: "$"#,##0
+		lineageTag: 739fc34c-0c17-4753-a524-eaf213d52fc0
+		summarizeBy: none
+		sourceColumn: ventas_anio_anterior
+
+	column CostoYTD
+		dataType: decimal
+		formatString: "$"#,##0
+		lineageTag: cbaf5e1c-879e-447b-86f9-cc2444d8779d
+		summarizeBy: none
+		sourceColumn: costo_ytd
+
+	column CostoAnioAnterior
+		dataType: decimal
+		formatString: "$"#,##0
+		lineageTag: 57a65523-bbb6-4cef-8beb-eda1ec73795d
+		summarizeBy: none
+		sourceColumn: costo_anio_anterior
+
+	partition 'Dim Territorio' = m
+		mode: directQuery
+		source =
+				let
+					Origen = PostgreSQL.Database(ServidorPostgres, BaseDatosPostgres),
+					dm = Origen{[Schema="dm",Item="dim_territorio"]}[Data],
+					sel = Table.SelectColumns(dm, {"territorio_key", "territory_id", "nombre", "codigo_pais", "pais", "grupo", "ventas_ytd", "ventas_anio_anterior", "costo_ytd", "costo_anio_anterior"}),
+					ren = Table.RenameColumns(sel, { {"nombre", "territorio_nombre"} })
+				in
+					ren
+
+		annotation PBI_ResultType = Table
+
+		annotation PBI_NavigationStepName = Navigation
+

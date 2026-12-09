@@ -1,0 +1,80 @@
+relationship 1b4a98ae-a392-4117-add1-3ea9576f8f38
+	fromColumn: 'Fact Ventas Internet'.FechaOrdenKey
+	toColumn: 'Dim Fecha'.FechaKey
+
+relationship 15936cbe-390f-4c25-9bfe-74c8730c33da
+	isActive: false
+	fromColumn: 'Fact Ventas Internet'.FechaVencimientoKey
+	toColumn: 'Dim Fecha'.FechaKey
+
+relationship db661961-4ccd-4f97-a89e-4e27f216183c
+	isActive: false
+	fromColumn: 'Fact Ventas Internet'.FechaEnvioKey
+	toColumn: 'Dim Fecha'.FechaKey
+
+relationship e0cc85ab-29be-4967-9420-f87f6d0df4da
+	fromColumn: 'Fact Ventas Reseller'.FechaOrdenKey
+	toColumn: 'Dim Fecha'.FechaKey
+
+relationship 076d614a-b5b8-4548-bfa9-0d0886f5aab9
+	isActive: false
+	fromColumn: 'Fact Ventas Reseller'.FechaVencimientoKey
+	toColumn: 'Dim Fecha'.FechaKey
+
+relationship 1abbd33b-5acf-4e6e-8da7-2bd7d9884bdf
+	isActive: false
+	fromColumn: 'Fact Ventas Reseller'.FechaEnvioKey
+	toColumn: 'Dim Fecha'.FechaKey
+
+relationship c413c1cd-8b0b-439c-b85a-f82ce13470df
+	fromColumn: 'Fact Ventas Internet'.ProductoKey
+	toColumn: 'Dim Producto'.ProductoKey
+
+relationship f83f957b-6ebb-4759-8052-3b57a27631fd
+	fromColumn: 'Fact Ventas Reseller'.ProductoKey
+	toColumn: 'Dim Producto'.ProductoKey
+
+relationship 03b2448b-31cf-473d-8902-985abb162c26
+	fromColumn: 'Fact Ventas Internet'.ClienteKey
+	toColumn: 'Dim Cliente'.ClienteKey
+
+relationship ad2efb23-e74c-4877-b966-f34795168ece
+	fromColumn: 'Fact Ventas Reseller'.ResellerKey
+	toColumn: 'Dim Reseller'.ResellerKey
+
+relationship 79ec91f5-65e0-48a2-b9c6-a239e79180b9
+	fromColumn: 'Fact Ventas Reseller'.EmpleadoKey
+	toColumn: 'Dim Empleado'.EmpleadoKey
+
+relationship 4fd0d62d-a0b1-4c03-a075-a01d59a5d712
+	fromColumn: 'Fact Ventas Internet'.TerritorioKey
+	toColumn: 'Dim Territorio'.TerritorioKey
+
+relationship c4a9dc0a-598d-45cb-a709-a944ff4b8484
+	fromColumn: 'Fact Ventas Reseller'.TerritorioKey
+	toColumn: 'Dim Territorio'.TerritorioKey
+
+relationship ef6ec64e-f012-47c4-9eca-61355205290d
+	fromColumn: 'Fact Ventas Internet'.PromocionKey
+	toColumn: 'Dim Promocion'.PromocionKey
+
+relationship 82a710ab-8069-42cf-8049-6765f8a8ad41
+	fromColumn: 'Fact Ventas Reseller'.PromocionKey
+	toColumn: 'Dim Promocion'.PromocionKey
+
+relationship ab6d154c-a098-43d0-920f-4095672c4368
+	fromColumn: 'Fact Ventas Internet'.MonedaKey
+	toColumn: 'Dim Moneda'.MonedaKey
+
+relationship abfc9673-f45b-48cd-80df-ab85e79932cb
+	fromColumn: 'Fact Ventas Reseller'.MonedaKey
+	toColumn: 'Dim Moneda'.MonedaKey
+
+relationship b84768f3-ffc0-4159-89d0-176549715607
+	fromColumn: 'Fact Internet Motivos'.VentaKey
+	toColumn: 'Fact Ventas Internet'.VentaKey
+
+relationship f516f4fd-81e4-41f0-be15-5f5a95031f41
+	fromColumn: 'Fact Internet Motivos'.MotivoKey
+	toColumn: 'Dim Motivo'.MotivoKey
+

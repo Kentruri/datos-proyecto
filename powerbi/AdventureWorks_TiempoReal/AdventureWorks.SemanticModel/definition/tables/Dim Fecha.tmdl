@@ -1,0 +1,126 @@
+table 'Dim Fecha'
+	lineageTag: c456ed53-e1b5-49e7-874a-f9caba2b5eb3
+	dataCategory: Time
+
+	column FechaKey
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 96f43ab4-b866-498c-811f-471e29823d74
+		summarizeBy: none
+		sourceColumn: fecha_key
+
+	column Fecha
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: f7bb8e8c-c968-45e8-b6c6-45a54ac3eed3
+		summarizeBy: none
+		sourceColumn: fecha
+
+	column Anio
+		dataType: int64
+		formatString: 0
+		lineageTag: 783951a3-baec-4888-8f20-e13ffa03c382
+		summarizeBy: none
+		sourceColumn: anio
+
+	column Trimestre
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ae93571-6213-48e0-a2a6-3929b5fc8b6c
+		summarizeBy: none
+		sourceColumn: trimestre
+
+	column Mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 2676a202-715d-49be-8efb-bda886ba18b5
+		summarizeBy: none
+		sourceColumn: mes
+
+	column NombreMes
+		dataType: string
+		lineageTag: d529ebdc-fe6f-4f83-ac68-90eedbc2a014
+		summarizeBy: none
+		sourceColumn: nombre_mes
+		sortByColumn: Mes
+
+	column Dia
+		dataType: int64
+		formatString: 0
+		lineageTag: ceea149b-0b8d-4e95-b7a0-967c6c2c5693
+		summarizeBy: none
+		sourceColumn: dia
+
+	column DiaSemana
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ee279fed-ca92-4261-b5c3-82b9b3cd9c4b
+		summarizeBy: none
+		sourceColumn: dia_semana
+
+	column NombreDia
+		dataType: string
+		lineageTag: b5bcc9b0-ced2-442c-8d00-c8196737ea5c
+		summarizeBy: none
+		sourceColumn: nombre_dia
+
+	column SemanaAnio
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b8866b4b-2bef-42a9-8e26-ec2e4edab5ac
+		summarizeBy: none
+		sourceColumn: semana_anio
+
+	column EsFinSemana
+		dataType: boolean
+		isHidden
+		lineageTag: 380af382-71d2-4b2e-a034-fb432b939f2f
+		summarizeBy: none
+		sourceColumn: es_fin_semana
+
+	column AnioFiscal
+		dataType: int64
+		formatString: 0
+		lineageTag: 91eff037-df7a-4d69-812b-1d562b6676f1
+		summarizeBy: none
+		sourceColumn: anio_fiscal
+
+	column TrimestreFiscal
+		dataType: int64
+		formatString: 0
+		lineageTag: 7146ff54-55b4-49fb-ad1d-9ce7762a89fb
+		summarizeBy: none
+		sourceColumn: trimestre_fiscal
+
+	column EsAnioActual
+		dataType: boolean
+		isHidden
+		lineageTag: 70e48f54-d85e-41ad-a56e-4abe526e2006
+		summarizeBy: none
+		sourceColumn: es_anio_actual
+
+	column AnioMes
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 4f15b036-cda8-4658-8fde-470493a33856
+		summarizeBy: none
+		sourceColumn: anio_mes
+
+	partition 'Dim Fecha' = m
+		mode: directQuery
+		source =
+				let
+					Origen = PostgreSQL.Database(ServidorPostgres, BaseDatosPostgres),
+					dm = Origen{[Schema="dm",Item="dim_fecha"]}[Data],
+					sel = Table.SelectColumns(dm, {"fecha_key", "fecha", "anio", "trimestre", "mes", "nombre_mes", "dia", "dia_semana", "nombre_dia", "semana_anio", "es_fin_semana", "anio_fiscal", "trimestre_fiscal", "es_anio_actual", "anio_mes"})
+				in
+					sel
+
+		annotation PBI_ResultType = Table
+
+		annotation PBI_NavigationStepName = Navigation
+

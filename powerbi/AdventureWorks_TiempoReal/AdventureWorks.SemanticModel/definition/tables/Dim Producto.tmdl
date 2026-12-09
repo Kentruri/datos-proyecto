@@ -1,0 +1,156 @@
+table 'Dim Producto'
+	lineageTag: ead78bea-e609-44e5-a036-b6713a529631
+
+	measure Productos = DISTINCTCOUNT('Dim Producto'[ProductoID])
+		formatString: #,##0
+		lineageTag: 1575b6f0-2c3e-4f21-bedd-e14e596c054e
+
+	measure 'Versiones de producto' = COUNTROWS('Dim Producto')
+		formatString: #,##0
+		lineageTag: dfb31bbd-4b72-439b-ae4f-3bbc03f8f40b
+
+	column ProductoKey
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 728047ec-4566-48e2-ab3a-446c3bbf1c29
+		summarizeBy: none
+		sourceColumn: producto_key
+
+	column ProductoID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9a62bfcb-7419-4664-b510-b960a6743184
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column NumeroProducto
+		dataType: string
+		isHidden
+		lineageTag: 21c2b048-88ec-4f0d-9931-e1a396f22dbd
+		summarizeBy: none
+		sourceColumn: numero_producto
+
+	column Producto
+		dataType: string
+		lineageTag: 764b7f71-0e72-4c1f-b972-8c58001a2302
+		summarizeBy: none
+		sourceColumn: producto_nombre
+
+	column Color
+		dataType: string
+		lineageTag: dc361911-4e8c-46c5-a52e-4925e5f39915
+		summarizeBy: none
+		sourceColumn: color
+
+	column Talla
+		dataType: string
+		lineageTag: e7be94bf-a5b8-4130-be34-0e2767e233d9
+		summarizeBy: none
+		sourceColumn: talla
+
+	column Peso
+		dataType: decimal
+		formatString: 0.00
+		lineageTag: 162c74dc-f613-469a-9b84-a7a508af2368
+		summarizeBy: none
+		sourceColumn: peso
+
+	column CostoEstandar
+		dataType: decimal
+		formatString: "$"#,##0.00
+		lineageTag: 10d46fb3-56df-40c2-89f3-08deb1732971
+		summarizeBy: none
+		sourceColumn: costo_estandar
+
+	column PrecioLista
+		dataType: decimal
+		formatString: "$"#,##0.00
+		lineageTag: 5ee3686f-c4eb-427b-ab07-6014355887d0
+		summarizeBy: none
+		sourceColumn: precio_lista
+
+	column Subcategoria
+		dataType: string
+		lineageTag: 92be45f2-a3b1-4d07-9d7f-7657a5971d90
+		summarizeBy: none
+		sourceColumn: subcategoria
+
+	column Categoria
+		dataType: string
+		lineageTag: 5c178e7c-5340-40a7-8bb1-06d3909654ae
+		summarizeBy: none
+		sourceColumn: categoria
+
+	column Modelo
+		dataType: string
+		lineageTag: 8fd9997e-dbbb-48da-bf92-3c95455a353e
+		summarizeBy: none
+		sourceColumn: modelo
+
+	column Linea
+		dataType: string
+		lineageTag: eb1d280d-f48e-4370-ab1b-51f599354e49
+		summarizeBy: none
+		sourceColumn: linea
+
+	column Clase
+		dataType: string
+		lineageTag: 1bb27590-b925-48e3-a9e3-b1fa649857ae
+		summarizeBy: none
+		sourceColumn: clase
+
+	column Estilo
+		dataType: string
+		lineageTag: 0ba71263-2755-4701-ba44-9ef86c7226f2
+		summarizeBy: none
+		sourceColumn: estilo
+
+	column FechaInicio
+		dataType: dateTime
+		isHidden
+		formatString: dd/MM/yyyy
+		lineageTag: fc87917b-4c6e-464c-9ce3-905b400b3f0e
+		summarizeBy: none
+		sourceColumn: fecha_inicio
+
+	column FechaFin
+		dataType: dateTime
+		isHidden
+		formatString: dd/MM/yyyy
+		lineageTag: 08439d22-7350-493b-97d5-2f0429e82bed
+		summarizeBy: none
+		sourceColumn: fecha_fin
+
+	column EsActual
+		dataType: boolean
+		isHidden
+		lineageTag: d8a7da87-b5b3-419f-ae80-a0100048c662
+		summarizeBy: none
+		sourceColumn: es_actual
+
+	column Version
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f806ba76-de40-4eb7-a449-0f198be7db4d
+		summarizeBy: none
+		sourceColumn: version
+
+	partition 'Dim Producto' = m
+		mode: directQuery
+		source =
+				let
+					Origen = PostgreSQL.Database(ServidorPostgres, BaseDatosPostgres),
+					dm = Origen{[Schema="dm",Item="dim_producto"]}[Data],
+					sel = Table.SelectColumns(dm, {"producto_key", "product_id", "numero_producto", "nombre", "color", "talla", "peso", "costo_estandar", "precio_lista", "subcategoria", "categoria", "modelo", "linea", "clase", "estilo", "fecha_inicio", "fecha_fin", "es_actual", "version"}),
+					ren = Table.RenameColumns(sel, { {"nombre", "producto_nombre"} })
+				in
+					ren
+
+		annotation PBI_ResultType = Table
+
+		annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,10 @@
+expression ServidorPostgres = "localhost:5433" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: cbc4793f-fc32-4799-94db-dc8876289c02
+
+	annotation PBI_ResultType = Text
+
+expression BaseDatosPostgres = "adventureworks_dw" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 66273396-7046-4917-a9a7-f11627f67a72
+
+	annotation PBI_ResultType = Text
+

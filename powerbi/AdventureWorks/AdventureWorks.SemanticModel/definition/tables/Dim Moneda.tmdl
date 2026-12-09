@@ -1,0 +1,38 @@
+table 'Dim Moneda'
+	lineageTag: 0ec734e7-ca25-4573-b2f5-b5630da34c35
+
+	column MonedaKey
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: c788563c-1a4d-44f7-ad41-2363bff53e39
+		summarizeBy: none
+		sourceColumn: moneda_key
+
+	column Moneda
+		dataType: string
+		lineageTag: 4c8d9555-beb5-4fd9-9a95-48ed3f1ca10d
+		summarizeBy: none
+		sourceColumn: currency_code
+
+	column Nombre
+		dataType: string
+		lineageTag: 6ea42eb2-4c9a-464b-83f5-f396d17c10ae
+		summarizeBy: none
+		sourceColumn: nombre
+
+	partition 'Dim Moneda' = m
+		mode: import
+		source =
+				let
+					Origen = PostgreSQL.Database(ServidorPostgres, BaseDatosPostgres),
+					dm = Origen{[Schema="dm",Item="dim_moneda"]}[Data],
+					sel = Table.SelectColumns(dm, {"moneda_key", "currency_code", "nombre"})
+				in
+					sel
+
+		annotation PBI_ResultType = Table
+
+		annotation PBI_NavigationStepName = Navigation
+

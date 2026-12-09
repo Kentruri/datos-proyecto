@@ -1,0 +1,39 @@
+table 'Dim Motivo'
+	lineageTag: 099f8f88-755d-44b5-b240-861424e56279
+
+	column MotivoKey
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 9e27dda5-46ee-42fc-8882-1eeb0a380355
+		summarizeBy: none
+		sourceColumn: motivo_key
+
+	column Motivo
+		dataType: string
+		lineageTag: 74f9800a-e324-47ab-93f1-b0312b4476fe
+		summarizeBy: none
+		sourceColumn: motivo_nombre
+
+	column Tipo
+		dataType: string
+		lineageTag: 8ebee28a-2c46-4f00-8ed8-0c9df3f42ee6
+		summarizeBy: none
+		sourceColumn: tipo
+
+	partition 'Dim Motivo' = m
+		mode: directQuery
+		source =
+				let
+					Origen = PostgreSQL.Database(ServidorPostgres, BaseDatosPostgres),
+					dm = Origen{[Schema="dm",Item="dim_motivo"]}[Data],
+					sel = Table.SelectColumns(dm, {"motivo_key", "nombre", "tipo"}),
+					ren = Table.RenameColumns(sel, { {"nombre", "motivo_nombre"} })
+				in
+					ren
+
+		annotation PBI_ResultType = Table
+
+		annotation PBI_NavigationStepName = Navigation
+

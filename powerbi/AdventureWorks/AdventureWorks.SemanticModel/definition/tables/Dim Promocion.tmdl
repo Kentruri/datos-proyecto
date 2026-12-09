@@ -1,0 +1,87 @@
+table 'Dim Promocion'
+	lineageTag: 58eeff70-b815-43cc-b59b-a21c8faf960d
+
+	column PromocionKey
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 92fc2fec-32a1-45e8-9ddd-f12449524088
+		summarizeBy: none
+		sourceColumn: promocion_key
+
+	column SpecialOfferID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 96245356-ec2e-4863-8c7d-c7575756ed88
+		summarizeBy: none
+		sourceColumn: special_offer_id
+
+	column Promocion
+		dataType: string
+		lineageTag: 66d152d9-0954-4971-823e-6e939afffaa2
+		summarizeBy: none
+		sourceColumn: descripcion
+
+	column Tipo
+		dataType: string
+		lineageTag: 8c3190d1-4234-4db8-8926-cb8bf041c979
+		summarizeBy: none
+		sourceColumn: tipo
+
+	column Categoria
+		dataType: string
+		lineageTag: db3959bb-62db-4a04-88fc-37870eabecc2
+		summarizeBy: none
+		sourceColumn: categoria
+
+	column DescuentoPct
+		dataType: decimal
+		formatString: 0.00%
+		lineageTag: d4ba848d-e620-420f-84ba-c57658a858e8
+		summarizeBy: none
+		sourceColumn: descuento_pct
+
+	column FechaInicio
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 0e8e1d24-fc2a-4852-90b5-e8d09b94c7fe
+		summarizeBy: none
+		sourceColumn: fecha_inicio
+
+	column FechaFin
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: a085cfc8-1033-4f85-95b1-412917950f25
+		summarizeBy: none
+		sourceColumn: fecha_fin
+
+	column CantidadMin
+		dataType: int64
+		formatString: 0
+		lineageTag: cd9ea86a-5187-43e8-ba57-f17b54c7cddf
+		summarizeBy: none
+		sourceColumn: cantidad_min
+
+	column CantidadMax
+		dataType: int64
+		formatString: 0
+		lineageTag: d90df2a8-56b0-4e0e-9788-49dcfe580122
+		summarizeBy: none
+		sourceColumn: cantidad_max
+
+	partition 'Dim Promocion' = m
+		mode: import
+		source =
+				let
+					Origen = PostgreSQL.Database(ServidorPostgres, BaseDatosPostgres),
+					dm = Origen{[Schema="dm",Item="dim_promocion"]}[Data],
+					sel = Table.SelectColumns(dm, {"promocion_key", "special_offer_id", "descripcion", "tipo", "categoria", "descuento_pct", "fecha_inicio", "fecha_fin", "cantidad_min", "cantidad_max"})
+				in
+					sel
+
+		annotation PBI_ResultType = Table
+
+		annotation PBI_NavigationStepName = Navigation
+

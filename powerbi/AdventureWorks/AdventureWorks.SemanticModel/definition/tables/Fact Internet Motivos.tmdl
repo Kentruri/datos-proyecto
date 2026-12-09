@@ -1,0 +1,33 @@
+table 'Fact Internet Motivos'
+	lineageTag: 2212eded-a4e4-431b-80d7-3a888b41844e
+
+	column VentaKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a9a559e9-d741-4d0d-865a-e993d3bee20c
+		summarizeBy: none
+		sourceColumn: venta_key
+
+	column MotivoKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 49bf4574-565b-4d88-9bf6-5c27f0543d3b
+		summarizeBy: none
+		sourceColumn: motivo_key
+
+	partition 'Fact Internet Motivos' = m
+		mode: import
+		source =
+				let
+					Origen = PostgreSQL.Database(ServidorPostgres, BaseDatosPostgres),
+					dm = Origen{[Schema="dm",Item="fact_ventas_internet_motivo"]}[Data],
+					sel = Table.SelectColumns(dm, {"venta_key", "motivo_key"})
+				in
+					sel
+
+		annotation PBI_ResultType = Table
+
+		annotation PBI_NavigationStepName = Navigation
+

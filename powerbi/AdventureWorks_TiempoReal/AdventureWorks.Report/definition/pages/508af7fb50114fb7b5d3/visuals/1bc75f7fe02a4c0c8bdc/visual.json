@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "1bc75f7fe02a4c0c8bdc",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "height": 64,
+    "width": 1280,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "image",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "imageUrl": {
+              "expr": {
+                "Literal": {
+                  "Value": "'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgwIiBoZWlnaHQ9IjY0Ij4KPHJlY3Qgd2lkdGg9IjEyODAiIGhlaWdodD0iNjQiIGZpbGw9IiNGRkZGRkYiLz4KPHJlY3QgeT0iNjIiIHdpZHRoPSIxMjgwIiBoZWlnaHQ9IjIiIGZpbGw9IiMwQjRGNkMiLz4KPHRleHQgeD0iMjQiIHk9IjM0IiBmb250LWZhbWlseT0iU2Vnb2UgVUkgU2VtaWJvbGQsIFNlZ29lIFVJIiBmb250LXNpemU9IjI0IiBmaWxsPSIjMEI0RjZDIj5BZHZlbnR1cmVXb3JrcyB8IFZlbnRhcyBwb3IgSW50ZXJuZXQgeSBSZXZlbmRlZG9yZXM8L3RleHQ+Cjx0ZXh0IHg9IjI0IiB5PSI1MiIgZm9udC1mYW1pbHk9IlNlZ29lIFVJIiBmb250LXNpemU9IjEwIiBmaWxsPSIjNEI1NTYzIj5SZXN1bWVuIGVqZWN1dGl2byDCtyBFbnRyZWdhIDU8L3RleHQ+Cjwvc3ZnPg=='"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

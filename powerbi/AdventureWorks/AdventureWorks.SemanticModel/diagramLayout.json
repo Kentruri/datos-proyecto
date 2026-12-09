@@ -1,0 +1,204 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1704.699280725506,
+            "y": 605.95516989469957
+          },
+          "nodeIndex": "_Medidas",
+          "nodeLineageTag": "0ea5bc10-afce-492f-aece-27cea2353426",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1988.699280725506,
+            "y": 703.95516989469957
+          },
+          "nodeIndex": "Canal",
+          "nodeLineageTag": "a3be7fd6-21d7-401a-9e21-2f2e9913f752",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1470.699280725506,
+            "y": 229.7264537483187
+          },
+          "nodeIndex": "Dim Cliente",
+          "nodeLineageTag": "24660536-c1d5-4637-b1ff-aedd0acb234d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 372.29327665885489
+          },
+          "nodeIndex": "Dim Empleado",
+          "nodeLineageTag": "ec6ac27e-b158-4494-9289-325cbcb04da4",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 912.16849141856085,
+            "y": 753.79581736352884
+          },
+          "nodeIndex": "Dim Fecha",
+          "nodeLineageTag": "c456ed53-e1b5-49e7-874a-f9caba2b5eb3",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 719.91517524424535,
+            "y": 1109.1728627193343
+          },
+          "nodeIndex": "Dim Moneda",
+          "nodeLineageTag": "0ec734e7-ca25-4573-b2f5-b5630da34c35",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1006.7139835496588,
+            "y": 1309.9103397893991
+          },
+          "nodeIndex": "Dim Motivo",
+          "nodeLineageTag": "099f8f88-755d-44b5-b240-861424e56279",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 878.28958310239716,
+            "y": 319.71979743058068
+          },
+          "nodeIndex": "Dim Producto",
+          "nodeLineageTag": "ead78bea-e609-44e5-a036-b6713a529631",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1178.2358852276743,
+            "y": -50
+          },
+          "nodeIndex": "Dim Promocion",
+          "nodeLineageTag": "58eeff70-b815-43cc-b59b-a21c8faf960d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 240.09355480046406,
+            "y": 0.5302427726840051
+          },
+          "nodeIndex": "Dim Reseller",
+          "nodeLineageTag": "4ae31fa1-7e8e-47ea-847f-ecce11435bb1",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1170.3449239658216,
+            "y": 393.4783409978761
+          },
+          "nodeIndex": "Dim Territorio",
+          "nodeLineageTag": "784adfc0-5c62-4e56-a3f5-5ee751b73293",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1126.5204227131421,
+            "y": 1121.7073383061677
+          },
+          "nodeIndex": "Fact Internet Motivos",
+          "nodeLineageTag": "2212eded-a4e4-431b-80d7-3a888b41844e",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1377.5530283355893,
+            "y": 756.56676486420656
+          },
+          "nodeIndex": "Fact Ventas Internet",
+          "nodeLineageTag": "ec259633-9591-4026-9f13-0adde3de2cad",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 541.75708115394923,
+            "y": 349.07328603383644
+          },
+          "nodeIndex": "Fact Ventas Reseller",
+          "nodeLineageTag": "0ceab050-c188-491e-b24c-9ef4d7eac739",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

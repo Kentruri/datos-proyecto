@@ -1,0 +1,19 @@
+table Canal
+	lineageTag: a3be7fd6-21d7-401a-9e21-2f2e9913f752
+
+	column Canal
+		dataType: string
+		lineageTag: 94a552ee-9042-4ed3-a411-fb8c166205ac
+		summarizeBy: none
+		sourceColumn: Canal
+
+	partition Canal = m
+		mode: import
+		source =
+				let
+					Origen = #table({"Canal"}, {{"Internet"}, {"Reseller"}})
+				in
+					Origen
+
+		annotation PBI_ResultType = Table
+

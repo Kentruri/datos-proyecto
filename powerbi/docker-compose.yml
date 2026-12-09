@@ -1,0 +1,18 @@
+name: adventureworks-powerbi
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: aw-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: adventureworks_dw
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - aw_pgdata:/var/lib/postgresql/data
+
+volumes:
+  aw_pgdata:

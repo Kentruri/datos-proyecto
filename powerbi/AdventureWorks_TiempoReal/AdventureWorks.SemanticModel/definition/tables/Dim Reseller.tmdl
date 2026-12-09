@@ -1,0 +1,136 @@
+table 'Dim Reseller'
+	lineageTag: 4ae31fa1-7e8e-47ea-847f-ecce11435bb1
+
+	measure Resellers = DISTINCTCOUNT('Dim Reseller'[StoreID])
+		formatString: #,##0
+		lineageTag: a84aaf47-f537-480f-a0fc-4446748e40a4
+
+	column ResellerKey
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: e82f4480-ac8d-41f4-9d71-a3017ea15f7d
+		summarizeBy: none
+		sourceColumn: reseller_key
+
+	column StoreID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0afafebd-5b1b-4e00-bfd8-defd74559226
+		summarizeBy: none
+		sourceColumn: store_id
+
+	column Reseller
+		dataType: string
+		lineageTag: ced61c8a-5761-4990-9713-612cce5b6a86
+		summarizeBy: none
+		sourceColumn: reseller_nombre
+
+	column TipoNegocio
+		dataType: string
+		lineageTag: ea9b2f05-b680-4510-a83e-f5cd90d94e93
+		summarizeBy: none
+		sourceColumn: tipo_negocio
+
+	column VentasAnuales
+		dataType: decimal
+		formatString: "$"#,##0
+		lineageTag: ae006b8e-3478-48a3-954c-f266aa082008
+		summarizeBy: none
+		sourceColumn: ventas_anuales
+
+	column IngresosAnuales
+		dataType: decimal
+		formatString: "$"#,##0
+		lineageTag: a165f711-df09-4b41-8dcf-c2767ad5da66
+		summarizeBy: none
+		sourceColumn: ingresos_anuales
+
+	column NumEmpleados
+		dataType: int64
+		formatString: 0
+		lineageTag: d96ac28b-05aa-4ab6-9313-d91cd140c6ac
+		summarizeBy: none
+		sourceColumn: num_empleados
+
+	column Especialidad
+		dataType: string
+		lineageTag: 157004a4-bbb0-4817-85a2-e0e7b90e8174
+		summarizeBy: none
+		sourceColumn: especialidad
+
+	column Superficie
+		dataType: int64
+		formatString: #,##0
+		lineageTag: c6d75082-f69f-4045-81bf-93dbd6d3062c
+		summarizeBy: none
+		sourceColumn: superficie
+
+	column AnioApertura
+		dataType: int64
+		formatString: 0
+		lineageTag: 96db54d0-14f0-458f-aa0d-81bb819acfb5
+		summarizeBy: none
+		sourceColumn: anio_apertura
+
+	column Ciudad
+		dataType: string
+		lineageTag: 3320dd30-21a8-40b8-b93d-7314531a0f3f
+		summarizeBy: none
+		sourceColumn: ciudad
+
+	column Estado
+		dataType: string
+		lineageTag: 2fb46aa4-4e22-467b-93c6-ab08318cc48a
+		summarizeBy: none
+		sourceColumn: estado
+
+	column Pais
+		dataType: string
+		lineageTag: 4ca73f76-8aef-4082-9430-26a47780dce2
+		summarizeBy: none
+		sourceColumn: pais
+
+	column Territorio
+		dataType: string
+		lineageTag: ecec8fb4-5842-4b33-a57f-dfcef4c36d00
+		summarizeBy: none
+		sourceColumn: territorio
+
+	column GrupoTerritorio
+		dataType: string
+		lineageTag: 8327e532-17f1-49a2-9ed1-0aca57366e12
+		summarizeBy: none
+		sourceColumn: grupo_territorio
+
+	column VendedorID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7eddc401-5810-4d94-84fc-e849d1cdd4f5
+		summarizeBy: none
+		sourceColumn: vendedor_id
+
+	column Vendedor
+		dataType: string
+		lineageTag: d45c1d97-3c85-4be2-88b5-2f0213ce2e56
+		summarizeBy: none
+		sourceColumn: vendedor
+
+	partition 'Dim Reseller' = m
+		mode: directQuery
+		source =
+				let
+					Origen = PostgreSQL.Database(ServidorPostgres, BaseDatosPostgres),
+					dm = Origen{[Schema="dm",Item="dim_reseller"]}[Data],
+					sel = Table.SelectColumns(dm, {"reseller_key", "store_id", "nombre", "tipo_negocio", "ventas_anuales", "ingresos_anuales", "num_empleados", "especialidad", "superficie", "anio_apertura", "ciudad", "estado", "pais", "territorio", "grupo_territorio", "vendedor_id", "vendedor"}),
+					ren = Table.RenameColumns(sel, { {"nombre", "reseller_nombre"} })
+				in
+					ren
+
+		annotation PBI_ResultType = Table
+
+		annotation PBI_NavigationStepName = Navigation
+

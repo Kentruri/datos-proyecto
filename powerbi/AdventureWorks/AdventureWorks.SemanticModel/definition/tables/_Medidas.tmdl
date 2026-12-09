@@ -1,0 +1,175 @@
+table _Medidas
+	lineageTag: 0ea5bc10-afce-492f-aece-27cea2353426
+
+	measure 'Ventas Internet USD' = SUM('Fact Ventas Internet'[VentaNeta])
+		formatString: "$"#,##0
+		lineageTag: 843cd92d-88a6-4b95-b0d1-ef166007e56e
+
+	measure 'Ventas Reseller USD' = SUM('Fact Ventas Reseller'[VentaNeta])
+		formatString: "$"#,##0
+		lineageTag: 9d8b6510-dfb7-464d-8eb6-bb9f8c1bb16b
+
+	measure 'Ventas Totales USD' = [Ventas Internet USD] + [Ventas Reseller USD]
+		formatString: "$"#,##0
+		lineageTag: 278e6b9e-2959-4e54-a72a-bc49c236d77f
+
+	measure 'Ventas Local' = SUM('Fact Ventas Internet'[VentaNeta]) + SUM('Fact Ventas Reseller'[VentaNeta])
+		formatString: "$"#,##0
+		lineageTag: 18990c92-ecb1-497d-a074-207b89b555b9
+
+	measure 'Unidades Internet' = SUM('Fact Ventas Internet'[Cantidad])
+		formatString: #,##0
+		lineageTag: 924ba90b-01c6-47b2-b56d-a263218be357
+
+	measure 'Unidades Reseller' = SUM('Fact Ventas Reseller'[Cantidad])
+		formatString: #,##0
+		lineageTag: 9cf4862f-9b8b-464c-835c-ed9482d78662
+
+	measure 'Unidades Totales' = [Unidades Internet] + [Unidades Reseller]
+		formatString: #,##0
+		lineageTag: b28f2d60-afba-4b9f-a04e-3fb9f586d797
+
+	measure 'Pedidos Internet' = DISTINCTCOUNT('Fact Ventas Internet'[OrdenNumero])
+		formatString: #,##0
+		lineageTag: df1b00b7-4dad-4f65-a958-19f3d6eb374b
+
+	measure 'Pedidos Reseller' = DISTINCTCOUNT('Fact Ventas Reseller'[OrdenNumero])
+		formatString: #,##0
+		lineageTag: a54eb12f-51e1-4461-a3d9-9937284d7002
+
+	measure 'Pedidos Totales' = [Pedidos Internet] + [Pedidos Reseller]
+		formatString: #,##0
+		lineageTag: 42b4af29-10de-45fe-a600-588fa96ea93f
+
+	measure 'Ticket Promedio' = DIVIDE([Ventas Totales USD], [Pedidos Totales])
+		formatString: "$"#,##0
+		lineageTag: 03565992-ad88-48b2-9a2e-e9c9e4f61b8d
+
+	measure 'Costo Total' = SUM('Fact Ventas Internet'[CostoTotal]) + SUM('Fact Ventas Reseller'[CostoTotal])
+		formatString: "$"#,##0
+		lineageTag: 5136cbf1-336c-4f72-8b3f-41e385dba55a
+
+	measure Margen = [Ventas Totales USD] - [Costo Total]
+		formatString: "$"#,##0
+		lineageTag: df9a2483-f4eb-42ec-843e-fdb5a27aa18b
+
+	measure '% Margen' = DIVIDE([Margen], [Ventas Totales USD])
+		formatString: 0.0%
+		lineageTag: 3d926222-9e36-407c-a302-1af20f5a855f
+
+	measure 'Margen Internet' = SUM('Fact Ventas Internet'[VentaNeta]) - SUM('Fact Ventas Internet'[CostoTotal])
+		formatString: "$"#,##0
+		lineageTag: 10cd7775-0859-4b1a-abcd-df9ac0b645a9
+
+	measure '% Margen Internet' = DIVIDE([Margen Internet], [Ventas Internet USD])
+		formatString: 0.0%
+		lineageTag: f6269c14-8fe2-4c9f-ab04-31083491f548
+
+	measure 'Margen Reseller' = SUM('Fact Ventas Reseller'[VentaNeta]) - SUM('Fact Ventas Reseller'[CostoTotal])
+		formatString: "$"#,##0
+		lineageTag: 854f536c-557a-48a8-96c3-7f90ea66edf5
+
+	measure '% Margen Reseller' = DIVIDE([Margen Reseller], [Ventas Reseller USD])
+		formatString: 0.0%
+		lineageTag: 6e7f6a9e-b37d-4203-b87a-0731838d8570
+
+	measure 'Ventas Año Anterior' = CALCULATE([Ventas Totales USD], SAMEPERIODLASTYEAR('Dim Fecha'[Fecha]))
+		formatString: "$"#,##0
+		lineageTag: da4ef270-2feb-4018-ba33-cc0f12339ac6
+
+	measure 'Variación YoY' = DIVIDE([Ventas Totales USD] - [Ventas Año Anterior], [Ventas Año Anterior])
+		formatString: 0.0%
+		lineageTag: dd48e137-2c14-4e92-97d7-0dd4bd0d5471
+
+	measure 'Ventas YTD' = TOTALYTD([Ventas Totales USD], 'Dim Fecha'[Fecha])
+		formatString: "$"#,##0
+		lineageTag: 97390974-0de0-4b18-af4f-fa2bc2acb5ba
+
+	measure 'Ventas Internet %' = DIVIDE([Ventas Internet USD], [Ventas Totales USD])
+		formatString: 0.0%
+		lineageTag: b99f4bae-ced8-4ab6-8c55-7bb2bf864ad3
+
+	measure 'Ventas Reseller %' = DIVIDE([Ventas Reseller USD], [Ventas Totales USD])
+		formatString: 0.0%
+		lineageTag: 9cc44195-ce88-4d70-b2ca-e88ddbec71f1
+
+	measure 'Clientes Activos' = DISTINCTCOUNT('Fact Ventas Internet'[ClienteKey])
+		formatString: #,##0
+		lineageTag: 917b5386-4262-4cf0-a074-f1a05efab92b
+
+	measure 'Resellers Activos' = DISTINCTCOUNT('Fact Ventas Reseller'[ResellerKey])
+		formatString: #,##0
+		lineageTag: b8010491-3ab3-492c-830c-8cf1e5524a41
+
+	measure 'Vendedores Activos' = DISTINCTCOUNT('Fact Ventas Reseller'[EmpleadoKey])
+		formatString: #,##0
+		lineageTag: 90b49649-7017-4d7c-82f7-fd0d08008d62
+
+	measure 'Descuento %' = DIVIDE(SUM('Fact Ventas Internet'[DescuentoTotal]) + SUM('Fact Ventas Reseller'[DescuentoTotal]), SUM('Fact Ventas Internet'[MontoBruto]) + SUM('Fact Ventas Reseller'[MontoBruto]))
+		formatString: 0.0%
+		lineageTag: 0eadcd1c-76ae-4017-881f-da41987e6fe4
+
+	measure 'Ventas por Cliente' = DIVIDE([Ventas Internet USD], [Clientes Activos])
+		formatString: "$"#,##0
+		lineageTag: 9f099065-f349-4a7d-8e8f-bc270c431eeb
+
+	measure 'Ventas por Reseller' = DIVIDE([Ventas Reseller USD], [Resellers Activos])
+		formatString: "$"#,##0
+		lineageTag: 3036ca08-74a2-4337-9670-db0a1e30cac3
+
+	measure 'Cumplimiento Cuota' = DIVIDE([Ventas Reseller USD], SUM('Dim Empleado'[CuotaVentas]))
+		formatString: 0.0%
+		lineageTag: 9334aee0-4126-4f46-8c9b-6a6980bf25d5
+
+	measure 'Ventas por Canal' = SWITCH(SELECTEDVALUE('Canal'[Canal]), "Internet", [Ventas Internet USD], "Reseller", [Ventas Reseller USD], [Ventas Totales USD])
+		formatString: "$"#,##0
+		lineageTag: a827fdee-9f8f-42e3-b0d2-df98f0d33f00
+
+	measure 'Margen por Canal' = SWITCH(SELECTEDVALUE('Canal'[Canal]), "Internet", [Margen Internet], "Reseller", [Margen Reseller], [Margen])
+		formatString: "$"#,##0
+		lineageTag: 96df4f51-b7d0-465b-a5e5-f7086e810958
+
+	measure 'Participación Canal' = DIVIDE([Ventas por Canal], CALCULATE([Ventas Totales USD], REMOVEFILTERS('Canal')))
+		formatString: 0.0%
+		lineageTag: 3398a04c-13aa-4ea9-b5ab-bc52006771d3
+
+	measure 'Ventas Totales M' = FORMAT(DIVIDE([Ventas Totales USD],1000000), "$#,##0.00""M""", "es-CO")
+		lineageTag: 3b2dea1f-7f40-47bc-b2eb-d6892827e5c5
+
+	measure 'Ventas Internet M' = FORMAT(DIVIDE([Ventas Internet USD],1000000), "$#,##0.00""M""", "es-CO")
+		lineageTag: 55ccfc04-eea5-4564-9eaf-d458b3546e22
+
+	measure 'Ventas Reseller M' = FORMAT(DIVIDE([Ventas Reseller USD],1000000), "$#,##0.00""M""", "es-CO")
+		lineageTag: 356169d1-5f2c-4084-a8c6-b6ca6b730653
+
+	measure 'Costo Total M' = FORMAT(DIVIDE([Costo Total],1000000), "$#,##0.00""M""", "es-CO")
+		lineageTag: aa88a6a0-15c2-4111-bdbe-273a62e867c1
+
+	measure 'Margen M' = FORMAT(DIVIDE([Margen],1000000), "$#,##0.00""M""", "es-CO")
+		lineageTag: d639c976-a217-4b24-9382-f3b729ea7385
+
+	measure 'Ventas por Canal M' = DIVIDE([Ventas por Canal],1000000)
+		formatString: "$"#,##0.00M
+		lineageTag: b4f7b0af-7ea5-4c10-b5aa-7a104cc22ee3
+
+	measure '% Margen por Canal' = SWITCH(SELECTEDVALUE('Canal'[Canal]), "Internet", DIVIDE([Margen Internet], [Ventas Internet USD]), "Reseller", DIVIDE([Margen Reseller], [Ventas Reseller USD]), [% Margen])
+		formatString: 0.0%
+		lineageTag: 0df322f6-e034-415b-b1c4-f586b938791b
+
+	column id
+		dataType: int64
+		isHidden
+		lineageTag: 24250013-faac-4b52-b4dc-80d7f0a2f87a
+		summarizeBy: none
+		sourceColumn: id
+
+	partition _Medidas = m
+		mode: import
+		source =
+				let
+					Origen = #table({"id"}, {})
+				in
+					Origen
+
+		annotation PBI_ResultType = Table
+

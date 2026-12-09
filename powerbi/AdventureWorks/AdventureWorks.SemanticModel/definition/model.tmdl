@@ -1,0 +1,27 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: es-ES
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Dim Fecha","Dim Producto","Dim Cliente","Dim Reseller","Dim Empleado","Dim Territorio","Dim Promocion","Dim Moneda","Dim Motivo","Fact Ventas Internet","Fact Ventas Reseller","Fact Internet Motivos","Canal","_Medidas"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'Dim Fecha'
+ref table 'Dim Producto'
+ref table 'Dim Cliente'
+ref table 'Dim Reseller'
+ref table 'Dim Empleado'
+ref table 'Dim Territorio'
+ref table 'Dim Promocion'
+ref table 'Dim Moneda'
+ref table 'Dim Motivo'
+ref table 'Fact Ventas Internet'
+ref table 'Fact Ventas Reseller'
+ref table 'Fact Internet Motivos'
+ref table Canal
+ref table _Medidas
+

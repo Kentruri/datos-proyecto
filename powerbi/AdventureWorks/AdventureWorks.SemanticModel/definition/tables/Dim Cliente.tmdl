@@ -1,0 +1,156 @@
+table 'Dim Cliente'
+	lineageTag: 24660536-c1d5-4637-b1ff-aedd0acb234d
+
+	measure Clientes = DISTINCTCOUNT('Dim Cliente'[ClienteID])
+		formatString: #,##0
+		lineageTag: dc111447-ab79-4755-b4e6-7ef02ddd0306
+
+	measure 'Ingreso Promedio' = AVERAGE('Dim Cliente'[IngresoAnual])
+		formatString: "$"#,##0
+		lineageTag: f7c8a28f-3ad3-4b54-9e81-a19403fb2617
+
+	column ClienteKey
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: cb8a75f3-523e-46b4-8c3f-198dd437996b
+		summarizeBy: none
+		sourceColumn: cliente_key
+
+	column ClienteID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 517a1bbe-d97a-4252-b72d-bafecb3f640c
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column Cliente
+		dataType: string
+		lineageTag: 43867ed3-a9c9-4734-9467-ac4d2b8df633
+		summarizeBy: none
+		sourceColumn: nombre
+
+	column Email
+		dataType: string
+		isHidden
+		lineageTag: 29d28ecf-d7e6-40e3-a1cd-52bd286111f6
+		summarizeBy: none
+		sourceColumn: email
+
+	column Ciudad
+		dataType: string
+		lineageTag: 525d383c-93b9-49c2-bcd6-1907add6b107
+		summarizeBy: none
+		sourceColumn: ciudad
+
+	column Estado
+		dataType: string
+		lineageTag: a69d7ef2-2c79-4cf4-94f0-68f1a17ef54c
+		summarizeBy: none
+		sourceColumn: estado
+
+	column Pais
+		dataType: string
+		lineageTag: 00f17032-aec7-457e-9026-20180a6be4fd
+		summarizeBy: none
+		sourceColumn: pais
+
+	column Territorio
+		dataType: string
+		lineageTag: b5e39319-82eb-4ad0-a450-9611065d3dd5
+		summarizeBy: none
+		sourceColumn: territorio
+
+	column GrupoTerritorio
+		dataType: string
+		lineageTag: c6ede93a-7411-46bf-99f4-e5f94677a405
+		summarizeBy: none
+		sourceColumn: grupo_territorio
+
+	column RangoIngreso
+		dataType: string
+		lineageTag: b4e2ad74-960b-4cbc-8006-c9525dc8b316
+		summarizeBy: none
+		sourceColumn: rango_ingreso
+
+	column IngresoAnual
+		dataType: decimal
+		formatString: "$"#,##0
+		lineageTag: b4360285-ffdc-4614-96fc-18fc2583f129
+		summarizeBy: none
+		sourceColumn: ingreso_anual
+
+	column Educacion
+		dataType: string
+		lineageTag: 6fdbfd59-ecd9-4a4c-93ae-979a20982ca1
+		summarizeBy: none
+		sourceColumn: educacion
+
+	column Ocupacion
+		dataType: string
+		lineageTag: e6452ba3-e152-432a-853c-10278cc200cd
+		summarizeBy: none
+		sourceColumn: ocupacion
+
+	column EstadoCivil
+		dataType: string
+		lineageTag: fd05c38d-3f98-4c5e-8443-fd587b954cd5
+		summarizeBy: none
+		sourceColumn: estado_civil
+
+	column Genero
+		dataType: string
+		lineageTag: 3b649e2c-7618-4ea3-8e51-954fc8972f29
+		summarizeBy: none
+		sourceColumn: genero
+
+	column TotalHijos
+		dataType: int64
+		formatString: 0
+		lineageTag: f62f85cf-4b2b-4b87-b90c-43b5d7037097
+		summarizeBy: none
+		sourceColumn: total_hijos
+
+	column HijosEnCasa
+		dataType: int64
+		formatString: 0
+		lineageTag: 7eb3e2c8-0a2e-41dc-8b52-feb46cbde402
+		summarizeBy: none
+		sourceColumn: hijos_en_casa
+
+	column Propietario
+		dataType: boolean
+		lineageTag: f6f61273-2be5-41e8-b3df-0abd3f22e541
+		summarizeBy: none
+		sourceColumn: propietario
+
+	column NumAutos
+		dataType: int64
+		formatString: 0
+		lineageTag: 39a45e2b-f1de-40f3-a519-8f6ac473bfd9
+		summarizeBy: none
+		sourceColumn: num_autos
+
+	column FechaNacimiento
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 8ebd5d17-c884-445d-ace9-9d69fe94e8cf
+		summarizeBy: none
+		sourceColumn: fecha_nacimiento
+
+	partition 'Dim Cliente' = m
+		mode: import
+		source =
+				let
+					Origen = PostgreSQL.Database(ServidorPostgres, BaseDatosPostgres),
+					dm = Origen{[Schema="dm",Item="dim_cliente"]}[Data],
+					sel = Table.SelectColumns(dm, {"cliente_key", "customer_id", "nombre", "email", "ciudad", "estado", "pais", "territorio", "grupo_territorio", "rango_ingreso", "ingreso_anual", "educacion", "ocupacion", "estado_civil", "genero", "total_hijos", "hijos_en_casa", "propietario", "num_autos", "fecha_nacimiento"})
+				in
+					sel
+
+		annotation PBI_ResultType = Table
+
+		annotation PBI_NavigationStepName = Navigation
+

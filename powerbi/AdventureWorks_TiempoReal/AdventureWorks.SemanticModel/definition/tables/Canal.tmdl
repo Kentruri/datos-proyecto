@@ -1,0 +1,21 @@
+table Canal
+	lineageTag: a3be7fd6-21d7-401a-9e21-2f2e9913f752
+
+	column Canal
+		dataType: string
+		lineageTag: 94a552ee-9042-4ed3-a411-fb8c166205ac
+		summarizeBy: none
+		sourceColumn: canal
+
+	partition Canal = m
+		mode: directQuery
+		source =
+				let
+					Origen = PostgreSQL.Database(ServidorPostgres, BaseDatosPostgres),
+					dm = Origen{[Schema="dm",Item="dim_canal"]}[Data],
+					sel = Table.SelectColumns(dm, {"canal"})
+				in
+					sel
+
+		annotation PBI_ResultType = Table
+

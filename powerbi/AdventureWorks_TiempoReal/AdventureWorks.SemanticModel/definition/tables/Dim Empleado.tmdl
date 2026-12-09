@@ -1,0 +1,131 @@
+table 'Dim Empleado'
+	lineageTag: ec6ac27e-b158-4494-9289-325cbcb04da4
+
+	measure Empleados = DISTINCTCOUNT('Dim Empleado'[EmpleadoID])
+		formatString: #,##0
+		lineageTag: 7c73a992-423e-4a94-860c-0f542850d157
+
+	column EmpleadoKey
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 7647ef2a-6fe7-45d4-bf96-cd7b23958531
+		summarizeBy: none
+		sourceColumn: empleado_key
+
+	column EmpleadoID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3207ae33-c8fe-4d34-8bb0-95b31a328626
+		summarizeBy: none
+		sourceColumn: employee_id
+
+	column Empleado
+		dataType: string
+		lineageTag: 147f8fd7-9edb-40d5-9d8c-d3dbda60c05c
+		summarizeBy: none
+		sourceColumn: empleado_nombre
+
+	column Cargo
+		dataType: string
+		lineageTag: 000553fa-33ea-4af2-b368-89e54e9664b2
+		summarizeBy: none
+		sourceColumn: cargo
+
+	column Departamento
+		dataType: string
+		lineageTag: c488902b-95f0-4025-8b82-18cd2208d78d
+		summarizeBy: none
+		sourceColumn: departamento
+
+	column GrupoDepartamento
+		dataType: string
+		lineageTag: c45a5da4-d49c-40c3-a264-f5debf5c34fc
+		summarizeBy: none
+		sourceColumn: grupo_departamento
+
+	column Turno
+		dataType: string
+		lineageTag: 34519c82-ae08-49b2-b6f7-db061df454f4
+		summarizeBy: none
+		sourceColumn: turno
+
+	column FechaContratacion
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: a07c0734-8946-4629-bdd9-1498cbe0dbb1
+		summarizeBy: none
+		sourceColumn: fecha_contratacion
+
+	column FechaNacimiento
+		dataType: dateTime
+		isHidden
+		formatString: dd/MM/yyyy
+		lineageTag: 04f76171-d1ba-4cbc-87b8-8f686f4d77fe
+		summarizeBy: none
+		sourceColumn: fecha_nacimiento
+
+	column Genero
+		dataType: string
+		lineageTag: 5cd844cb-3261-452e-9924-3c6df6257dd7
+		summarizeBy: none
+		sourceColumn: genero
+
+	column EstadoCivil
+		dataType: string
+		lineageTag: 6af69c8a-5f11-49a3-8ffe-e7b98311a1c4
+		summarizeBy: none
+		sourceColumn: estado_civil
+
+	column GerenteID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: cc8436d6-f562-4f0c-b3f7-4811bdbe8f72
+		summarizeBy: none
+		sourceColumn: gerente_id
+
+	column NivelOrganizacional
+		dataType: int64
+		formatString: 0
+		lineageTag: 92400caf-9b9d-4994-91d2-d5c70e0f3618
+		summarizeBy: none
+		sourceColumn: nivel_organizacional
+
+	column CuotaVentas
+		dataType: decimal
+		formatString: "$"#,##0
+		lineageTag: 95a8ec84-e7aa-4e50-b8f4-26ee80389a4a
+		summarizeBy: none
+		sourceColumn: cuota_ventas
+
+	column ComisionPct
+		dataType: decimal
+		formatString: 0.00%
+		lineageTag: 844c1a12-bb52-4853-9f8e-d917fb02856f
+		summarizeBy: none
+		sourceColumn: comision_pct
+
+	column Territorio
+		dataType: string
+		lineageTag: e6ecc09b-74f0-4126-959f-2c9778e9b830
+		summarizeBy: none
+		sourceColumn: territorio
+
+	partition 'Dim Empleado' = m
+		mode: directQuery
+		source =
+				let
+					Origen = PostgreSQL.Database(ServidorPostgres, BaseDatosPostgres),
+					dm = Origen{[Schema="dm",Item="dim_empleado"]}[Data],
+					sel = Table.SelectColumns(dm, {"empleado_key", "employee_id", "nombre", "cargo", "departamento", "grupo_departamento", "turno", "fecha_contratacion", "fecha_nacimiento", "genero", "estado_civil", "gerente_id", "nivel_organizacional", "cuota_ventas", "comision_pct", "territorio"}),
+					ren = Table.RenameColumns(sel, { {"nombre", "empleado_nombre"} })
+				in
+					ren
+
+		annotation PBI_ResultType = Table
+
+		annotation PBI_NavigationStepName = Navigation
+
