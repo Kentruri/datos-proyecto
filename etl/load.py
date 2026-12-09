@@ -26,9 +26,11 @@ def create_schema(conn) -> None:
     log.info("esquema creado desde %s", SCHEMA_SQL.relative_to(ROOT))
 
 
-def copy_dataframe(conn, table: str, df: pd.DataFrame) -> int:
-    """Carga un DataFrame con COPY ... FROM STDIN (CSV). Los nulos viajan como cadena vacía."""
+def copy_dataframe(conn, table: str, df: pd.DataFrame, run_id: str) -> int:
+    """Carga un DataFrame con COPY ... FROM STDIN (CSV). Los nulos viajan como cadena vacía.
+    Columnas de control: etl_run_id se agrega aquí; etl_fecha_carga la pone PostgreSQL (DEFAULT now())."""
     df = df.copy()
+    df["etl_run_id"] = run_id
     for col in df.columns:          # flotantes con valores enteros (p. ej. tras Parquet) -> enteros anulables
         if pd.api.types.is_float_dtype(df[col]):
             nn = df[col].dropna()
@@ -66,7 +68,7 @@ def run(frames: dict[str, pd.DataFrame], run_id: str, recreate: bool = True) -> 
         for table in LOAD_ORDER:
             started = datetime.now()
             try:
-                n = copy_dataframe(conn, table, frames[table])
+                n = copy_dataframe(conn, table, frames[table], run_id)
             except Exception as exc:                       # noqa: BLE001
                 conn.rollback()
                 log.error("fallo cargando %s: %s", table, exc)

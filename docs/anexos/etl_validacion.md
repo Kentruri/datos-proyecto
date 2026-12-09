@@ -1,6 +1,6 @@
-# Validación del ETL (corrida 20261025_105804)
+# Validación del ETL (corrida 20261209_141502)
 
-Fecha: 2026-10-25 10:58 · Resultado global: **OK**
+Fecha: 2026-12-09 14:15 · Resultado global: **OK**
 
 ## 1. Filas cargadas por tabla
 

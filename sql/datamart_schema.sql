@@ -299,6 +299,22 @@ CREATE TABLE etl_run_log (
     message       text
 );
 
+-- ----------------------------------------------------------------------------- COLUMNAS DE CONTROL
+-- Cada fila de cada tabla guarda qué ejecución del ETL la cargó (etl_run_id, enlaza con etl_run_log)
+-- y cuándo se cargó (etl_fecha_carga). Sirven para auditar y rastrear cualquier dato hasta su carga.
+ALTER TABLE dim_date                     ADD COLUMN etl_run_id varchar(40) NOT NULL, ADD COLUMN etl_fecha_carga timestamp NOT NULL DEFAULT now();
+ALTER TABLE dim_sales_territory          ADD COLUMN etl_run_id varchar(40) NOT NULL, ADD COLUMN etl_fecha_carga timestamp NOT NULL DEFAULT now();
+ALTER TABLE dim_currency                 ADD COLUMN etl_run_id varchar(40) NOT NULL, ADD COLUMN etl_fecha_carga timestamp NOT NULL DEFAULT now();
+ALTER TABLE dim_promotion                ADD COLUMN etl_run_id varchar(40) NOT NULL, ADD COLUMN etl_fecha_carga timestamp NOT NULL DEFAULT now();
+ALTER TABLE dim_sales_reason             ADD COLUMN etl_run_id varchar(40) NOT NULL, ADD COLUMN etl_fecha_carga timestamp NOT NULL DEFAULT now();
+ALTER TABLE dim_product                  ADD COLUMN etl_run_id varchar(40) NOT NULL, ADD COLUMN etl_fecha_carga timestamp NOT NULL DEFAULT now();
+ALTER TABLE dim_customer                 ADD COLUMN etl_run_id varchar(40) NOT NULL, ADD COLUMN etl_fecha_carga timestamp NOT NULL DEFAULT now();
+ALTER TABLE dim_reseller                 ADD COLUMN etl_run_id varchar(40) NOT NULL, ADD COLUMN etl_fecha_carga timestamp NOT NULL DEFAULT now();
+ALTER TABLE dim_employee                 ADD COLUMN etl_run_id varchar(40) NOT NULL, ADD COLUMN etl_fecha_carga timestamp NOT NULL DEFAULT now();
+ALTER TABLE fact_internet_sales          ADD COLUMN etl_run_id varchar(40) NOT NULL, ADD COLUMN etl_fecha_carga timestamp NOT NULL DEFAULT now();
+ALTER TABLE fact_reseller_sales          ADD COLUMN etl_run_id varchar(40) NOT NULL, ADD COLUMN etl_fecha_carga timestamp NOT NULL DEFAULT now();
+ALTER TABLE bridge_internet_sales_reason ADD COLUMN etl_run_id varchar(40) NOT NULL, ADD COLUMN etl_fecha_carga timestamp NOT NULL DEFAULT now();
+
 -- ----------------------------------------------------------------------------- ÍNDICES
 CREATE INDEX ix_fis_product   ON fact_internet_sales (product_key);
 CREATE INDEX ix_fis_orderdate ON fact_internet_sales (order_date_key);
