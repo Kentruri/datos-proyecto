@@ -1,0 +1,3883 @@
+{
+  "database": "aw_datamart",
+  "extracted_at": "2026-09-27T17:04:05",
+  "info": {
+    "name": "aw_datamart",
+    "engine": "PostgreSQL 16.9 (Homebrew) on aarch64-apple-darwin24.4.0"
+  },
+  "schemas": [
+    {
+      "name": "public",
+      "description": null
+    }
+  ],
+  "tables": [
+    {
+      "schema": "public",
+      "name": "bridge_internet_sales_reason",
+      "full_name": "public.bridge_internet_sales_reason",
+      "description": "Tabla puente pedido-motivo de compra (relación muchos a muchos con fact_internet_sales por sales_order_number).",
+      "row_count": 27647,
+      "index_count": 0,
+      "columns": [
+        {
+          "name": "sales_order_number",
+          "type": "character varying(25)",
+          "system_type": "character varying(25)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "sales_reason_key",
+          "type": "integer",
+          "system_type": "integer",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        }
+      ],
+      "primary_key": {
+        "name": "bridge_internet_sales_reason_pkey",
+        "type": "PK",
+        "columns": [
+          "sales_order_number",
+          "sales_reason_key"
+        ]
+      },
+      "unique_constraints": [],
+      "foreign_keys": [
+        {
+          "name": "bridge_internet_sales_reason_sales_reason_key_fkey",
+          "columns": [
+            "sales_reason_key"
+          ],
+          "ref_table": "public.dim_sales_reason",
+          "ref_columns": [
+            "sales_reason_key"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        }
+      ],
+      "check_constraints": [],
+      "referenced_by": []
+    },
+    {
+      "schema": "public",
+      "name": "dim_currency",
+      "full_name": "public.dim_currency",
+      "description": "Moneda en la que se registró el pedido (USD si el pedido no tiene tasa de cambio).",
+      "row_count": 106,
+      "index_count": 0,
+      "columns": [
+        {
+          "name": "currency_key",
+          "type": "integer",
+          "system_type": "integer",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "currency_code",
+          "type": "character(3)",
+          "system_type": "character(3)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "currency_name",
+          "type": "character varying(50)",
+          "system_type": "character varying(50)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        }
+      ],
+      "primary_key": {
+        "name": "dim_currency_pkey",
+        "type": "PK",
+        "columns": [
+          "currency_key"
+        ]
+      },
+      "unique_constraints": [
+        {
+          "name": "dim_currency_currency_code_key",
+          "type": "UQ",
+          "columns": [
+            "currency_code"
+          ]
+        }
+      ],
+      "foreign_keys": [],
+      "check_constraints": [],
+      "referenced_by": [
+        "public.fact_internet_sales",
+        "public.fact_reseller_sales"
+      ]
+    },
+    {
+      "schema": "public",
+      "name": "dim_customer",
+      "full_name": "public.dim_customer",
+      "description": "Cliente individual (compra por internet). Demografía extraída del XML Person.Person.Demographics; dirección de tipo Home.",
+      "row_count": 18485,
+      "index_count": 0,
+      "columns": [
+        {
+          "name": "customer_key",
+          "type": "integer",
+          "system_type": "integer",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "customer_id",
+          "type": "integer",
+          "system_type": "integer",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "person_id",
+          "type": "integer",
+          "system_type": "integer",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "account_number",
+          "type": "character varying(10)",
+          "system_type": "character varying(10)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "title",
+          "type": "character varying(8)",
+          "system_type": "character varying(8)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "first_name",
+          "type": "character varying(50)",
+          "system_type": "character varying(50)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "middle_name",
+          "type": "character varying(50)",
+          "system_type": "character varying(50)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "last_name",
+          "type": "character varying(50)",
+          "system_type": "character varying(50)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "suffix",
+          "type": "character varying(10)",
+          "system_type": "character varying(10)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "full_name",
+          "type": "character varying(160)",
+          "system_type": "character varying(160)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "email_address",
+          "type": "character varying(50)",
+          "system_type": "character varying(50)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "phone",
+          "type": "character varying(25)",
+          "system_type": "character varying(25)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "birth_date",
+          "type": "date",
+          "system_type": "date",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "marital_status",
+          "type": "character(1)",
+          "system_type": "character(1)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "gender",
+          "type": "character(1)",
+          "system_type": "character(1)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "yearly_income",
+          "type": "character varying(25)",
+          "system_type": "character varying(25)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "total_children",
+          "type": "smallint",
+          "system_type": "smallint",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "number_children_at_home",
+          "type": "smallint",
+          "system_type": "smallint",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "education",
+          "type": "character varying(40)",
+          "system_type": "character varying(40)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "occupation",
+          "type": "character varying(100)",
+          "system_type": "character varying(100)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "house_owner_flag",
+          "type": "boolean",
+          "system_type": "boolean",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "number_cars_owned",
+          "type": "smallint",
+          "system_type": "smallint",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "commute_distance",
+          "type": "character varying(15)",
+          "system_type": "character varying(15)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "date_first_purchase",
+          "type": "date",
+          "system_type": "date",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "total_purchase_ytd",
+          "type": "numeric(19,4)",
+          "system_type": "numeric(19,4)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "address_line1",
+          "type": "character varying(60)",
+          "system_type": "character varying(60)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "address_line2",
+          "type": "character varying(60)",
+          "system_type": "character varying(60)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "city",
+          "type": "character varying(30)",
+          "system_type": "character varying(30)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "state_province_code",
+          "type": "character varying(3)",
+          "system_type": "character varying(3)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "state_province_name",
+          "type": "character varying(50)",
+          "system_type": "character varying(50)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "country_region_code",
+          "type": "character varying(3)",
+          "system_type": "character varying(3)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "country_region_name",
+          "type": "character varying(50)",
+          "system_type": "character varying(50)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "postal_code",
+          "type": "character varying(15)",
+          "system_type": "character varying(15)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "territory_name",
+          "type": "character varying(50)",
+          "system_type": "character varying(50)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        }
+      ],
+      "primary_key": {
+        "name": "dim_customer_pkey",
+        "type": "PK",
+        "columns": [
+          "customer_key"
+        ]
+      },
+      "unique_constraints": [
+        {
+          "name": "dim_customer_customer_id_key",
+          "type": "UQ",
+          "columns": [
+            "customer_id"
+          ]
+        }
+      ],
+      "foreign_keys": [],
+      "check_constraints": [],
+      "referenced_by": [
+        "public.fact_internet_sales"
+      ]
+    },
+    {
+      "schema": "public",
+      "name": "dim_date",
+      "full_name": "public.dim_date",
+      "description": "Dimensión de tiempo (calendario y fiscal). Dimensión de rol: fecha de pedido, vencimiento y envío.",
+      "row_count": 1462,
+      "index_count": 0,
+      "columns": [
+        {
+          "name": "date_key",
+          "type": "integer",
+          "system_type": "integer",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "full_date",
+          "type": "date",
+          "system_type": "date",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "day_of_week",
+          "type": "smallint",
+          "system_type": "smallint",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "day_name",
+          "type": "character varying(10)",
+          "system_type": "character varying(10)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "day_name_es",
+          "type": "character varying(15)",
+          "system_type": "character varying(15)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "day_of_month",
+          "type": "smallint",
+          "system_type": "smallint",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "day_of_year",
+          "type": "smallint",
+          "system_type": "smallint",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "week_of_year",
+          "type": "smallint",
+          "system_type": "smallint",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "month_number",
+          "type": "smallint",
+          "system_type": "smallint",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "month_name",
+          "type": "character varying(10)",
+          "system_type": "character varying(10)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "month_name_es",
+          "type": "character varying(15)",
+          "system_type": "character varying(15)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "calendar_quarter",
+          "type": "smallint",
+          "system_type": "smallint",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "calendar_year",
+          "type": "smallint",
+          "system_type": "smallint",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "calendar_semester",
+          "type": "smallint",
+          "system_type": "smallint",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "fiscal_quarter",
+          "type": "smallint",
+          "system_type": "smallint",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "fiscal_year",
+          "type": "smallint",
+          "system_type": "smallint",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "fiscal_semester",
+          "type": "smallint",
+          "system_type": "smallint",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "is_weekend",
+          "type": "boolean",
+          "system_type": "boolean",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        }
+      ],
+      "primary_key": {
+        "name": "dim_date_pkey",
+        "type": "PK",
+        "columns": [
+          "date_key"
+        ]
+      },
+      "unique_constraints": [
+        {
+          "name": "dim_date_full_date_key",
+          "type": "UQ",
+          "columns": [
+            "full_date"
+          ]
+        }
+      ],
+      "foreign_keys": [],
+      "check_constraints": [],
+      "referenced_by": [
+        "public.fact_internet_sales",
+        "public.fact_reseller_sales"
+      ]
+    },
+    {
+      "schema": "public",
+      "name": "dim_employee",
+      "full_name": "public.dim_employee",
+      "description": "Empleado; los vendedores (is_sales_person) son quienes atienden las ventas por revendedor. Jerarquía de mando vía manager_employee_key.",
+      "row_count": 291,
+      "index_count": 0,
+      "columns": [
+        {
+          "name": "employee_key",
+          "type": "integer",
+          "system_type": "integer",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "business_entity_id",
+          "type": "integer",
+          "system_type": "integer",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "national_id_number",
+          "type": "character varying(15)",
+          "system_type": "character varying(15)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "login_id",
+          "type": "character varying(256)",
+          "system_type": "character varying(256)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "first_name",
+          "type": "character varying(50)",
+          "system_type": "character varying(50)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "middle_name",
+          "type": "character varying(50)",
+          "system_type": "character varying(50)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "last_name",
+          "type": "character varying(50)",
+          "system_type": "character varying(50)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "full_name",
+          "type": "character varying(160)",
+          "system_type": "character varying(160)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "job_title",
+          "type": "character varying(50)",
+          "system_type": "character varying(50)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "department_name",
+          "type": "character varying(50)",
+          "system_type": "character varying(50)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "email_address",
+          "type": "character varying(50)",
+          "system_type": "character varying(50)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "phone",
+          "type": "character varying(25)",
+          "system_type": "character varying(25)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "birth_date",
+          "type": "date",
+          "system_type": "date",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "marital_status",
+          "type": "character(1)",
+          "system_type": "character(1)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "gender",
+          "type": "character(1)",
+          "system_type": "character(1)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "hire_date",
+          "type": "date",
+          "system_type": "date",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "salaried_flag",
+          "type": "boolean",
+          "system_type": "boolean",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "vacation_hours",
+          "type": "smallint",
+          "system_type": "smallint",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "sick_leave_hours",
+          "type": "smallint",
+          "system_type": "smallint",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "current_flag",
+          "type": "boolean",
+          "system_type": "boolean",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "is_sales_person",
+          "type": "boolean",
+          "system_type": "boolean",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "sales_territory_name",
+          "type": "character varying(50)",
+          "system_type": "character varying(50)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "sales_quota",
+          "type": "numeric(19,4)",
+          "system_type": "numeric(19,4)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "bonus",
+          "type": "numeric(19,4)",
+          "system_type": "numeric(19,4)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "commission_pct",
+          "type": "numeric(10,4)",
+          "system_type": "numeric(10,4)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "sales_ytd",
+          "type": "numeric(19,4)",
+          "system_type": "numeric(19,4)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "sales_last_year",
+          "type": "numeric(19,4)",
+          "system_type": "numeric(19,4)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "manager_employee_key",
+          "type": "integer",
+          "system_type": "integer",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        }
+      ],
+      "primary_key": {
+        "name": "dim_employee_pkey",
+        "type": "PK",
+        "columns": [
+          "employee_key"
+        ]
+      },
+      "unique_constraints": [
+        {
+          "name": "dim_employee_business_entity_id_key",
+          "type": "UQ",
+          "columns": [
+            "business_entity_id"
+          ]
+        }
+      ],
+      "foreign_keys": [
+        {
+          "name": "dim_employee_manager_employee_key_fkey",
+          "columns": [
+            "manager_employee_key"
+          ],
+          "ref_table": "public.dim_employee",
+          "ref_columns": [
+            "employee_key"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        }
+      ],
+      "check_constraints": [],
+      "referenced_by": [
+        "public.dim_employee",
+        "public.fact_reseller_sales"
+      ]
+    },
+    {
+      "schema": "public",
+      "name": "dim_product",
+      "full_name": "public.dim_product",
+      "description": "Producto con jerarquía categoría > subcategoría > modelo > producto. SCD tipo 2 por cambios de precio/costo (Production.ProductListPriceHistory y ProductCostHistory).",
+      "row_count": 607,
+      "index_count": 0,
+      "columns": [
+        {
+          "name": "product_key",
+          "type": "integer",
+          "system_type": "integer",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "product_id",
+          "type": "integer",
+          "system_type": "integer",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "product_number",
+          "type": "character varying(25)",
+          "system_type": "character varying(25)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "product_name",
+          "type": "character varying(50)",
+          "system_type": "character varying(50)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "color",
+          "type": "character varying(15)",
+          "system_type": "character varying(15)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "size",
+          "type": "character varying(5)",
+          "system_type": "character varying(5)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "size_unit",
+          "type": "character(3)",
+          "system_type": "character(3)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "weight",
+          "type": "numeric(8,2)",
+          "system_type": "numeric(8,2)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "weight_unit",
+          "type": "character(3)",
+          "system_type": "character(3)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "product_line_code",
+          "type": "character(2)",
+          "system_type": "character(2)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "product_line",
+          "type": "character varying(20)",
+          "system_type": "character varying(20)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "class_code",
+          "type": "character(2)",
+          "system_type": "character(2)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "class",
+          "type": "character varying(10)",
+          "system_type": "character varying(10)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "style_code",
+          "type": "character(2)",
+          "system_type": "character(2)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "style",
+          "type": "character varying(10)",
+          "system_type": "character varying(10)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "model_name",
+          "type": "character varying(50)",
+          "system_type": "character varying(50)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "subcategory_name",
+          "type": "character varying(50)",
+          "system_type": "character varying(50)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "category_name",
+          "type": "character varying(50)",
+          "system_type": "character varying(50)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "description",
+          "type": "character varying(400)",
+          "system_type": "character varying(400)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "standard_cost",
+          "type": "numeric(19,4)",
+          "system_type": "numeric(19,4)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "list_price",
+          "type": "numeric(19,4)",
+          "system_type": "numeric(19,4)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "dealer_price",
+          "type": "numeric(19,4)",
+          "system_type": "numeric(19,4)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "days_to_manufacture",
+          "type": "integer",
+          "system_type": "integer",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "safety_stock_level",
+          "type": "smallint",
+          "system_type": "smallint",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "reorder_point",
+          "type": "smallint",
+          "system_type": "smallint",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "make_flag",
+          "type": "boolean",
+          "system_type": "boolean",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "finished_goods_flag",
+          "type": "boolean",
+          "system_type": "boolean",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "sell_start_date",
+          "type": "date",
+          "system_type": "date",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "sell_end_date",
+          "type": "date",
+          "system_type": "date",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "discontinued_date",
+          "type": "date",
+          "system_type": "date",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "version",
+          "type": "smallint",
+          "system_type": "smallint",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "start_date",
+          "type": "date",
+          "system_type": "date",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "end_date",
+          "type": "date",
+          "system_type": "date",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "is_current",
+          "type": "boolean",
+          "system_type": "boolean",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        }
+      ],
+      "primary_key": {
+        "name": "dim_product_pkey",
+        "type": "PK",
+        "columns": [
+          "product_key"
+        ]
+      },
+      "unique_constraints": [
+        {
+          "name": "dim_product_product_id_start_date_key",
+          "type": "UQ",
+          "columns": [
+            "product_id",
+            "start_date"
+          ]
+        }
+      ],
+      "foreign_keys": [],
+      "check_constraints": [],
+      "referenced_by": [
+        "public.fact_internet_sales",
+        "public.fact_reseller_sales"
+      ]
+    },
+    {
+      "schema": "public",
+      "name": "dim_promotion",
+      "full_name": "public.dim_promotion",
+      "description": "Promoción u oferta especial aplicada a la línea de pedido.",
+      "row_count": 17,
+      "index_count": 0,
+      "columns": [
+        {
+          "name": "promotion_key",
+          "type": "integer",
+          "system_type": "integer",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "special_offer_id",
+          "type": "integer",
+          "system_type": "integer",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "promotion_name",
+          "type": "character varying(255)",
+          "system_type": "character varying(255)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "discount_pct",
+          "type": "numeric(10,4)",
+          "system_type": "numeric(10,4)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "promotion_type",
+          "type": "character varying(50)",
+          "system_type": "character varying(50)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "promotion_category",
+          "type": "character varying(50)",
+          "system_type": "character varying(50)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "start_date",
+          "type": "date",
+          "system_type": "date",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "end_date",
+          "type": "date",
+          "system_type": "date",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "min_qty",
+          "type": "integer",
+          "system_type": "integer",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "max_qty",
+          "type": "integer",
+          "system_type": "integer",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        }
+      ],
+      "primary_key": {
+        "name": "dim_promotion_pkey",
+        "type": "PK",
+        "columns": [
+          "promotion_key"
+        ]
+      },
+      "unique_constraints": [
+        {
+          "name": "dim_promotion_special_offer_id_key",
+          "type": "UQ",
+          "columns": [
+            "special_offer_id"
+          ]
+        }
+      ],
+      "foreign_keys": [],
+      "check_constraints": [],
+      "referenced_by": [
+        "public.fact_internet_sales",
+        "public.fact_reseller_sales"
+      ]
+    },
+    {
+      "schema": "public",
+      "name": "dim_reseller",
+      "full_name": "public.dim_reseller",
+      "description": "Revendedor (tienda). Datos del negocio extraídos del XML Sales.Store.Demographics; dirección de tipo Main Office.",
+      "row_count": 702,
+      "index_count": 0,
+      "columns": [
+        {
+          "name": "reseller_key",
+          "type": "integer",
+          "system_type": "integer",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "store_id",
+          "type": "integer",
+          "system_type": "integer",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "reseller_name",
+          "type": "character varying(50)",
+          "system_type": "character varying(50)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "business_type_code",
+          "type": "character varying(2)",
+          "system_type": "character varying(2)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "business_type",
+          "type": "character varying(30)",
+          "system_type": "character varying(30)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "annual_sales",
+          "type": "numeric(19,4)",
+          "system_type": "numeric(19,4)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "annual_revenue",
+          "type": "numeric(19,4)",
+          "system_type": "numeric(19,4)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "bank_name",
+          "type": "character varying(50)",
+          "system_type": "character varying(50)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "year_opened",
+          "type": "smallint",
+          "system_type": "smallint",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "specialty",
+          "type": "character varying(50)",
+          "system_type": "character varying(50)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "square_feet",
+          "type": "integer",
+          "system_type": "integer",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "brands",
+          "type": "character varying(10)",
+          "system_type": "character varying(10)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "internet",
+          "type": "character varying(30)",
+          "system_type": "character varying(30)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "number_employees",
+          "type": "integer",
+          "system_type": "integer",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "sales_person_id",
+          "type": "integer",
+          "system_type": "integer",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "sales_person_name",
+          "type": "character varying(110)",
+          "system_type": "character varying(110)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "address_line1",
+          "type": "character varying(60)",
+          "system_type": "character varying(60)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "address_line2",
+          "type": "character varying(60)",
+          "system_type": "character varying(60)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "city",
+          "type": "character varying(30)",
+          "system_type": "character varying(30)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "state_province_code",
+          "type": "character varying(3)",
+          "system_type": "character varying(3)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "state_province_name",
+          "type": "character varying(50)",
+          "system_type": "character varying(50)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "country_region_code",
+          "type": "character varying(3)",
+          "system_type": "character varying(3)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "country_region_name",
+          "type": "character varying(50)",
+          "system_type": "character varying(50)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "postal_code",
+          "type": "character varying(15)",
+          "system_type": "character varying(15)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "territory_name",
+          "type": "character varying(50)",
+          "system_type": "character varying(50)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        }
+      ],
+      "primary_key": {
+        "name": "dim_reseller_pkey",
+        "type": "PK",
+        "columns": [
+          "reseller_key"
+        ]
+      },
+      "unique_constraints": [
+        {
+          "name": "dim_reseller_store_id_key",
+          "type": "UQ",
+          "columns": [
+            "store_id"
+          ]
+        }
+      ],
+      "foreign_keys": [],
+      "check_constraints": [],
+      "referenced_by": [
+        "public.fact_reseller_sales"
+      ]
+    },
+    {
+      "schema": "public",
+      "name": "dim_sales_reason",
+      "full_name": "public.dim_sales_reason",
+      "description": "Motivo de compra declarado por el cliente (solo ventas por internet).",
+      "row_count": 11,
+      "index_count": 0,
+      "columns": [
+        {
+          "name": "sales_reason_key",
+          "type": "integer",
+          "system_type": "integer",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "sales_reason_id",
+          "type": "integer",
+          "system_type": "integer",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "sales_reason_name",
+          "type": "character varying(50)",
+          "system_type": "character varying(50)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "reason_type",
+          "type": "character varying(50)",
+          "system_type": "character varying(50)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        }
+      ],
+      "primary_key": {
+        "name": "dim_sales_reason_pkey",
+        "type": "PK",
+        "columns": [
+          "sales_reason_key"
+        ]
+      },
+      "unique_constraints": [
+        {
+          "name": "dim_sales_reason_sales_reason_id_key",
+          "type": "UQ",
+          "columns": [
+            "sales_reason_id"
+          ]
+        }
+      ],
+      "foreign_keys": [],
+      "check_constraints": [],
+      "referenced_by": [
+        "public.bridge_internet_sales_reason"
+      ]
+    },
+    {
+      "schema": "public",
+      "name": "dim_sales_territory",
+      "full_name": "public.dim_sales_territory",
+      "description": "Territorio de ventas (jerarquía grupo > país > territorio). Conformada entre ambos hechos.",
+      "row_count": 11,
+      "index_count": 0,
+      "columns": [
+        {
+          "name": "sales_territory_key",
+          "type": "integer",
+          "system_type": "integer",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "territory_id",
+          "type": "integer",
+          "system_type": "integer",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "territory_name",
+          "type": "character varying(50)",
+          "system_type": "character varying(50)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "country_region_code",
+          "type": "character varying(3)",
+          "system_type": "character varying(3)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "country_region_name",
+          "type": "character varying(50)",
+          "system_type": "character varying(50)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "territory_group",
+          "type": "character varying(50)",
+          "system_type": "character varying(50)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        }
+      ],
+      "primary_key": {
+        "name": "dim_sales_territory_pkey",
+        "type": "PK",
+        "columns": [
+          "sales_territory_key"
+        ]
+      },
+      "unique_constraints": [
+        {
+          "name": "dim_sales_territory_territory_id_key",
+          "type": "UQ",
+          "columns": [
+            "territory_id"
+          ]
+        }
+      ],
+      "foreign_keys": [],
+      "check_constraints": [],
+      "referenced_by": [
+        "public.fact_internet_sales",
+        "public.fact_reseller_sales"
+      ]
+    },
+    {
+      "schema": "public",
+      "name": "etl_run_log",
+      "full_name": "public.etl_run_log",
+      "description": null,
+      "row_count": 14,
+      "index_count": 0,
+      "columns": [
+        {
+          "name": "log_id",
+          "type": "integer",
+          "system_type": "integer",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "run_id",
+          "type": "character varying(40)",
+          "system_type": "character varying(40)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "step",
+          "type": "character varying(20)",
+          "system_type": "character varying(20)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "object_name",
+          "type": "character varying(60)",
+          "system_type": "character varying(60)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "rows_affected",
+          "type": "bigint",
+          "system_type": "bigint",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "started_at",
+          "type": "timestamp without time zone",
+          "system_type": "timestamp without time zone",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "finished_at",
+          "type": "timestamp without time zone",
+          "system_type": "timestamp without time zone",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "status",
+          "type": "character varying(10)",
+          "system_type": "character varying(10)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "message",
+          "type": "text",
+          "system_type": "text",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        }
+      ],
+      "primary_key": {
+        "name": "etl_run_log_pkey",
+        "type": "PK",
+        "columns": [
+          "log_id"
+        ]
+      },
+      "unique_constraints": [],
+      "foreign_keys": [],
+      "check_constraints": [],
+      "referenced_by": []
+    },
+    {
+      "schema": "public",
+      "name": "fact_internet_sales",
+      "full_name": "public.fact_internet_sales",
+      "description": "Ventas por internet. Grano: una fila por línea de pedido de venta realizado en línea (OnlineOrderFlag = 1) por un cliente individual.",
+      "row_count": 60398,
+      "index_count": 0,
+      "columns": [
+        {
+          "name": "sales_order_number",
+          "type": "character varying(25)",
+          "system_type": "character varying(25)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "sales_order_line_number",
+          "type": "smallint",
+          "system_type": "smallint",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "product_key",
+          "type": "integer",
+          "system_type": "integer",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "order_date_key",
+          "type": "integer",
+          "system_type": "integer",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "due_date_key",
+          "type": "integer",
+          "system_type": "integer",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "ship_date_key",
+          "type": "integer",
+          "system_type": "integer",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "customer_key",
+          "type": "integer",
+          "system_type": "integer",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "promotion_key",
+          "type": "integer",
+          "system_type": "integer",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "currency_key",
+          "type": "integer",
+          "system_type": "integer",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "sales_territory_key",
+          "type": "integer",
+          "system_type": "integer",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "sales_order_id",
+          "type": "integer",
+          "system_type": "integer",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "sales_order_detail_id",
+          "type": "integer",
+          "system_type": "integer",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "revision_number",
+          "type": "smallint",
+          "system_type": "smallint",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "carrier_tracking_number",
+          "type": "character varying(25)",
+          "system_type": "character varying(25)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "customer_po_number",
+          "type": "character varying(25)",
+          "system_type": "character varying(25)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "order_quantity",
+          "type": "smallint",
+          "system_type": "smallint",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "unit_price",
+          "type": "numeric(19,4)",
+          "system_type": "numeric(19,4)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "extended_amount",
+          "type": "numeric(19,4)",
+          "system_type": "numeric(19,4)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "unit_price_discount_pct",
+          "type": "numeric(10,4)",
+          "system_type": "numeric(10,4)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "discount_amount",
+          "type": "numeric(19,4)",
+          "system_type": "numeric(19,4)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "product_standard_cost",
+          "type": "numeric(19,4)",
+          "system_type": "numeric(19,4)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "total_product_cost",
+          "type": "numeric(19,4)",
+          "system_type": "numeric(19,4)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "sales_amount",
+          "type": "numeric(19,4)",
+          "system_type": "numeric(19,4)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "tax_amount",
+          "type": "numeric(19,4)",
+          "system_type": "numeric(19,4)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "freight",
+          "type": "numeric(19,4)",
+          "system_type": "numeric(19,4)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "gross_margin",
+          "type": "numeric(19,4)",
+          "system_type": "numeric(19,4)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "order_date",
+          "type": "date",
+          "system_type": "date",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "due_date",
+          "type": "date",
+          "system_type": "date",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "ship_date",
+          "type": "date",
+          "system_type": "date",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        }
+      ],
+      "primary_key": {
+        "name": "fact_internet_sales_pkey",
+        "type": "PK",
+        "columns": [
+          "sales_order_number",
+          "sales_order_line_number"
+        ]
+      },
+      "unique_constraints": [],
+      "foreign_keys": [
+        {
+          "name": "fact_internet_sales_currency_key_fkey",
+          "columns": [
+            "currency_key"
+          ],
+          "ref_table": "public.dim_currency",
+          "ref_columns": [
+            "currency_key"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        },
+        {
+          "name": "fact_internet_sales_customer_key_fkey",
+          "columns": [
+            "customer_key"
+          ],
+          "ref_table": "public.dim_customer",
+          "ref_columns": [
+            "customer_key"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        },
+        {
+          "name": "fact_internet_sales_due_date_key_fkey",
+          "columns": [
+            "due_date_key"
+          ],
+          "ref_table": "public.dim_date",
+          "ref_columns": [
+            "date_key"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        },
+        {
+          "name": "fact_internet_sales_order_date_key_fkey",
+          "columns": [
+            "order_date_key"
+          ],
+          "ref_table": "public.dim_date",
+          "ref_columns": [
+            "date_key"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        },
+        {
+          "name": "fact_internet_sales_product_key_fkey",
+          "columns": [
+            "product_key"
+          ],
+          "ref_table": "public.dim_product",
+          "ref_columns": [
+            "product_key"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        },
+        {
+          "name": "fact_internet_sales_promotion_key_fkey",
+          "columns": [
+            "promotion_key"
+          ],
+          "ref_table": "public.dim_promotion",
+          "ref_columns": [
+            "promotion_key"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        },
+        {
+          "name": "fact_internet_sales_sales_territory_key_fkey",
+          "columns": [
+            "sales_territory_key"
+          ],
+          "ref_table": "public.dim_sales_territory",
+          "ref_columns": [
+            "sales_territory_key"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        },
+        {
+          "name": "fact_internet_sales_ship_date_key_fkey",
+          "columns": [
+            "ship_date_key"
+          ],
+          "ref_table": "public.dim_date",
+          "ref_columns": [
+            "date_key"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        }
+      ],
+      "check_constraints": [],
+      "referenced_by": []
+    },
+    {
+      "schema": "public",
+      "name": "fact_reseller_sales",
+      "full_name": "public.fact_reseller_sales",
+      "description": "Ventas por revendedores. Grano: una fila por línea de pedido de venta tomado por un vendedor (OnlineOrderFlag = 0) a una tienda revendedora.",
+      "row_count": 60919,
+      "index_count": 0,
+      "columns": [
+        {
+          "name": "sales_order_number",
+          "type": "character varying(25)",
+          "system_type": "character varying(25)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "sales_order_line_number",
+          "type": "smallint",
+          "system_type": "smallint",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "product_key",
+          "type": "integer",
+          "system_type": "integer",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "order_date_key",
+          "type": "integer",
+          "system_type": "integer",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "due_date_key",
+          "type": "integer",
+          "system_type": "integer",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "ship_date_key",
+          "type": "integer",
+          "system_type": "integer",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "reseller_key",
+          "type": "integer",
+          "system_type": "integer",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "employee_key",
+          "type": "integer",
+          "system_type": "integer",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "promotion_key",
+          "type": "integer",
+          "system_type": "integer",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "currency_key",
+          "type": "integer",
+          "system_type": "integer",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "sales_territory_key",
+          "type": "integer",
+          "system_type": "integer",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "sales_order_id",
+          "type": "integer",
+          "system_type": "integer",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "sales_order_detail_id",
+          "type": "integer",
+          "system_type": "integer",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "revision_number",
+          "type": "smallint",
+          "system_type": "smallint",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "carrier_tracking_number",
+          "type": "character varying(25)",
+          "system_type": "character varying(25)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "customer_po_number",
+          "type": "character varying(25)",
+          "system_type": "character varying(25)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "order_quantity",
+          "type": "smallint",
+          "system_type": "smallint",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "unit_price",
+          "type": "numeric(19,4)",
+          "system_type": "numeric(19,4)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "extended_amount",
+          "type": "numeric(19,4)",
+          "system_type": "numeric(19,4)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "unit_price_discount_pct",
+          "type": "numeric(10,4)",
+          "system_type": "numeric(10,4)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "discount_amount",
+          "type": "numeric(19,4)",
+          "system_type": "numeric(19,4)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "product_standard_cost",
+          "type": "numeric(19,4)",
+          "system_type": "numeric(19,4)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "total_product_cost",
+          "type": "numeric(19,4)",
+          "system_type": "numeric(19,4)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "sales_amount",
+          "type": "numeric(19,4)",
+          "system_type": "numeric(19,4)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "tax_amount",
+          "type": "numeric(19,4)",
+          "system_type": "numeric(19,4)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "freight",
+          "type": "numeric(19,4)",
+          "system_type": "numeric(19,4)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "gross_margin",
+          "type": "numeric(19,4)",
+          "system_type": "numeric(19,4)",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "order_date",
+          "type": "date",
+          "system_type": "date",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "due_date",
+          "type": "date",
+          "system_type": "date",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "ship_date",
+          "type": "date",
+          "system_type": "date",
+          "engine": "postgres",
+          "max_length": null,
+          "precision": null,
+          "scale": null,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        }
+      ],
+      "primary_key": {
+        "name": "fact_reseller_sales_pkey",
+        "type": "PK",
+        "columns": [
+          "sales_order_number",
+          "sales_order_line_number"
+        ]
+      },
+      "unique_constraints": [],
+      "foreign_keys": [
+        {
+          "name": "fact_reseller_sales_currency_key_fkey",
+          "columns": [
+            "currency_key"
+          ],
+          "ref_table": "public.dim_currency",
+          "ref_columns": [
+            "currency_key"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        },
+        {
+          "name": "fact_reseller_sales_due_date_key_fkey",
+          "columns": [
+            "due_date_key"
+          ],
+          "ref_table": "public.dim_date",
+          "ref_columns": [
+            "date_key"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        },
+        {
+          "name": "fact_reseller_sales_employee_key_fkey",
+          "columns": [
+            "employee_key"
+          ],
+          "ref_table": "public.dim_employee",
+          "ref_columns": [
+            "employee_key"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        },
+        {
+          "name": "fact_reseller_sales_order_date_key_fkey",
+          "columns": [
+            "order_date_key"
+          ],
+          "ref_table": "public.dim_date",
+          "ref_columns": [
+            "date_key"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        },
+        {
+          "name": "fact_reseller_sales_product_key_fkey",
+          "columns": [
+            "product_key"
+          ],
+          "ref_table": "public.dim_product",
+          "ref_columns": [
+            "product_key"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        },
+        {
+          "name": "fact_reseller_sales_promotion_key_fkey",
+          "columns": [
+            "promotion_key"
+          ],
+          "ref_table": "public.dim_promotion",
+          "ref_columns": [
+            "promotion_key"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        },
+        {
+          "name": "fact_reseller_sales_reseller_key_fkey",
+          "columns": [
+            "reseller_key"
+          ],
+          "ref_table": "public.dim_reseller",
+          "ref_columns": [
+            "reseller_key"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        },
+        {
+          "name": "fact_reseller_sales_sales_territory_key_fkey",
+          "columns": [
+            "sales_territory_key"
+          ],
+          "ref_table": "public.dim_sales_territory",
+          "ref_columns": [
+            "sales_territory_key"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        },
+        {
+          "name": "fact_reseller_sales_ship_date_key_fkey",
+          "columns": [
+            "ship_date_key"
+          ],
+          "ref_table": "public.dim_date",
+          "ref_columns": [
+            "date_key"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        }
+      ],
+      "check_constraints": [],
+      "referenced_by": []
+    }
+  ],
+  "objects": [],
+  "user_types": [],
+  "summary": {
+    "schemas": 1,
+    "tables": 13,
+    "columns": 232,
+    "foreign_keys": 19,
+    "rows": 170670,
+    "views": 0,
+    "procedures": 0,
+    "functions": 0,
+    "triggers": 0,
+    "user_types": 0
+  }
+}

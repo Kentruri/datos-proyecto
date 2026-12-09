@@ -1,0 +1,6052 @@
+{
+  "database": "AdventureWorksDW2025",
+  "extracted_at": "2026-09-27T16:42:13",
+  "info": {
+    "name": "AdventureWorksDW2025",
+    "compatibility_level": 170,
+    "collation_name": "SQL_Latin1_General_CP1_CI_AS",
+    "size_mb": 208
+  },
+  "schemas": [
+    {
+      "schema_id": 1,
+      "name": "dbo",
+      "description": null
+    }
+  ],
+  "tables": [
+    {
+      "schema": "dbo",
+      "name": "AdventureWorksDWBuildVersion",
+      "full_name": "dbo.AdventureWorksDWBuildVersion",
+      "description": null,
+      "row_count": 1,
+      "index_count": 0,
+      "columns": [
+        {
+          "name": "DBVersion",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "VersionDate",
+          "type": "datetime",
+          "system_type": "datetime",
+          "max_length": 8,
+          "precision": 23,
+          "scale": 3,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        }
+      ],
+      "primary_key": null,
+      "unique_constraints": [],
+      "foreign_keys": [],
+      "check_constraints": [],
+      "referenced_by": []
+    },
+    {
+      "schema": "dbo",
+      "name": "DatabaseLog",
+      "full_name": "dbo.DatabaseLog",
+      "description": null,
+      "row_count": 96,
+      "index_count": 1,
+      "columns": [
+        {
+          "name": "DatabaseLogID",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": true,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "PostTime",
+          "type": "datetime",
+          "system_type": "datetime",
+          "max_length": 8,
+          "precision": 23,
+          "scale": 3,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "DatabaseUser",
+          "type": "sysname",
+          "system_type": "nvarchar",
+          "max_length": 256,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "Event",
+          "type": "sysname",
+          "system_type": "nvarchar",
+          "max_length": 256,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "Schema",
+          "type": "sysname",
+          "system_type": "nvarchar",
+          "max_length": 256,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "Object",
+          "type": "sysname",
+          "system_type": "nvarchar",
+          "max_length": 256,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "TSQL",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": -1,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "XmlEvent",
+          "type": "xml",
+          "system_type": "xml",
+          "max_length": -1,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        }
+      ],
+      "primary_key": {
+        "name": "PK_DatabaseLog_DatabaseLogID",
+        "type": "PK",
+        "columns": [
+          "DatabaseLogID"
+        ]
+      },
+      "unique_constraints": [],
+      "foreign_keys": [],
+      "check_constraints": [],
+      "referenced_by": []
+    },
+    {
+      "schema": "dbo",
+      "name": "DimAccount",
+      "full_name": "dbo.DimAccount",
+      "description": null,
+      "row_count": 99,
+      "index_count": 1,
+      "columns": [
+        {
+          "name": "AccountKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": true,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "ParentAccountKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "AccountCodeAlternateKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "ParentAccountCodeAlternateKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "AccountDescription",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "AccountType",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "Operator",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "CustomMembers",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 600,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "ValueType",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "CustomMemberOptions",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 400,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        }
+      ],
+      "primary_key": {
+        "name": "PK_DimAccount",
+        "type": "PK",
+        "columns": [
+          "AccountKey"
+        ]
+      },
+      "unique_constraints": [],
+      "foreign_keys": [
+        {
+          "name": "FK_DimAccount_DimAccount",
+          "columns": [
+            "ParentAccountKey"
+          ],
+          "ref_table": "dbo.DimAccount",
+          "ref_columns": [
+            "AccountKey"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        }
+      ],
+      "check_constraints": [],
+      "referenced_by": [
+        "dbo.DimAccount",
+        "dbo.FactFinance"
+      ]
+    },
+    {
+      "schema": "dbo",
+      "name": "DimCurrency",
+      "full_name": "dbo.DimCurrency",
+      "description": null,
+      "row_count": 105,
+      "index_count": 2,
+      "columns": [
+        {
+          "name": "CurrencyKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": true,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "CurrencyAlternateKey",
+          "type": "nchar",
+          "system_type": "nchar",
+          "max_length": 6,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "CurrencyName",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        }
+      ],
+      "primary_key": {
+        "name": "PK_DimCurrency_CurrencyKey",
+        "type": "PK",
+        "columns": [
+          "CurrencyKey"
+        ]
+      },
+      "unique_constraints": [],
+      "foreign_keys": [],
+      "check_constraints": [],
+      "referenced_by": [
+        "dbo.DimOrganization",
+        "dbo.FactCurrencyRate",
+        "dbo.FactInternetSales",
+        "dbo.FactResellerSales"
+      ]
+    },
+    {
+      "schema": "dbo",
+      "name": "DimCustomer",
+      "full_name": "dbo.DimCustomer",
+      "description": null,
+      "row_count": 18484,
+      "index_count": 2,
+      "columns": [
+        {
+          "name": "CustomerKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": true,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "GeographyKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "CustomerAlternateKey",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 30,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "Title",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 16,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "FirstName",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "MiddleName",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "LastName",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "NameStyle",
+          "type": "bit",
+          "system_type": "bit",
+          "max_length": 1,
+          "precision": 1,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "BirthDate",
+          "type": "date",
+          "system_type": "date",
+          "max_length": 3,
+          "precision": 10,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "MaritalStatus",
+          "type": "nchar",
+          "system_type": "nchar",
+          "max_length": 2,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "Suffix",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 20,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "Gender",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 2,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "EmailAddress",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "YearlyIncome",
+          "type": "money",
+          "system_type": "money",
+          "max_length": 8,
+          "precision": 19,
+          "scale": 4,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "TotalChildren",
+          "type": "tinyint",
+          "system_type": "tinyint",
+          "max_length": 1,
+          "precision": 3,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "NumberChildrenAtHome",
+          "type": "tinyint",
+          "system_type": "tinyint",
+          "max_length": 1,
+          "precision": 3,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "EnglishEducation",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 80,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "SpanishEducation",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 80,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "FrenchEducation",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 80,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "EnglishOccupation",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 200,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "SpanishOccupation",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 200,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "FrenchOccupation",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 200,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "HouseOwnerFlag",
+          "type": "nchar",
+          "system_type": "nchar",
+          "max_length": 2,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "NumberCarsOwned",
+          "type": "tinyint",
+          "system_type": "tinyint",
+          "max_length": 1,
+          "precision": 3,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "AddressLine1",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 240,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "AddressLine2",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 240,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "Phone",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 40,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "DateFirstPurchase",
+          "type": "date",
+          "system_type": "date",
+          "max_length": 3,
+          "precision": 10,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "CommuteDistance",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 30,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        }
+      ],
+      "primary_key": {
+        "name": "PK_DimCustomer_CustomerKey",
+        "type": "PK",
+        "columns": [
+          "CustomerKey"
+        ]
+      },
+      "unique_constraints": [],
+      "foreign_keys": [
+        {
+          "name": "FK_DimCustomer_DimGeography",
+          "columns": [
+            "GeographyKey"
+          ],
+          "ref_table": "dbo.DimGeography",
+          "ref_columns": [
+            "GeographyKey"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        }
+      ],
+      "check_constraints": [],
+      "referenced_by": [
+        "dbo.FactInternetSales",
+        "dbo.FactSurveyResponse"
+      ]
+    },
+    {
+      "schema": "dbo",
+      "name": "DimDate",
+      "full_name": "dbo.DimDate",
+      "description": null,
+      "row_count": 3652,
+      "index_count": 2,
+      "columns": [
+        {
+          "name": "DateKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "FullDateAlternateKey",
+          "type": "date",
+          "system_type": "date",
+          "max_length": 3,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "DayNumberOfWeek",
+          "type": "tinyint",
+          "system_type": "tinyint",
+          "max_length": 1,
+          "precision": 3,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "EnglishDayNameOfWeek",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 20,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "SpanishDayNameOfWeek",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 20,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "FrenchDayNameOfWeek",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 20,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "DayNumberOfMonth",
+          "type": "tinyint",
+          "system_type": "tinyint",
+          "max_length": 1,
+          "precision": 3,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "DayNumberOfYear",
+          "type": "smallint",
+          "system_type": "smallint",
+          "max_length": 2,
+          "precision": 5,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "WeekNumberOfYear",
+          "type": "tinyint",
+          "system_type": "tinyint",
+          "max_length": 1,
+          "precision": 3,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "EnglishMonthName",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 20,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "SpanishMonthName",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 20,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "FrenchMonthName",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 20,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "MonthNumberOfYear",
+          "type": "tinyint",
+          "system_type": "tinyint",
+          "max_length": 1,
+          "precision": 3,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "CalendarQuarter",
+          "type": "tinyint",
+          "system_type": "tinyint",
+          "max_length": 1,
+          "precision": 3,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "CalendarYear",
+          "type": "smallint",
+          "system_type": "smallint",
+          "max_length": 2,
+          "precision": 5,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "CalendarSemester",
+          "type": "tinyint",
+          "system_type": "tinyint",
+          "max_length": 1,
+          "precision": 3,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "FiscalQuarter",
+          "type": "tinyint",
+          "system_type": "tinyint",
+          "max_length": 1,
+          "precision": 3,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "FiscalYear",
+          "type": "smallint",
+          "system_type": "smallint",
+          "max_length": 2,
+          "precision": 5,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "FiscalSemester",
+          "type": "tinyint",
+          "system_type": "tinyint",
+          "max_length": 1,
+          "precision": 3,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        }
+      ],
+      "primary_key": {
+        "name": "PK_DimDate_DateKey",
+        "type": "PK",
+        "columns": [
+          "DateKey"
+        ]
+      },
+      "unique_constraints": [],
+      "foreign_keys": [],
+      "check_constraints": [],
+      "referenced_by": [
+        "dbo.FactCallCenter",
+        "dbo.FactCurrencyRate",
+        "dbo.FactFinance",
+        "dbo.FactInternetSales",
+        "dbo.FactProductInventory",
+        "dbo.FactResellerSales",
+        "dbo.FactSalesQuota",
+        "dbo.FactSurveyResponse"
+      ]
+    },
+    {
+      "schema": "dbo",
+      "name": "DimDepartmentGroup",
+      "full_name": "dbo.DimDepartmentGroup",
+      "description": null,
+      "row_count": 7,
+      "index_count": 1,
+      "columns": [
+        {
+          "name": "DepartmentGroupKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": true,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "ParentDepartmentGroupKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "DepartmentGroupName",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        }
+      ],
+      "primary_key": {
+        "name": "PK_DimDepartmentGroup",
+        "type": "PK",
+        "columns": [
+          "DepartmentGroupKey"
+        ]
+      },
+      "unique_constraints": [],
+      "foreign_keys": [
+        {
+          "name": "FK_DimDepartmentGroup_DimDepartmentGroup",
+          "columns": [
+            "ParentDepartmentGroupKey"
+          ],
+          "ref_table": "dbo.DimDepartmentGroup",
+          "ref_columns": [
+            "DepartmentGroupKey"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        }
+      ],
+      "check_constraints": [],
+      "referenced_by": [
+        "dbo.DimDepartmentGroup",
+        "dbo.FactFinance"
+      ]
+    },
+    {
+      "schema": "dbo",
+      "name": "DimEmployee",
+      "full_name": "dbo.DimEmployee",
+      "description": null,
+      "row_count": 296,
+      "index_count": 1,
+      "columns": [
+        {
+          "name": "EmployeeKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": true,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "ParentEmployeeKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "EmployeeNationalIDAlternateKey",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 30,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "ParentEmployeeNationalIDAlternateKey",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 30,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "SalesTerritoryKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "FirstName",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "LastName",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "MiddleName",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "NameStyle",
+          "type": "bit",
+          "system_type": "bit",
+          "max_length": 1,
+          "precision": 1,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "Title",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "HireDate",
+          "type": "date",
+          "system_type": "date",
+          "max_length": 3,
+          "precision": 10,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "BirthDate",
+          "type": "date",
+          "system_type": "date",
+          "max_length": 3,
+          "precision": 10,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "LoginID",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 512,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "EmailAddress",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "Phone",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 50,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "MaritalStatus",
+          "type": "nchar",
+          "system_type": "nchar",
+          "max_length": 2,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "EmergencyContactName",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "EmergencyContactPhone",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 50,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "SalariedFlag",
+          "type": "bit",
+          "system_type": "bit",
+          "max_length": 1,
+          "precision": 1,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "Gender",
+          "type": "nchar",
+          "system_type": "nchar",
+          "max_length": 2,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "PayFrequency",
+          "type": "tinyint",
+          "system_type": "tinyint",
+          "max_length": 1,
+          "precision": 3,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "BaseRate",
+          "type": "money",
+          "system_type": "money",
+          "max_length": 8,
+          "precision": 19,
+          "scale": 4,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "VacationHours",
+          "type": "smallint",
+          "system_type": "smallint",
+          "max_length": 2,
+          "precision": 5,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "SickLeaveHours",
+          "type": "smallint",
+          "system_type": "smallint",
+          "max_length": 2,
+          "precision": 5,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "CurrentFlag",
+          "type": "bit",
+          "system_type": "bit",
+          "max_length": 1,
+          "precision": 1,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "SalesPersonFlag",
+          "type": "bit",
+          "system_type": "bit",
+          "max_length": 1,
+          "precision": 1,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "DepartmentName",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "StartDate",
+          "type": "date",
+          "system_type": "date",
+          "max_length": 3,
+          "precision": 10,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "EndDate",
+          "type": "date",
+          "system_type": "date",
+          "max_length": 3,
+          "precision": 10,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "Status",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "EmployeePhoto",
+          "type": "varbinary",
+          "system_type": "varbinary",
+          "max_length": -1,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        }
+      ],
+      "primary_key": {
+        "name": "PK_DimEmployee_EmployeeKey",
+        "type": "PK",
+        "columns": [
+          "EmployeeKey"
+        ]
+      },
+      "unique_constraints": [],
+      "foreign_keys": [
+        {
+          "name": "FK_DimEmployee_DimEmployee",
+          "columns": [
+            "ParentEmployeeKey"
+          ],
+          "ref_table": "dbo.DimEmployee",
+          "ref_columns": [
+            "EmployeeKey"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        },
+        {
+          "name": "FK_DimEmployee_DimSalesTerritory",
+          "columns": [
+            "SalesTerritoryKey"
+          ],
+          "ref_table": "dbo.DimSalesTerritory",
+          "ref_columns": [
+            "SalesTerritoryKey"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        }
+      ],
+      "check_constraints": [],
+      "referenced_by": [
+        "dbo.DimEmployee",
+        "dbo.FactResellerSales",
+        "dbo.FactSalesQuota"
+      ]
+    },
+    {
+      "schema": "dbo",
+      "name": "DimGeography",
+      "full_name": "dbo.DimGeography",
+      "description": null,
+      "row_count": 655,
+      "index_count": 1,
+      "columns": [
+        {
+          "name": "GeographyKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": true,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "City",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 60,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "StateProvinceCode",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 6,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "StateProvinceName",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "CountryRegionCode",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 6,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "EnglishCountryRegionName",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "SpanishCountryRegionName",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "FrenchCountryRegionName",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "PostalCode",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 30,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "SalesTerritoryKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "IpAddressLocator",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 30,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        }
+      ],
+      "primary_key": {
+        "name": "PK_DimGeography_GeographyKey",
+        "type": "PK",
+        "columns": [
+          "GeographyKey"
+        ]
+      },
+      "unique_constraints": [],
+      "foreign_keys": [
+        {
+          "name": "FK_DimGeography_DimSalesTerritory",
+          "columns": [
+            "SalesTerritoryKey"
+          ],
+          "ref_table": "dbo.DimSalesTerritory",
+          "ref_columns": [
+            "SalesTerritoryKey"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        }
+      ],
+      "check_constraints": [],
+      "referenced_by": [
+        "dbo.DimCustomer",
+        "dbo.DimReseller"
+      ]
+    },
+    {
+      "schema": "dbo",
+      "name": "DimOrganization",
+      "full_name": "dbo.DimOrganization",
+      "description": null,
+      "row_count": 14,
+      "index_count": 1,
+      "columns": [
+        {
+          "name": "OrganizationKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": true,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "ParentOrganizationKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "PercentageOfOwnership",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 32,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "OrganizationName",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "CurrencyKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        }
+      ],
+      "primary_key": {
+        "name": "PK_DimOrganization",
+        "type": "PK",
+        "columns": [
+          "OrganizationKey"
+        ]
+      },
+      "unique_constraints": [],
+      "foreign_keys": [
+        {
+          "name": "FK_DimOrganization_DimCurrency",
+          "columns": [
+            "CurrencyKey"
+          ],
+          "ref_table": "dbo.DimCurrency",
+          "ref_columns": [
+            "CurrencyKey"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        },
+        {
+          "name": "FK_DimOrganization_DimOrganization",
+          "columns": [
+            "ParentOrganizationKey"
+          ],
+          "ref_table": "dbo.DimOrganization",
+          "ref_columns": [
+            "OrganizationKey"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        }
+      ],
+      "check_constraints": [],
+      "referenced_by": [
+        "dbo.DimOrganization",
+        "dbo.FactFinance"
+      ]
+    },
+    {
+      "schema": "dbo",
+      "name": "DimProduct",
+      "full_name": "dbo.DimProduct",
+      "description": null,
+      "row_count": 606,
+      "index_count": 2,
+      "columns": [
+        {
+          "name": "ProductKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": true,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "ProductAlternateKey",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 50,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "ProductSubcategoryKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "WeightUnitMeasureCode",
+          "type": "nchar",
+          "system_type": "nchar",
+          "max_length": 6,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "SizeUnitMeasureCode",
+          "type": "nchar",
+          "system_type": "nchar",
+          "max_length": 6,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "EnglishProductName",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "SpanishProductName",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "FrenchProductName",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "StandardCost",
+          "type": "money",
+          "system_type": "money",
+          "max_length": 8,
+          "precision": 19,
+          "scale": 4,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "FinishedGoodsFlag",
+          "type": "bit",
+          "system_type": "bit",
+          "max_length": 1,
+          "precision": 1,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "Color",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 30,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "SafetyStockLevel",
+          "type": "smallint",
+          "system_type": "smallint",
+          "max_length": 2,
+          "precision": 5,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "ReorderPoint",
+          "type": "smallint",
+          "system_type": "smallint",
+          "max_length": 2,
+          "precision": 5,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "ListPrice",
+          "type": "money",
+          "system_type": "money",
+          "max_length": 8,
+          "precision": 19,
+          "scale": 4,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "Size",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "SizeRange",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "Weight",
+          "type": "float",
+          "system_type": "float",
+          "max_length": 8,
+          "precision": 53,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "DaysToManufacture",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "ProductLine",
+          "type": "nchar",
+          "system_type": "nchar",
+          "max_length": 4,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "DealerPrice",
+          "type": "money",
+          "system_type": "money",
+          "max_length": 8,
+          "precision": 19,
+          "scale": 4,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "Class",
+          "type": "nchar",
+          "system_type": "nchar",
+          "max_length": 4,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "Style",
+          "type": "nchar",
+          "system_type": "nchar",
+          "max_length": 4,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "ModelName",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "LargePhoto",
+          "type": "varbinary",
+          "system_type": "varbinary",
+          "max_length": -1,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "EnglishDescription",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 800,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "FrenchDescription",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 800,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "ChineseDescription",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 800,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "ArabicDescription",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 800,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "HebrewDescription",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 800,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "ThaiDescription",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 800,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "GermanDescription",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 800,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "JapaneseDescription",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 800,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "TurkishDescription",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 800,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "StartDate",
+          "type": "datetime",
+          "system_type": "datetime",
+          "max_length": 8,
+          "precision": 23,
+          "scale": 3,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "EndDate",
+          "type": "datetime",
+          "system_type": "datetime",
+          "max_length": 8,
+          "precision": 23,
+          "scale": 3,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "Status",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 14,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        }
+      ],
+      "primary_key": {
+        "name": "PK_DimProduct_ProductKey",
+        "type": "PK",
+        "columns": [
+          "ProductKey"
+        ]
+      },
+      "unique_constraints": [
+        {
+          "name": "AK_DimProduct_ProductAlternateKey_StartDate",
+          "type": "UQ",
+          "columns": [
+            "ProductAlternateKey",
+            "StartDate"
+          ]
+        }
+      ],
+      "foreign_keys": [
+        {
+          "name": "FK_DimProduct_DimProductSubcategory",
+          "columns": [
+            "ProductSubcategoryKey"
+          ],
+          "ref_table": "dbo.DimProductSubcategory",
+          "ref_columns": [
+            "ProductSubcategoryKey"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        }
+      ],
+      "check_constraints": [],
+      "referenced_by": [
+        "dbo.FactInternetSales",
+        "dbo.FactProductInventory",
+        "dbo.FactResellerSales"
+      ]
+    },
+    {
+      "schema": "dbo",
+      "name": "DimProductCategory",
+      "full_name": "dbo.DimProductCategory",
+      "description": null,
+      "row_count": 4,
+      "index_count": 2,
+      "columns": [
+        {
+          "name": "ProductCategoryKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": true,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "ProductCategoryAlternateKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "EnglishProductCategoryName",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "SpanishProductCategoryName",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "FrenchProductCategoryName",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        }
+      ],
+      "primary_key": {
+        "name": "PK_DimProductCategory_ProductCategoryKey",
+        "type": "PK",
+        "columns": [
+          "ProductCategoryKey"
+        ]
+      },
+      "unique_constraints": [
+        {
+          "name": "AK_DimProductCategory_ProductCategoryAlternateKey",
+          "type": "UQ",
+          "columns": [
+            "ProductCategoryAlternateKey"
+          ]
+        }
+      ],
+      "foreign_keys": [],
+      "check_constraints": [],
+      "referenced_by": [
+        "dbo.DimProductSubcategory"
+      ]
+    },
+    {
+      "schema": "dbo",
+      "name": "DimProductSubcategory",
+      "full_name": "dbo.DimProductSubcategory",
+      "description": null,
+      "row_count": 37,
+      "index_count": 2,
+      "columns": [
+        {
+          "name": "ProductSubcategoryKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": true,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "ProductSubcategoryAlternateKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "EnglishProductSubcategoryName",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "SpanishProductSubcategoryName",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "FrenchProductSubcategoryName",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "ProductCategoryKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        }
+      ],
+      "primary_key": {
+        "name": "PK_DimProductSubcategory_ProductSubcategoryKey",
+        "type": "PK",
+        "columns": [
+          "ProductSubcategoryKey"
+        ]
+      },
+      "unique_constraints": [
+        {
+          "name": "AK_DimProductSubcategory_ProductSubcategoryAlternateKey",
+          "type": "UQ",
+          "columns": [
+            "ProductSubcategoryAlternateKey"
+          ]
+        }
+      ],
+      "foreign_keys": [
+        {
+          "name": "FK_DimProductSubcategory_DimProductCategory",
+          "columns": [
+            "ProductCategoryKey"
+          ],
+          "ref_table": "dbo.DimProductCategory",
+          "ref_columns": [
+            "ProductCategoryKey"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        }
+      ],
+      "check_constraints": [],
+      "referenced_by": [
+        "dbo.DimProduct"
+      ]
+    },
+    {
+      "schema": "dbo",
+      "name": "DimPromotion",
+      "full_name": "dbo.DimPromotion",
+      "description": null,
+      "row_count": 16,
+      "index_count": 2,
+      "columns": [
+        {
+          "name": "PromotionKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": true,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "PromotionAlternateKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "EnglishPromotionName",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 510,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "SpanishPromotionName",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 510,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "FrenchPromotionName",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 510,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "DiscountPct",
+          "type": "float",
+          "system_type": "float",
+          "max_length": 8,
+          "precision": 53,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "EnglishPromotionType",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "SpanishPromotionType",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "FrenchPromotionType",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "EnglishPromotionCategory",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "SpanishPromotionCategory",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "FrenchPromotionCategory",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "StartDate",
+          "type": "datetime",
+          "system_type": "datetime",
+          "max_length": 8,
+          "precision": 23,
+          "scale": 3,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "EndDate",
+          "type": "datetime",
+          "system_type": "datetime",
+          "max_length": 8,
+          "precision": 23,
+          "scale": 3,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "MinQty",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "MaxQty",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        }
+      ],
+      "primary_key": {
+        "name": "PK_DimPromotion_PromotionKey",
+        "type": "PK",
+        "columns": [
+          "PromotionKey"
+        ]
+      },
+      "unique_constraints": [
+        {
+          "name": "AK_DimPromotion_PromotionAlternateKey",
+          "type": "UQ",
+          "columns": [
+            "PromotionAlternateKey"
+          ]
+        }
+      ],
+      "foreign_keys": [],
+      "check_constraints": [],
+      "referenced_by": [
+        "dbo.FactInternetSales",
+        "dbo.FactResellerSales"
+      ]
+    },
+    {
+      "schema": "dbo",
+      "name": "DimReseller",
+      "full_name": "dbo.DimReseller",
+      "description": null,
+      "row_count": 701,
+      "index_count": 2,
+      "columns": [
+        {
+          "name": "ResellerKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": true,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "GeographyKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "ResellerAlternateKey",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 30,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "Phone",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 50,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "BusinessType",
+          "type": "varchar",
+          "system_type": "varchar",
+          "max_length": 20,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "ResellerName",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "NumberEmployees",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "OrderFrequency",
+          "type": "char",
+          "system_type": "char",
+          "max_length": 1,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "OrderMonth",
+          "type": "tinyint",
+          "system_type": "tinyint",
+          "max_length": 1,
+          "precision": 3,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "FirstOrderYear",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "LastOrderYear",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "ProductLine",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "AddressLine1",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 120,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "AddressLine2",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 120,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "AnnualSales",
+          "type": "money",
+          "system_type": "money",
+          "max_length": 8,
+          "precision": 19,
+          "scale": 4,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "BankName",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "MinPaymentType",
+          "type": "tinyint",
+          "system_type": "tinyint",
+          "max_length": 1,
+          "precision": 3,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "MinPaymentAmount",
+          "type": "money",
+          "system_type": "money",
+          "max_length": 8,
+          "precision": 19,
+          "scale": 4,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "AnnualRevenue",
+          "type": "money",
+          "system_type": "money",
+          "max_length": 8,
+          "precision": 19,
+          "scale": 4,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "YearOpened",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        }
+      ],
+      "primary_key": {
+        "name": "PK_DimReseller_ResellerKey",
+        "type": "PK",
+        "columns": [
+          "ResellerKey"
+        ]
+      },
+      "unique_constraints": [
+        {
+          "name": "AK_DimReseller_ResellerAlternateKey",
+          "type": "UQ",
+          "columns": [
+            "ResellerAlternateKey"
+          ]
+        }
+      ],
+      "foreign_keys": [
+        {
+          "name": "FK_DimReseller_DimGeography",
+          "columns": [
+            "GeographyKey"
+          ],
+          "ref_table": "dbo.DimGeography",
+          "ref_columns": [
+            "GeographyKey"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        }
+      ],
+      "check_constraints": [],
+      "referenced_by": [
+        "dbo.FactResellerSales"
+      ]
+    },
+    {
+      "schema": "dbo",
+      "name": "DimSalesReason",
+      "full_name": "dbo.DimSalesReason",
+      "description": null,
+      "row_count": 10,
+      "index_count": 1,
+      "columns": [
+        {
+          "name": "SalesReasonKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": true,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "SalesReasonAlternateKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "SalesReasonName",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "SalesReasonReasonType",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        }
+      ],
+      "primary_key": {
+        "name": "PK_DimSalesReason_SalesReasonKey",
+        "type": "PK",
+        "columns": [
+          "SalesReasonKey"
+        ]
+      },
+      "unique_constraints": [],
+      "foreign_keys": [],
+      "check_constraints": [],
+      "referenced_by": [
+        "dbo.FactInternetSalesReason"
+      ]
+    },
+    {
+      "schema": "dbo",
+      "name": "DimSalesTerritory",
+      "full_name": "dbo.DimSalesTerritory",
+      "description": null,
+      "row_count": 11,
+      "index_count": 2,
+      "columns": [
+        {
+          "name": "SalesTerritoryKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": true,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "SalesTerritoryAlternateKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "SalesTerritoryRegion",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "SalesTerritoryCountry",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "SalesTerritoryGroup",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "SalesTerritoryImage",
+          "type": "varbinary",
+          "system_type": "varbinary",
+          "max_length": -1,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        }
+      ],
+      "primary_key": {
+        "name": "PK_DimSalesTerritory_SalesTerritoryKey",
+        "type": "PK",
+        "columns": [
+          "SalesTerritoryKey"
+        ]
+      },
+      "unique_constraints": [
+        {
+          "name": "AK_DimSalesTerritory_SalesTerritoryAlternateKey",
+          "type": "UQ",
+          "columns": [
+            "SalesTerritoryAlternateKey"
+          ]
+        }
+      ],
+      "foreign_keys": [],
+      "check_constraints": [],
+      "referenced_by": [
+        "dbo.DimEmployee",
+        "dbo.DimGeography",
+        "dbo.FactInternetSales",
+        "dbo.FactResellerSales"
+      ]
+    },
+    {
+      "schema": "dbo",
+      "name": "DimScenario",
+      "full_name": "dbo.DimScenario",
+      "description": null,
+      "row_count": 3,
+      "index_count": 1,
+      "columns": [
+        {
+          "name": "ScenarioKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": true,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "ScenarioName",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        }
+      ],
+      "primary_key": {
+        "name": "PK_DimScenario",
+        "type": "PK",
+        "columns": [
+          "ScenarioKey"
+        ]
+      },
+      "unique_constraints": [],
+      "foreign_keys": [],
+      "check_constraints": [],
+      "referenced_by": [
+        "dbo.FactFinance"
+      ]
+    },
+    {
+      "schema": "dbo",
+      "name": "FactAdditionalInternationalProductDescription",
+      "full_name": "dbo.FactAdditionalInternationalProductDescription",
+      "description": null,
+      "row_count": 1911,
+      "index_count": 1,
+      "columns": [
+        {
+          "name": "ProductKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "CultureName",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "ProductDescription",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": -1,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        }
+      ],
+      "primary_key": {
+        "name": "PK_FactAdditionalInternationalProductDescription_ProductKey_CultureName",
+        "type": "PK",
+        "columns": [
+          "ProductKey",
+          "CultureName"
+        ]
+      },
+      "unique_constraints": [],
+      "foreign_keys": [],
+      "check_constraints": [],
+      "referenced_by": []
+    },
+    {
+      "schema": "dbo",
+      "name": "FactCallCenter",
+      "full_name": "dbo.FactCallCenter",
+      "description": null,
+      "row_count": 120,
+      "index_count": 2,
+      "columns": [
+        {
+          "name": "FactCallCenterID",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": true,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "DateKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "WageType",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 30,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "Shift",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 40,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "LevelOneOperators",
+          "type": "smallint",
+          "system_type": "smallint",
+          "max_length": 2,
+          "precision": 5,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "LevelTwoOperators",
+          "type": "smallint",
+          "system_type": "smallint",
+          "max_length": 2,
+          "precision": 5,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "TotalOperators",
+          "type": "smallint",
+          "system_type": "smallint",
+          "max_length": 2,
+          "precision": 5,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "Calls",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "AutomaticResponses",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "Orders",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "IssuesRaised",
+          "type": "smallint",
+          "system_type": "smallint",
+          "max_length": 2,
+          "precision": 5,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "AverageTimePerIssue",
+          "type": "smallint",
+          "system_type": "smallint",
+          "max_length": 2,
+          "precision": 5,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "ServiceGrade",
+          "type": "float",
+          "system_type": "float",
+          "max_length": 8,
+          "precision": 53,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "Date",
+          "type": "datetime",
+          "system_type": "datetime",
+          "max_length": 8,
+          "precision": 23,
+          "scale": 3,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        }
+      ],
+      "primary_key": {
+        "name": "PK_FactCallCenter_FactCallCenterID",
+        "type": "PK",
+        "columns": [
+          "FactCallCenterID"
+        ]
+      },
+      "unique_constraints": [
+        {
+          "name": "AK_FactCallCenter_DateKey_Shift",
+          "type": "UQ",
+          "columns": [
+            "DateKey",
+            "Shift"
+          ]
+        }
+      ],
+      "foreign_keys": [
+        {
+          "name": "FK_FactCallCenter_DimDate",
+          "columns": [
+            "DateKey"
+          ],
+          "ref_table": "dbo.DimDate",
+          "ref_columns": [
+            "DateKey"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        }
+      ],
+      "check_constraints": [],
+      "referenced_by": []
+    },
+    {
+      "schema": "dbo",
+      "name": "FactCurrencyRate",
+      "full_name": "dbo.FactCurrencyRate",
+      "description": null,
+      "row_count": 14264,
+      "index_count": 1,
+      "columns": [
+        {
+          "name": "CurrencyKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "DateKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "AverageRate",
+          "type": "float",
+          "system_type": "float",
+          "max_length": 8,
+          "precision": 53,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "EndOfDayRate",
+          "type": "float",
+          "system_type": "float",
+          "max_length": 8,
+          "precision": 53,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "Date",
+          "type": "datetime",
+          "system_type": "datetime",
+          "max_length": 8,
+          "precision": 23,
+          "scale": 3,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        }
+      ],
+      "primary_key": {
+        "name": "PK_FactCurrencyRate_CurrencyKey_DateKey",
+        "type": "PK",
+        "columns": [
+          "CurrencyKey",
+          "DateKey"
+        ]
+      },
+      "unique_constraints": [],
+      "foreign_keys": [
+        {
+          "name": "FK_FactCurrencyRate_DimCurrency",
+          "columns": [
+            "CurrencyKey"
+          ],
+          "ref_table": "dbo.DimCurrency",
+          "ref_columns": [
+            "CurrencyKey"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        },
+        {
+          "name": "FK_FactCurrencyRate_DimDate",
+          "columns": [
+            "DateKey"
+          ],
+          "ref_table": "dbo.DimDate",
+          "ref_columns": [
+            "DateKey"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        }
+      ],
+      "check_constraints": [],
+      "referenced_by": []
+    },
+    {
+      "schema": "dbo",
+      "name": "FactFinance",
+      "full_name": "dbo.FactFinance",
+      "description": null,
+      "row_count": 39409,
+      "index_count": 0,
+      "columns": [
+        {
+          "name": "FinanceKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": true,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "DateKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "OrganizationKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "DepartmentGroupKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "ScenarioKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "AccountKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "Amount",
+          "type": "float",
+          "system_type": "float",
+          "max_length": 8,
+          "precision": 53,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "Date",
+          "type": "datetime",
+          "system_type": "datetime",
+          "max_length": 8,
+          "precision": 23,
+          "scale": 3,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        }
+      ],
+      "primary_key": null,
+      "unique_constraints": [],
+      "foreign_keys": [
+        {
+          "name": "FK_FactFinance_DimAccount",
+          "columns": [
+            "AccountKey"
+          ],
+          "ref_table": "dbo.DimAccount",
+          "ref_columns": [
+            "AccountKey"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        },
+        {
+          "name": "FK_FactFinance_DimDate",
+          "columns": [
+            "DateKey"
+          ],
+          "ref_table": "dbo.DimDate",
+          "ref_columns": [
+            "DateKey"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        },
+        {
+          "name": "FK_FactFinance_DimDepartmentGroup",
+          "columns": [
+            "DepartmentGroupKey"
+          ],
+          "ref_table": "dbo.DimDepartmentGroup",
+          "ref_columns": [
+            "DepartmentGroupKey"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        },
+        {
+          "name": "FK_FactFinance_DimOrganization",
+          "columns": [
+            "OrganizationKey"
+          ],
+          "ref_table": "dbo.DimOrganization",
+          "ref_columns": [
+            "OrganizationKey"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        },
+        {
+          "name": "FK_FactFinance_DimScenario",
+          "columns": [
+            "ScenarioKey"
+          ],
+          "ref_table": "dbo.DimScenario",
+          "ref_columns": [
+            "ScenarioKey"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        }
+      ],
+      "check_constraints": [],
+      "referenced_by": []
+    },
+    {
+      "schema": "dbo",
+      "name": "FactInternetSales",
+      "full_name": "dbo.FactInternetSales",
+      "description": null,
+      "row_count": 60398,
+      "index_count": 1,
+      "columns": [
+        {
+          "name": "ProductKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "OrderDateKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "DueDateKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "ShipDateKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "CustomerKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "PromotionKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "CurrencyKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "SalesTerritoryKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "SalesOrderNumber",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 40,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "SalesOrderLineNumber",
+          "type": "tinyint",
+          "system_type": "tinyint",
+          "max_length": 1,
+          "precision": 3,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "RevisionNumber",
+          "type": "tinyint",
+          "system_type": "tinyint",
+          "max_length": 1,
+          "precision": 3,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "OrderQuantity",
+          "type": "smallint",
+          "system_type": "smallint",
+          "max_length": 2,
+          "precision": 5,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "UnitPrice",
+          "type": "money",
+          "system_type": "money",
+          "max_length": 8,
+          "precision": 19,
+          "scale": 4,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "ExtendedAmount",
+          "type": "money",
+          "system_type": "money",
+          "max_length": 8,
+          "precision": 19,
+          "scale": 4,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "UnitPriceDiscountPct",
+          "type": "float",
+          "system_type": "float",
+          "max_length": 8,
+          "precision": 53,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "DiscountAmount",
+          "type": "float",
+          "system_type": "float",
+          "max_length": 8,
+          "precision": 53,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "ProductStandardCost",
+          "type": "money",
+          "system_type": "money",
+          "max_length": 8,
+          "precision": 19,
+          "scale": 4,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "TotalProductCost",
+          "type": "money",
+          "system_type": "money",
+          "max_length": 8,
+          "precision": 19,
+          "scale": 4,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "SalesAmount",
+          "type": "money",
+          "system_type": "money",
+          "max_length": 8,
+          "precision": 19,
+          "scale": 4,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "TaxAmt",
+          "type": "money",
+          "system_type": "money",
+          "max_length": 8,
+          "precision": 19,
+          "scale": 4,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "Freight",
+          "type": "money",
+          "system_type": "money",
+          "max_length": 8,
+          "precision": 19,
+          "scale": 4,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "CarrierTrackingNumber",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 50,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "CustomerPONumber",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 50,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "OrderDate",
+          "type": "datetime",
+          "system_type": "datetime",
+          "max_length": 8,
+          "precision": 23,
+          "scale": 3,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "DueDate",
+          "type": "datetime",
+          "system_type": "datetime",
+          "max_length": 8,
+          "precision": 23,
+          "scale": 3,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "ShipDate",
+          "type": "datetime",
+          "system_type": "datetime",
+          "max_length": 8,
+          "precision": 23,
+          "scale": 3,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        }
+      ],
+      "primary_key": {
+        "name": "PK_FactInternetSales_SalesOrderNumber_SalesOrderLineNumber",
+        "type": "PK",
+        "columns": [
+          "SalesOrderNumber",
+          "SalesOrderLineNumber"
+        ]
+      },
+      "unique_constraints": [],
+      "foreign_keys": [
+        {
+          "name": "FK_FactInternetSales_DimCurrency",
+          "columns": [
+            "CurrencyKey"
+          ],
+          "ref_table": "dbo.DimCurrency",
+          "ref_columns": [
+            "CurrencyKey"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        },
+        {
+          "name": "FK_FactInternetSales_DimCustomer",
+          "columns": [
+            "CustomerKey"
+          ],
+          "ref_table": "dbo.DimCustomer",
+          "ref_columns": [
+            "CustomerKey"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        },
+        {
+          "name": "FK_FactInternetSales_DimDate",
+          "columns": [
+            "OrderDateKey"
+          ],
+          "ref_table": "dbo.DimDate",
+          "ref_columns": [
+            "DateKey"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        },
+        {
+          "name": "FK_FactInternetSales_DimDate1",
+          "columns": [
+            "DueDateKey"
+          ],
+          "ref_table": "dbo.DimDate",
+          "ref_columns": [
+            "DateKey"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        },
+        {
+          "name": "FK_FactInternetSales_DimDate2",
+          "columns": [
+            "ShipDateKey"
+          ],
+          "ref_table": "dbo.DimDate",
+          "ref_columns": [
+            "DateKey"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        },
+        {
+          "name": "FK_FactInternetSales_DimProduct",
+          "columns": [
+            "ProductKey"
+          ],
+          "ref_table": "dbo.DimProduct",
+          "ref_columns": [
+            "ProductKey"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        },
+        {
+          "name": "FK_FactInternetSales_DimPromotion",
+          "columns": [
+            "PromotionKey"
+          ],
+          "ref_table": "dbo.DimPromotion",
+          "ref_columns": [
+            "PromotionKey"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        },
+        {
+          "name": "FK_FactInternetSales_DimSalesTerritory",
+          "columns": [
+            "SalesTerritoryKey"
+          ],
+          "ref_table": "dbo.DimSalesTerritory",
+          "ref_columns": [
+            "SalesTerritoryKey"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        }
+      ],
+      "check_constraints": [],
+      "referenced_by": [
+        "dbo.FactInternetSalesReason"
+      ]
+    },
+    {
+      "schema": "dbo",
+      "name": "FactInternetSalesReason",
+      "full_name": "dbo.FactInternetSalesReason",
+      "description": null,
+      "row_count": 64515,
+      "index_count": 1,
+      "columns": [
+        {
+          "name": "SalesOrderNumber",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 40,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "SalesOrderLineNumber",
+          "type": "tinyint",
+          "system_type": "tinyint",
+          "max_length": 1,
+          "precision": 3,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "SalesReasonKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        }
+      ],
+      "primary_key": {
+        "name": "PK_FactInternetSalesReason_SalesOrderNumber_SalesOrderLineNumber_SalesReasonKey",
+        "type": "PK",
+        "columns": [
+          "SalesOrderNumber",
+          "SalesOrderLineNumber",
+          "SalesReasonKey"
+        ]
+      },
+      "unique_constraints": [],
+      "foreign_keys": [
+        {
+          "name": "FK_FactInternetSalesReason_DimSalesReason",
+          "columns": [
+            "SalesReasonKey"
+          ],
+          "ref_table": "dbo.DimSalesReason",
+          "ref_columns": [
+            "SalesReasonKey"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        },
+        {
+          "name": "FK_FactInternetSalesReason_FactInternetSales",
+          "columns": [
+            "SalesOrderNumber",
+            "SalesOrderLineNumber"
+          ],
+          "ref_table": "dbo.FactInternetSales",
+          "ref_columns": [
+            "SalesOrderNumber",
+            "SalesOrderLineNumber"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        }
+      ],
+      "check_constraints": [],
+      "referenced_by": []
+    },
+    {
+      "schema": "dbo",
+      "name": "FactProductInventory",
+      "full_name": "dbo.FactProductInventory",
+      "description": null,
+      "row_count": 776286,
+      "index_count": 1,
+      "columns": [
+        {
+          "name": "ProductKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "DateKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "MovementDate",
+          "type": "date",
+          "system_type": "date",
+          "max_length": 3,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "UnitCost",
+          "type": "money",
+          "system_type": "money",
+          "max_length": 8,
+          "precision": 19,
+          "scale": 4,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "UnitsIn",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "UnitsOut",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "UnitsBalance",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        }
+      ],
+      "primary_key": {
+        "name": "PK_FactProductInventory",
+        "type": "PK",
+        "columns": [
+          "ProductKey",
+          "DateKey"
+        ]
+      },
+      "unique_constraints": [],
+      "foreign_keys": [
+        {
+          "name": "FK_FactProductInventory_DimDate",
+          "columns": [
+            "DateKey"
+          ],
+          "ref_table": "dbo.DimDate",
+          "ref_columns": [
+            "DateKey"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        },
+        {
+          "name": "FK_FactProductInventory_DimProduct",
+          "columns": [
+            "ProductKey"
+          ],
+          "ref_table": "dbo.DimProduct",
+          "ref_columns": [
+            "ProductKey"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        }
+      ],
+      "check_constraints": [],
+      "referenced_by": []
+    },
+    {
+      "schema": "dbo",
+      "name": "FactResellerSales",
+      "full_name": "dbo.FactResellerSales",
+      "description": null,
+      "row_count": 60855,
+      "index_count": 1,
+      "columns": [
+        {
+          "name": "ProductKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "OrderDateKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "DueDateKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "ShipDateKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "ResellerKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "EmployeeKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "PromotionKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "CurrencyKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "SalesTerritoryKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "SalesOrderNumber",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 40,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "SalesOrderLineNumber",
+          "type": "tinyint",
+          "system_type": "tinyint",
+          "max_length": 1,
+          "precision": 3,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "RevisionNumber",
+          "type": "tinyint",
+          "system_type": "tinyint",
+          "max_length": 1,
+          "precision": 3,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "OrderQuantity",
+          "type": "smallint",
+          "system_type": "smallint",
+          "max_length": 2,
+          "precision": 5,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "UnitPrice",
+          "type": "money",
+          "system_type": "money",
+          "max_length": 8,
+          "precision": 19,
+          "scale": 4,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "ExtendedAmount",
+          "type": "money",
+          "system_type": "money",
+          "max_length": 8,
+          "precision": 19,
+          "scale": 4,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "UnitPriceDiscountPct",
+          "type": "float",
+          "system_type": "float",
+          "max_length": 8,
+          "precision": 53,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "DiscountAmount",
+          "type": "float",
+          "system_type": "float",
+          "max_length": 8,
+          "precision": 53,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "ProductStandardCost",
+          "type": "money",
+          "system_type": "money",
+          "max_length": 8,
+          "precision": 19,
+          "scale": 4,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "TotalProductCost",
+          "type": "money",
+          "system_type": "money",
+          "max_length": 8,
+          "precision": 19,
+          "scale": 4,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "SalesAmount",
+          "type": "money",
+          "system_type": "money",
+          "max_length": 8,
+          "precision": 19,
+          "scale": 4,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "TaxAmt",
+          "type": "money",
+          "system_type": "money",
+          "max_length": 8,
+          "precision": 19,
+          "scale": 4,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "Freight",
+          "type": "money",
+          "system_type": "money",
+          "max_length": 8,
+          "precision": 19,
+          "scale": 4,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "CarrierTrackingNumber",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 50,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "CustomerPONumber",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 50,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "OrderDate",
+          "type": "datetime",
+          "system_type": "datetime",
+          "max_length": 8,
+          "precision": 23,
+          "scale": 3,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "DueDate",
+          "type": "datetime",
+          "system_type": "datetime",
+          "max_length": 8,
+          "precision": 23,
+          "scale": 3,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "ShipDate",
+          "type": "datetime",
+          "system_type": "datetime",
+          "max_length": 8,
+          "precision": 23,
+          "scale": 3,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        }
+      ],
+      "primary_key": {
+        "name": "PK_FactResellerSales_SalesOrderNumber_SalesOrderLineNumber",
+        "type": "PK",
+        "columns": [
+          "SalesOrderNumber",
+          "SalesOrderLineNumber"
+        ]
+      },
+      "unique_constraints": [],
+      "foreign_keys": [
+        {
+          "name": "FK_FactResellerSales_DimCurrency",
+          "columns": [
+            "CurrencyKey"
+          ],
+          "ref_table": "dbo.DimCurrency",
+          "ref_columns": [
+            "CurrencyKey"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        },
+        {
+          "name": "FK_FactResellerSales_DimDate",
+          "columns": [
+            "OrderDateKey"
+          ],
+          "ref_table": "dbo.DimDate",
+          "ref_columns": [
+            "DateKey"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        },
+        {
+          "name": "FK_FactResellerSales_DimDate1",
+          "columns": [
+            "DueDateKey"
+          ],
+          "ref_table": "dbo.DimDate",
+          "ref_columns": [
+            "DateKey"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        },
+        {
+          "name": "FK_FactResellerSales_DimDate2",
+          "columns": [
+            "ShipDateKey"
+          ],
+          "ref_table": "dbo.DimDate",
+          "ref_columns": [
+            "DateKey"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        },
+        {
+          "name": "FK_FactResellerSales_DimEmployee",
+          "columns": [
+            "EmployeeKey"
+          ],
+          "ref_table": "dbo.DimEmployee",
+          "ref_columns": [
+            "EmployeeKey"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        },
+        {
+          "name": "FK_FactResellerSales_DimProduct",
+          "columns": [
+            "ProductKey"
+          ],
+          "ref_table": "dbo.DimProduct",
+          "ref_columns": [
+            "ProductKey"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        },
+        {
+          "name": "FK_FactResellerSales_DimPromotion",
+          "columns": [
+            "PromotionKey"
+          ],
+          "ref_table": "dbo.DimPromotion",
+          "ref_columns": [
+            "PromotionKey"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        },
+        {
+          "name": "FK_FactResellerSales_DimReseller",
+          "columns": [
+            "ResellerKey"
+          ],
+          "ref_table": "dbo.DimReseller",
+          "ref_columns": [
+            "ResellerKey"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        },
+        {
+          "name": "FK_FactResellerSales_DimSalesTerritory",
+          "columns": [
+            "SalesTerritoryKey"
+          ],
+          "ref_table": "dbo.DimSalesTerritory",
+          "ref_columns": [
+            "SalesTerritoryKey"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        }
+      ],
+      "check_constraints": [],
+      "referenced_by": []
+    },
+    {
+      "schema": "dbo",
+      "name": "FactSalesQuota",
+      "full_name": "dbo.FactSalesQuota",
+      "description": null,
+      "row_count": 163,
+      "index_count": 1,
+      "columns": [
+        {
+          "name": "SalesQuotaKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": true,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "EmployeeKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "DateKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "CalendarYear",
+          "type": "smallint",
+          "system_type": "smallint",
+          "max_length": 2,
+          "precision": 5,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "CalendarQuarter",
+          "type": "tinyint",
+          "system_type": "tinyint",
+          "max_length": 1,
+          "precision": 3,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "SalesAmountQuota",
+          "type": "money",
+          "system_type": "money",
+          "max_length": 8,
+          "precision": 19,
+          "scale": 4,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "Date",
+          "type": "datetime",
+          "system_type": "datetime",
+          "max_length": 8,
+          "precision": 23,
+          "scale": 3,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        }
+      ],
+      "primary_key": {
+        "name": "PK_FactSalesQuota_SalesQuotaKey",
+        "type": "PK",
+        "columns": [
+          "SalesQuotaKey"
+        ]
+      },
+      "unique_constraints": [],
+      "foreign_keys": [
+        {
+          "name": "FK_FactSalesQuota_DimDate",
+          "columns": [
+            "DateKey"
+          ],
+          "ref_table": "dbo.DimDate",
+          "ref_columns": [
+            "DateKey"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        },
+        {
+          "name": "FK_FactSalesQuota_DimEmployee",
+          "columns": [
+            "EmployeeKey"
+          ],
+          "ref_table": "dbo.DimEmployee",
+          "ref_columns": [
+            "EmployeeKey"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        }
+      ],
+      "check_constraints": [],
+      "referenced_by": []
+    },
+    {
+      "schema": "dbo",
+      "name": "FactSurveyResponse",
+      "full_name": "dbo.FactSurveyResponse",
+      "description": null,
+      "row_count": 2727,
+      "index_count": 1,
+      "columns": [
+        {
+          "name": "SurveyResponseKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": true,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "DateKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "CustomerKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "ProductCategoryKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "EnglishProductCategoryName",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "ProductSubcategoryKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "EnglishProductSubcategoryName",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "Date",
+          "type": "datetime",
+          "system_type": "datetime",
+          "max_length": 8,
+          "precision": 23,
+          "scale": 3,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        }
+      ],
+      "primary_key": {
+        "name": "PK_FactSurveyResponse_SurveyResponseKey",
+        "type": "PK",
+        "columns": [
+          "SurveyResponseKey"
+        ]
+      },
+      "unique_constraints": [],
+      "foreign_keys": [
+        {
+          "name": "FK_FactSurveyResponse_CustomerKey",
+          "columns": [
+            "CustomerKey"
+          ],
+          "ref_table": "dbo.DimCustomer",
+          "ref_columns": [
+            "CustomerKey"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        },
+        {
+          "name": "FK_FactSurveyResponse_DateKey",
+          "columns": [
+            "DateKey"
+          ],
+          "ref_table": "dbo.DimDate",
+          "ref_columns": [
+            "DateKey"
+          ],
+          "on_delete": "NO_ACTION",
+          "on_update": "NO_ACTION"
+        }
+      ],
+      "check_constraints": [],
+      "referenced_by": []
+    },
+    {
+      "schema": "dbo",
+      "name": "NewFactCurrencyRate",
+      "full_name": "dbo.NewFactCurrencyRate",
+      "description": null,
+      "row_count": 50,
+      "index_count": 0,
+      "columns": [
+        {
+          "name": "AverageRate",
+          "type": "real",
+          "system_type": "real",
+          "max_length": 4,
+          "precision": 24,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "CurrencyID",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 6,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "CurrencyDate",
+          "type": "date",
+          "system_type": "date",
+          "max_length": 3,
+          "precision": 10,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "EndOfDayRate",
+          "type": "real",
+          "system_type": "real",
+          "max_length": 4,
+          "precision": 24,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "CurrencyKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "DateKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        }
+      ],
+      "primary_key": null,
+      "unique_constraints": [],
+      "foreign_keys": [],
+      "check_constraints": [],
+      "referenced_by": []
+    },
+    {
+      "schema": "dbo",
+      "name": "ProspectiveBuyer",
+      "full_name": "dbo.ProspectiveBuyer",
+      "description": null,
+      "row_count": 2059,
+      "index_count": 1,
+      "columns": [
+        {
+          "name": "ProspectiveBuyerKey",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": true,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "ProspectAlternateKey",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 30,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "FirstName",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "MiddleName",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "LastName",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "BirthDate",
+          "type": "datetime",
+          "system_type": "datetime",
+          "max_length": 8,
+          "precision": 23,
+          "scale": 3,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "MaritalStatus",
+          "type": "nchar",
+          "system_type": "nchar",
+          "max_length": 2,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "Gender",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 2,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "EmailAddress",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 100,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "YearlyIncome",
+          "type": "money",
+          "system_type": "money",
+          "max_length": 8,
+          "precision": 19,
+          "scale": 4,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "TotalChildren",
+          "type": "tinyint",
+          "system_type": "tinyint",
+          "max_length": 1,
+          "precision": 3,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "NumberChildrenAtHome",
+          "type": "tinyint",
+          "system_type": "tinyint",
+          "max_length": 1,
+          "precision": 3,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "Education",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 80,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "Occupation",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 200,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "HouseOwnerFlag",
+          "type": "nchar",
+          "system_type": "nchar",
+          "max_length": 2,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "NumberCarsOwned",
+          "type": "tinyint",
+          "system_type": "tinyint",
+          "max_length": 1,
+          "precision": 3,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "AddressLine1",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 240,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "AddressLine2",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 240,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "City",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 60,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "StateProvinceCode",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 6,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "PostalCode",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 30,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "Phone",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 40,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "Salutation",
+          "type": "nvarchar",
+          "system_type": "nvarchar",
+          "max_length": 16,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "Unknown",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        }
+      ],
+      "primary_key": {
+        "name": "PK_ProspectiveBuyer_ProspectiveBuyerKey",
+        "type": "PK",
+        "columns": [
+          "ProspectiveBuyerKey"
+        ]
+      },
+      "unique_constraints": [],
+      "foreign_keys": [],
+      "check_constraints": [],
+      "referenced_by": []
+    },
+    {
+      "schema": "dbo",
+      "name": "sysdiagrams",
+      "full_name": "dbo.sysdiagrams",
+      "description": null,
+      "row_count": 9,
+      "index_count": 2,
+      "columns": [
+        {
+          "name": "name",
+          "type": "sysname",
+          "system_type": "nvarchar",
+          "max_length": 256,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "principal_id",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "diagram_id",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identity": true,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "version",
+          "type": "int",
+          "system_type": "int",
+          "max_length": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        },
+        {
+          "name": "definition",
+          "type": "varbinary",
+          "system_type": "varbinary",
+          "max_length": -1,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identity": false,
+          "computed": null,
+          "default": null,
+          "description": null
+        }
+      ],
+      "primary_key": {
+        "name": "PK__sysdiagr__C2B05B616B24EA82",
+        "type": "PK",
+        "columns": [
+          "diagram_id"
+        ]
+      },
+      "unique_constraints": [],
+      "foreign_keys": [],
+      "check_constraints": [],
+      "referenced_by": []
+    }
+  ],
+  "objects": [
+    {
+      "schema": "dbo",
+      "name": "udfBuildISO8601Date",
+      "type_desc": "SQL_SCALAR_FUNCTION",
+      "description": null
+    },
+    {
+      "schema": "dbo",
+      "name": "udfMinimumDate",
+      "type_desc": "SQL_SCALAR_FUNCTION",
+      "description": null
+    },
+    {
+      "schema": "dbo",
+      "name": "udfTwoDigitZeroFill",
+      "type_desc": "SQL_SCALAR_FUNCTION",
+      "description": null
+    },
+    {
+      "schema": "dbo",
+      "name": "vAssocSeqLineItems",
+      "type_desc": "VIEW",
+      "description": null
+    },
+    {
+      "schema": "dbo",
+      "name": "vAssocSeqOrders",
+      "type_desc": "VIEW",
+      "description": null
+    },
+    {
+      "schema": "dbo",
+      "name": "vDMPrep",
+      "type_desc": "VIEW",
+      "description": null
+    },
+    {
+      "schema": "dbo",
+      "name": "vTargetMail",
+      "type_desc": "VIEW",
+      "description": null
+    },
+    {
+      "schema": "dbo",
+      "name": "vTimeSeries",
+      "type_desc": "VIEW",
+      "description": null
+    }
+  ],
+  "user_types": [],
+  "summary": {
+    "schemas": 1,
+    "tables": 31,
+    "columns": 359,
+    "foreign_keys": 44,
+    "rows": 1047563,
+    "views": 5,
+    "procedures": 0,
+    "functions": 3,
+    "triggers": 0,
+    "user_types": 0
+  }
+}

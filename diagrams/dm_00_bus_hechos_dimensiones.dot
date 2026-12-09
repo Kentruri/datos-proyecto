@@ -1,0 +1,31 @@
+digraph "Datamarts Internet Sales y Reseller Sales - Hechos y dimensiones" {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=20, labelloc=t, label=<<B>Datamarts Internet Sales y Reseller Sales - Hechos y dimensiones</B>>, ranksep=3.0, nodesep=0.3, splines=true, pad=0.4];
+  node  [fontname="Helvetica", fontsize=11, style="filled,rounded", shape=box];
+  edge  [color="#777777", arrowhead=none];
+  { rank=same; public_fact_internet_sales public_fact_reseller_sales }
+  public_fact_internet_sales [fillcolor="#fdf2e9", color="#b9770e", label="fact_internet_sales\n60,398 filas"];
+  public_fact_reseller_sales [fillcolor="#fdf2e9", color="#b9770e", label="fact_reseller_sales\n60,919 filas"];
+  public_dim_currency [fillcolor="#eaf2f8", color="#1a5276", label="dim_currency\n106 filas"];
+  public_dim_customer [fillcolor="#eaf2f8", color="#1a5276", label="dim_customer\n18,485 filas"];
+  public_dim_date [fillcolor="#eaf2f8", color="#1a5276", label="dim_date\n1,462 filas"];
+  public_dim_employee [fillcolor="#eaf2f8", color="#1a5276", label="dim_employee\n291 filas"];
+  public_dim_product [fillcolor="#eaf2f8", color="#1a5276", label="dim_product\n607 filas"];
+  public_dim_promotion [fillcolor="#eaf2f8", color="#1a5276", label="dim_promotion\n17 filas"];
+  public_dim_reseller [fillcolor="#eaf2f8", color="#1a5276", label="dim_reseller\n702 filas"];
+  public_dim_sales_reason [fillcolor="#eaf2f8", color="#1a5276", label="dim_sales_reason\n11 filas"];
+  public_dim_sales_territory [fillcolor="#eaf2f8", color="#1a5276", label="dim_sales_territory\n11 filas"];
+  public_fact_internet_sales -> public_dim_currency;
+  public_fact_internet_sales -> public_dim_customer;
+  public_fact_internet_sales -> public_dim_date;
+  public_fact_internet_sales -> public_dim_product;
+  public_fact_internet_sales -> public_dim_promotion;
+  public_fact_internet_sales -> public_dim_sales_territory;
+  public_fact_reseller_sales -> public_dim_currency;
+  public_fact_reseller_sales -> public_dim_date;
+  public_fact_reseller_sales -> public_dim_employee;
+  public_fact_reseller_sales -> public_dim_product;
+  public_fact_reseller_sales -> public_dim_promotion;
+  public_fact_reseller_sales -> public_dim_reseller;
+  public_fact_reseller_sales -> public_dim_sales_territory;
+  public_dim_employee -> public_dim_employee [style=dashed];
+}

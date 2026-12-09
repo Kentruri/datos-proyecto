@@ -1,0 +1,49 @@
+                                          table name     errors       rows      bytes      total time
+----------------------------------------------------  ---------  ---------  ---------  --------------
+                                     fetch meta data          0        111                     0.780s
+                                      Create Schemas          0          0                     0.002s
+                                    Create SQL Types          0          0                     0.005s
+                                       Create tables          0         60                     0.167s
+                                      Set Table OIDs          0         30                     0.005s
+----------------------------------------------------  ---------  ---------  ---------  --------------
+                 public.adventureworksdwbuildversion          0          1     0.0 kB          0.145s
+                                  public.databaselog          0         96   139.0 kB          0.148s
+                                  public.dimcurrency          0        105     2.1 kB          0.130s
+                                   public.dimaccount          0         99     5.8 kB          0.128s
+                                      public.dimdate          0       3652   345.2 kB          0.242s
+                                  public.dimcustomer          0      18484     4.4 MB          0.452s
+                                  public.dimemployee          0        296     2.4 MB          0.267s
+                              public.dimorganization          0         14     0.4 kB          0.239s
+                           public.dimdepartmentgroup          0          7     0.2 kB          0.186s
+                           public.dimproductcategory          0          4     0.1 kB          0.234s
+                                 public.dimgeography          0        655    55.1 kB          0.225s
+                                 public.dimpromotion          0         16     3.6 kB          0.260s
+                                   public.dimproduct          0        606     3.6 MB          0.391s
+                               public.dimsalesreason          0         10     0.2 kB          0.271s
+                                  public.dimscenario          0          3     0.0 kB          0.286s
+                        public.dimproductsubcategory          0         37     1.5 kB          0.385s
+                               public.factcallcenter          0        120     8.7 kB          0.322s
+                                  public.dimreseller          0        701   119.3 kB          0.409s
+                                  public.factfinance          0      39409     1.9 MB          0.499s
+                            public.dimsalesterritory          0         11    80.4 kB          0.439s
+public.factadditionalinternationalproductdescription          0       1911   269.5 kB          0.427s
+                      public.factinternetsalesreason          0      64515   759.6 kB          0.638s
+                             public.factcurrencyrate          0      14264   916.9 kB          0.610s
+                            public.factinternetsales          0      60398    10.8 MB          1.685s
+                            public.factresellersales          0      60855    12.6 MB          1.842s
+                         public.factproductinventory          0     776286    29.2 MB          3.744s
+                           public.factsurveyresponse          0       2727   170.7 kB          0.384s
+                             public.prospectivebuyer          0       2059   363.4 kB          0.391s
+                               public.factsalesquota          0        163     8.8 kB          0.119s
+                          public.newfactcurrencyrate          0         50     1.8 kB          0.124s
+----------------------------------------------------  ---------  ---------  ---------  --------------
+                             COPY Threads Completion          0          4                     6.871s
+                                      Create Indexes          0         37                     0.767s
+                              Index Build Completion          0         37                     0.404s
+                                     Reset Sequences          0         21                     0.068s
+                                        Primary Keys          0         27                     0.039s
+                                 Create Foreign Keys          0         44                     0.391s
+                                     Create Triggers          0          0                     0.001s
+                                    Install Comments          0          0                     0.000s
+----------------------------------------------------  ---------  ---------  ---------  --------------
+                                   Total import time          ✓    1047554    67.9 MB          8.541s

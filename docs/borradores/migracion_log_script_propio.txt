@@ -1,0 +1,38 @@
+2026-09-27 16:50:24,704 INFO Migración AdventureWorksDW2025 (SQL Server) -> adventureworks_dw (PostgreSQL)
+2026-09-27 16:50:24,863 INFO Fase 1: 30 tablas, 354 columnas, 44 FKs
+2026-09-27 16:50:24,864 INFO Fase 2: DDL escrito en sql/dw_postgres_schema.sql
+2026-09-27 16:50:25,004 INFO Fase 2: 30 tablas creadas en PostgreSQL
+2026-09-27 16:50:25,094 INFO Fase 3: dbo.AdventureWorksDWBuildVersion                       1 filas en    0.0 s
+2026-09-27 16:50:25,109 INFO Fase 3: dbo.DatabaseLog                                       96 filas en    0.0 s
+2026-09-27 16:50:25,115 INFO Fase 3: dbo.DimAccount                                        99 filas en    0.0 s
+2026-09-27 16:50:25,118 INFO Fase 3: dbo.DimCurrency                                      105 filas en    0.0 s
+2026-09-27 16:50:25,341 INFO Fase 3: dbo.DimCustomer                                   18,484 filas en    0.2 s
+2026-09-27 16:50:25,366 INFO Fase 3: dbo.DimDate                                        3,652 filas en    0.0 s
+2026-09-27 16:50:25,370 INFO Fase 3: dbo.DimDepartmentGroup                                 7 filas en    0.0 s
+2026-09-27 16:50:25,478 INFO Fase 3: dbo.DimEmployee                                      296 filas en    0.1 s
+2026-09-27 16:50:25,487 INFO Fase 3: dbo.DimGeography                                     655 filas en    0.0 s
+2026-09-27 16:50:25,489 INFO Fase 3: dbo.DimOrganization                                   14 filas en    0.0 s
+2026-09-27 16:50:25,583 INFO Fase 3: dbo.DimProduct                                       606 filas en    0.1 s
+2026-09-27 16:50:25,587 INFO Fase 3: dbo.DimProductCategory                                 4 filas en    0.0 s
+2026-09-27 16:50:25,589 INFO Fase 3: dbo.DimProductSubcategory                             37 filas en    0.0 s
+2026-09-27 16:50:25,592 INFO Fase 3: dbo.DimPromotion                                      16 filas en    0.0 s
+2026-09-27 16:50:25,600 INFO Fase 3: dbo.DimReseller                                      701 filas en    0.0 s
+2026-09-27 16:50:25,602 INFO Fase 3: dbo.DimSalesReason                                    10 filas en    0.0 s
+2026-09-27 16:50:25,613 INFO Fase 3: dbo.DimSalesTerritory                                 11 filas en    0.0 s
+2026-09-27 16:50:25,616 INFO Fase 3: dbo.DimScenario                                        3 filas en    0.0 s
+2026-09-27 16:50:25,627 INFO Fase 3: dbo.FactAdditionalInternationalProductDescription      1,911 filas en    0.0 s
+2026-09-27 16:50:25,631 INFO Fase 3: dbo.FactCallCenter                                   120 filas en    0.0 s
+2026-09-27 16:50:25,665 INFO Fase 3: dbo.FactCurrencyRate                              14,264 filas en    0.0 s
+2026-09-27 16:50:25,751 INFO Fase 3: dbo.FactFinance                                   39,409 filas en    0.1 s
+2026-09-27 16:50:26,381 INFO Fase 3: dbo.FactInternetSales                             60,398 filas en    0.6 s
+2026-09-27 16:50:26,462 INFO Fase 3: dbo.FactInternetSalesReason                       64,515 filas en    0.1 s
+2026-09-27 16:50:28,176 INFO Fase 3: dbo.FactProductInventory                         776,286 filas en    1.7 s
+2026-09-27 16:50:28,840 INFO Fase 3: dbo.FactResellerSales                             60,855 filas en    0.7 s
+2026-09-27 16:50:28,848 INFO Fase 3: dbo.FactSalesQuota                                   163 filas en    0.0 s
+2026-09-27 16:50:28,864 INFO Fase 3: dbo.FactSurveyResponse                             2,727 filas en    0.0 s
+2026-09-27 16:50:28,869 INFO Fase 3: dbo.NewFactCurrencyRate                               50 filas en    0.0 s
+2026-09-27 16:50:28,897 INFO Fase 3: dbo.ProspectiveBuyer                               2,059 filas en    0.0 s
+2026-09-27 16:50:28,897 INFO Fase 3: 1,047,554 filas copiadas
+2026-09-27 16:50:29,759 INFO Fase 4: 34 PK/UNIQUE, 88 FK+índices, 21 secuencias ajustadas
+2026-09-27 16:50:30,269 INFO Fase 5: validación OK -> docs/anexos/validacion_migracion.md
+2026-09-27 16:50:30,269 INFO Tiempo total: 5.6 s

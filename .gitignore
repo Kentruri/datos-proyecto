@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+*.bak
+.env
+docs/*.pdf
+data/
+.streamlit/secrets.toml
+.DS_Store
+.vscode/
+*.mp4

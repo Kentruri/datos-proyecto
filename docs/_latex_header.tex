@@ -1,0 +1,4 @@
+% Pies de figura sin el prefijo automático "Figura N:" (los pies ya lo incluyen en el texto)
+\makeatletter
+\renewcommand{\@makecaption}[2]{\vskip\abovecaptionskip{\small #2\par}\vskip\belowcaptionskip}
+\makeatother

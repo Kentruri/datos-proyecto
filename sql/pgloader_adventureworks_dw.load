@@ -1,0 +1,21 @@
+-- Migración de la bodega AdventureWorksDW2025 (SQL Server) a PostgreSQL con pgloader.
+-- Antes se ejecuta sql/pgloader_preparar_copia.sql en SQL Server: crea la copia AdventureWorksDW2025_pg
+-- con las columnas money convertidas a decimal(19,4), para no perder decimales.
+-- Se ejecuta con la imagen oficial de pgloader en Docker (comando al final).
+-- host.docker.internal = el computador (Mac) visto desde dentro del contenedor.
+
+LOAD DATABASE
+     FROM mssql://sa:AdventureWorks2025!@host.docker.internal:1433/AdventureWorksDW2025_pg
+     INTO postgresql://cloudnonic@host.docker.internal:5432/adventureworks_dw
+
+ WITH include drop, create tables, create indexes, foreign keys,
+      reset sequences, downcase identifiers
+
+ CAST type datetime to timestamp drop typemod
+
+ EXCLUDING TABLE NAMES LIKE 'sysdiagrams' IN SCHEMA 'dbo'
+
+ ALTER SCHEMA 'dbo' RENAME TO 'public';
+
+-- docker run --rm --platform linux/amd64 -v "$PWD/sql:/sql" ghcr.io/dimitri/pgloader:latest \
+--        pgloader /sql/pgloader_adventureworks_dw.load

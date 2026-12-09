@@ -1,0 +1,568 @@
+// AdventureWorksDW2025: 31 tablas, 359 columnas, 44 llaves foráneas.
+// Generado desde el catálogo de SQL Server con scripts/make_dbml.py. Pegar en https://dbdiagram.io/d
+
+Project AdventureWorksDW2025 {
+  database_type: 'SQL Server'
+  Note: 'Modelo dimensional de la bodega de datos de Adventure Works Cycles.'
+}
+
+Table dbo."AdventureWorksDWBuildVersion" [headercolor: #5d6d7e] {
+  "DBVersion" nvarchar(50)
+  "VersionDate" datetime
+}
+
+Table dbo."DatabaseLog" [headercolor: #5d6d7e] {
+  "DatabaseLogID" int [pk, increment, not null]
+  "PostTime" datetime [not null]
+  "DatabaseUser" nvarchar(128) [not null]
+  "Event" nvarchar(128) [not null]
+  "Schema" nvarchar(128)
+  "Object" nvarchar(128)
+  "TSQL" nvarchar(max) [not null]
+  "XmlEvent" xml [not null]
+}
+
+Table dbo."DimAccount" [headercolor: #1a5276] {
+  "AccountKey" int [pk, increment, not null]
+  "ParentAccountKey" int
+  "AccountCodeAlternateKey" int
+  "ParentAccountCodeAlternateKey" int
+  "AccountDescription" nvarchar(50)
+  "AccountType" nvarchar(50)
+  "Operator" nvarchar(50)
+  "CustomMembers" nvarchar(300)
+  "ValueType" nvarchar(50)
+  "CustomMemberOptions" nvarchar(200)
+}
+
+Table dbo."DimCurrency" [headercolor: #1a5276] {
+  "CurrencyKey" int [pk, increment, not null]
+  "CurrencyAlternateKey" nchar(3) [not null]
+  "CurrencyName" nvarchar(50) [not null]
+}
+
+Table dbo."DimCustomer" [headercolor: #1a5276] {
+  "CustomerKey" int [pk, increment, not null]
+  "GeographyKey" int
+  "CustomerAlternateKey" nvarchar(15) [not null]
+  "Title" nvarchar(8)
+  "FirstName" nvarchar(50)
+  "MiddleName" nvarchar(50)
+  "LastName" nvarchar(50)
+  "NameStyle" bit
+  "BirthDate" date
+  "MaritalStatus" nchar(1)
+  "Suffix" nvarchar(10)
+  "Gender" nvarchar(1)
+  "EmailAddress" nvarchar(50)
+  "YearlyIncome" money
+  "TotalChildren" tinyint
+  "NumberChildrenAtHome" tinyint
+  "EnglishEducation" nvarchar(40)
+  "SpanishEducation" nvarchar(40)
+  "FrenchEducation" nvarchar(40)
+  "EnglishOccupation" nvarchar(100)
+  "SpanishOccupation" nvarchar(100)
+  "FrenchOccupation" nvarchar(100)
+  "HouseOwnerFlag" nchar(1)
+  "NumberCarsOwned" tinyint
+  "AddressLine1" nvarchar(120)
+  "AddressLine2" nvarchar(120)
+  "Phone" nvarchar(20)
+  "DateFirstPurchase" date
+  "CommuteDistance" nvarchar(15)
+}
+
+Table dbo."DimDate" [headercolor: #1a5276] {
+  "DateKey" int [pk, not null]
+  "FullDateAlternateKey" date [not null]
+  "DayNumberOfWeek" tinyint [not null]
+  "EnglishDayNameOfWeek" nvarchar(10) [not null]
+  "SpanishDayNameOfWeek" nvarchar(10) [not null]
+  "FrenchDayNameOfWeek" nvarchar(10) [not null]
+  "DayNumberOfMonth" tinyint [not null]
+  "DayNumberOfYear" smallint [not null]
+  "WeekNumberOfYear" tinyint [not null]
+  "EnglishMonthName" nvarchar(10) [not null]
+  "SpanishMonthName" nvarchar(10) [not null]
+  "FrenchMonthName" nvarchar(10) [not null]
+  "MonthNumberOfYear" tinyint [not null]
+  "CalendarQuarter" tinyint [not null]
+  "CalendarYear" smallint [not null]
+  "CalendarSemester" tinyint [not null]
+  "FiscalQuarter" tinyint [not null]
+  "FiscalYear" smallint [not null]
+  "FiscalSemester" tinyint [not null]
+}
+
+Table dbo."DimDepartmentGroup" [headercolor: #1a5276] {
+  "DepartmentGroupKey" int [pk, increment, not null]
+  "ParentDepartmentGroupKey" int
+  "DepartmentGroupName" nvarchar(50)
+}
+
+Table dbo."DimEmployee" [headercolor: #1a5276] {
+  "EmployeeKey" int [pk, increment, not null]
+  "ParentEmployeeKey" int
+  "EmployeeNationalIDAlternateKey" nvarchar(15)
+  "ParentEmployeeNationalIDAlternateKey" nvarchar(15)
+  "SalesTerritoryKey" int
+  "FirstName" nvarchar(50) [not null]
+  "LastName" nvarchar(50) [not null]
+  "MiddleName" nvarchar(50)
+  "NameStyle" bit [not null]
+  "Title" nvarchar(50)
+  "HireDate" date
+  "BirthDate" date
+  "LoginID" nvarchar(256)
+  "EmailAddress" nvarchar(50)
+  "Phone" nvarchar(25)
+  "MaritalStatus" nchar(1)
+  "EmergencyContactName" nvarchar(50)
+  "EmergencyContactPhone" nvarchar(25)
+  "SalariedFlag" bit
+  "Gender" nchar(1)
+  "PayFrequency" tinyint
+  "BaseRate" money
+  "VacationHours" smallint
+  "SickLeaveHours" smallint
+  "CurrentFlag" bit [not null]
+  "SalesPersonFlag" bit [not null]
+  "DepartmentName" nvarchar(50)
+  "StartDate" date
+  "EndDate" date
+  "Status" nvarchar(50)
+  "EmployeePhoto" varbinary(max)
+}
+
+Table dbo."DimGeography" [headercolor: #1a5276] {
+  "GeographyKey" int [pk, increment, not null]
+  "City" nvarchar(30)
+  "StateProvinceCode" nvarchar(3)
+  "StateProvinceName" nvarchar(50)
+  "CountryRegionCode" nvarchar(3)
+  "EnglishCountryRegionName" nvarchar(50)
+  "SpanishCountryRegionName" nvarchar(50)
+  "FrenchCountryRegionName" nvarchar(50)
+  "PostalCode" nvarchar(15)
+  "SalesTerritoryKey" int
+  "IpAddressLocator" nvarchar(15)
+}
+
+Table dbo."DimOrganization" [headercolor: #1a5276] {
+  "OrganizationKey" int [pk, increment, not null]
+  "ParentOrganizationKey" int
+  "PercentageOfOwnership" nvarchar(16)
+  "OrganizationName" nvarchar(50)
+  "CurrencyKey" int
+}
+
+Table dbo."DimProduct" [headercolor: #1a5276] {
+  "ProductKey" int [pk, increment, not null]
+  "ProductAlternateKey" nvarchar(25)
+  "ProductSubcategoryKey" int
+  "WeightUnitMeasureCode" nchar(3)
+  "SizeUnitMeasureCode" nchar(3)
+  "EnglishProductName" nvarchar(50) [not null]
+  "SpanishProductName" nvarchar(50) [not null]
+  "FrenchProductName" nvarchar(50) [not null]
+  "StandardCost" money
+  "FinishedGoodsFlag" bit [not null]
+  "Color" nvarchar(15) [not null]
+  "SafetyStockLevel" smallint
+  "ReorderPoint" smallint
+  "ListPrice" money
+  "Size" nvarchar(50)
+  "SizeRange" nvarchar(50)
+  "Weight" float
+  "DaysToManufacture" int
+  "ProductLine" nchar(2)
+  "DealerPrice" money
+  "Class" nchar(2)
+  "Style" nchar(2)
+  "ModelName" nvarchar(50)
+  "LargePhoto" varbinary(max)
+  "EnglishDescription" nvarchar(400)
+  "FrenchDescription" nvarchar(400)
+  "ChineseDescription" nvarchar(400)
+  "ArabicDescription" nvarchar(400)
+  "HebrewDescription" nvarchar(400)
+  "ThaiDescription" nvarchar(400)
+  "GermanDescription" nvarchar(400)
+  "JapaneseDescription" nvarchar(400)
+  "TurkishDescription" nvarchar(400)
+  "StartDate" datetime
+  "EndDate" datetime
+  "Status" nvarchar(7)
+}
+
+Table dbo."DimProductCategory" [headercolor: #1a5276] {
+  "ProductCategoryKey" int [pk, increment, not null]
+  "ProductCategoryAlternateKey" int
+  "EnglishProductCategoryName" nvarchar(50) [not null]
+  "SpanishProductCategoryName" nvarchar(50) [not null]
+  "FrenchProductCategoryName" nvarchar(50) [not null]
+}
+
+Table dbo."DimProductSubcategory" [headercolor: #1a5276] {
+  "ProductSubcategoryKey" int [pk, increment, not null]
+  "ProductSubcategoryAlternateKey" int
+  "EnglishProductSubcategoryName" nvarchar(50) [not null]
+  "SpanishProductSubcategoryName" nvarchar(50) [not null]
+  "FrenchProductSubcategoryName" nvarchar(50) [not null]
+  "ProductCategoryKey" int
+}
+
+Table dbo."DimPromotion" [headercolor: #1a5276] {
+  "PromotionKey" int [pk, increment, not null]
+  "PromotionAlternateKey" int
+  "EnglishPromotionName" nvarchar(255)
+  "SpanishPromotionName" nvarchar(255)
+  "FrenchPromotionName" nvarchar(255)
+  "DiscountPct" float
+  "EnglishPromotionType" nvarchar(50)
+  "SpanishPromotionType" nvarchar(50)
+  "FrenchPromotionType" nvarchar(50)
+  "EnglishPromotionCategory" nvarchar(50)
+  "SpanishPromotionCategory" nvarchar(50)
+  "FrenchPromotionCategory" nvarchar(50)
+  "StartDate" datetime [not null]
+  "EndDate" datetime
+  "MinQty" int
+  "MaxQty" int
+}
+
+Table dbo."DimReseller" [headercolor: #1a5276] {
+  "ResellerKey" int [pk, increment, not null]
+  "GeographyKey" int
+  "ResellerAlternateKey" nvarchar(15)
+  "Phone" nvarchar(25)
+  "BusinessType" varchar(20) [not null]
+  "ResellerName" nvarchar(50) [not null]
+  "NumberEmployees" int
+  "OrderFrequency" char(1)
+  "OrderMonth" tinyint
+  "FirstOrderYear" int
+  "LastOrderYear" int
+  "ProductLine" nvarchar(50)
+  "AddressLine1" nvarchar(60)
+  "AddressLine2" nvarchar(60)
+  "AnnualSales" money
+  "BankName" nvarchar(50)
+  "MinPaymentType" tinyint
+  "MinPaymentAmount" money
+  "AnnualRevenue" money
+  "YearOpened" int
+}
+
+Table dbo."DimSalesReason" [headercolor: #1a5276] {
+  "SalesReasonKey" int [pk, increment, not null]
+  "SalesReasonAlternateKey" int [not null]
+  "SalesReasonName" nvarchar(50) [not null]
+  "SalesReasonReasonType" nvarchar(50) [not null]
+}
+
+Table dbo."DimSalesTerritory" [headercolor: #1a5276] {
+  "SalesTerritoryKey" int [pk, increment, not null]
+  "SalesTerritoryAlternateKey" int
+  "SalesTerritoryRegion" nvarchar(50) [not null]
+  "SalesTerritoryCountry" nvarchar(50) [not null]
+  "SalesTerritoryGroup" nvarchar(50)
+  "SalesTerritoryImage" varbinary(max)
+}
+
+Table dbo."DimScenario" [headercolor: #1a5276] {
+  "ScenarioKey" int [pk, increment, not null]
+  "ScenarioName" nvarchar(50)
+}
+
+Table dbo."FactAdditionalInternationalProductDescription" [headercolor: #b9770e] {
+  "ProductKey" int [not null]
+  "CultureName" nvarchar(50) [not null]
+  "ProductDescription" nvarchar(max) [not null]
+
+  indexes {
+    ("ProductKey", "CultureName") [pk]
+  }
+}
+
+Table dbo."FactCallCenter" [headercolor: #b9770e] {
+  "FactCallCenterID" int [pk, increment, not null]
+  "DateKey" int [not null]
+  "WageType" nvarchar(15) [not null]
+  "Shift" nvarchar(20) [not null]
+  "LevelOneOperators" smallint [not null]
+  "LevelTwoOperators" smallint [not null]
+  "TotalOperators" smallint [not null]
+  "Calls" int [not null]
+  "AutomaticResponses" int [not null]
+  "Orders" int [not null]
+  "IssuesRaised" smallint [not null]
+  "AverageTimePerIssue" smallint [not null]
+  "ServiceGrade" float [not null]
+  "Date" datetime
+}
+
+Table dbo."FactCurrencyRate" [headercolor: #b9770e] {
+  "CurrencyKey" int [not null]
+  "DateKey" int [not null]
+  "AverageRate" float [not null]
+  "EndOfDayRate" float [not null]
+  "Date" datetime
+
+  indexes {
+    ("CurrencyKey", "DateKey") [pk]
+  }
+}
+
+Table dbo."FactFinance" [headercolor: #b9770e] {
+  "FinanceKey" int [increment, not null]
+  "DateKey" int [not null]
+  "OrganizationKey" int [not null]
+  "DepartmentGroupKey" int [not null]
+  "ScenarioKey" int [not null]
+  "AccountKey" int [not null]
+  "Amount" float [not null]
+  "Date" datetime
+}
+
+Table dbo."FactInternetSales" [headercolor: #b9770e] {
+  "ProductKey" int [not null]
+  "OrderDateKey" int [not null]
+  "DueDateKey" int [not null]
+  "ShipDateKey" int [not null]
+  "CustomerKey" int [not null]
+  "PromotionKey" int [not null]
+  "CurrencyKey" int [not null]
+  "SalesTerritoryKey" int [not null]
+  "SalesOrderNumber" nvarchar(20) [not null]
+  "SalesOrderLineNumber" tinyint [not null]
+  "RevisionNumber" tinyint [not null]
+  "OrderQuantity" smallint [not null]
+  "UnitPrice" money [not null]
+  "ExtendedAmount" money [not null]
+  "UnitPriceDiscountPct" float [not null]
+  "DiscountAmount" float [not null]
+  "ProductStandardCost" money [not null]
+  "TotalProductCost" money [not null]
+  "SalesAmount" money [not null]
+  "TaxAmt" money [not null]
+  "Freight" money [not null]
+  "CarrierTrackingNumber" nvarchar(25)
+  "CustomerPONumber" nvarchar(25)
+  "OrderDate" datetime
+  "DueDate" datetime
+  "ShipDate" datetime
+
+  indexes {
+    ("SalesOrderNumber", "SalesOrderLineNumber") [pk]
+  }
+}
+
+Table dbo."FactInternetSalesReason" [headercolor: #b9770e] {
+  "SalesOrderNumber" nvarchar(20) [not null]
+  "SalesOrderLineNumber" tinyint [not null]
+  "SalesReasonKey" int [not null]
+
+  indexes {
+    ("SalesOrderNumber", "SalesOrderLineNumber", "SalesReasonKey") [pk]
+  }
+}
+
+Table dbo."FactProductInventory" [headercolor: #b9770e] {
+  "ProductKey" int [not null]
+  "DateKey" int [not null]
+  "MovementDate" date [not null]
+  "UnitCost" money [not null]
+  "UnitsIn" int [not null]
+  "UnitsOut" int [not null]
+  "UnitsBalance" int [not null]
+
+  indexes {
+    ("ProductKey", "DateKey") [pk]
+  }
+}
+
+Table dbo."FactResellerSales" [headercolor: #b9770e] {
+  "ProductKey" int [not null]
+  "OrderDateKey" int [not null]
+  "DueDateKey" int [not null]
+  "ShipDateKey" int [not null]
+  "ResellerKey" int [not null]
+  "EmployeeKey" int [not null]
+  "PromotionKey" int [not null]
+  "CurrencyKey" int [not null]
+  "SalesTerritoryKey" int [not null]
+  "SalesOrderNumber" nvarchar(20) [not null]
+  "SalesOrderLineNumber" tinyint [not null]
+  "RevisionNumber" tinyint
+  "OrderQuantity" smallint
+  "UnitPrice" money
+  "ExtendedAmount" money
+  "UnitPriceDiscountPct" float
+  "DiscountAmount" float
+  "ProductStandardCost" money
+  "TotalProductCost" money
+  "SalesAmount" money
+  "TaxAmt" money
+  "Freight" money
+  "CarrierTrackingNumber" nvarchar(25)
+  "CustomerPONumber" nvarchar(25)
+  "OrderDate" datetime
+  "DueDate" datetime
+  "ShipDate" datetime
+
+  indexes {
+    ("SalesOrderNumber", "SalesOrderLineNumber") [pk]
+  }
+}
+
+Table dbo."FactSalesQuota" [headercolor: #b9770e] {
+  "SalesQuotaKey" int [pk, increment, not null]
+  "EmployeeKey" int [not null]
+  "DateKey" int [not null]
+  "CalendarYear" smallint [not null]
+  "CalendarQuarter" tinyint [not null]
+  "SalesAmountQuota" money [not null]
+  "Date" datetime
+}
+
+Table dbo."FactSurveyResponse" [headercolor: #b9770e] {
+  "SurveyResponseKey" int [pk, increment, not null]
+  "DateKey" int [not null]
+  "CustomerKey" int [not null]
+  "ProductCategoryKey" int [not null]
+  "EnglishProductCategoryName" nvarchar(50) [not null]
+  "ProductSubcategoryKey" int [not null]
+  "EnglishProductSubcategoryName" nvarchar(50) [not null]
+  "Date" datetime
+}
+
+Table dbo."NewFactCurrencyRate" [headercolor: #5d6d7e] {
+  "AverageRate" real
+  "CurrencyID" nvarchar(3)
+  "CurrencyDate" date
+  "EndOfDayRate" real
+  "CurrencyKey" int
+  "DateKey" int
+}
+
+Table dbo."ProspectiveBuyer" [headercolor: #5d6d7e] {
+  "ProspectiveBuyerKey" int [pk, increment, not null]
+  "ProspectAlternateKey" nvarchar(15)
+  "FirstName" nvarchar(50)
+  "MiddleName" nvarchar(50)
+  "LastName" nvarchar(50)
+  "BirthDate" datetime
+  "MaritalStatus" nchar(1)
+  "Gender" nvarchar(1)
+  "EmailAddress" nvarchar(50)
+  "YearlyIncome" money
+  "TotalChildren" tinyint
+  "NumberChildrenAtHome" tinyint
+  "Education" nvarchar(40)
+  "Occupation" nvarchar(100)
+  "HouseOwnerFlag" nchar(1)
+  "NumberCarsOwned" tinyint
+  "AddressLine1" nvarchar(120)
+  "AddressLine2" nvarchar(120)
+  "City" nvarchar(30)
+  "StateProvinceCode" nvarchar(3)
+  "PostalCode" nvarchar(15)
+  "Phone" nvarchar(20)
+  "Salutation" nvarchar(8)
+  "Unknown" int
+}
+
+Table dbo."sysdiagrams" [headercolor: #5d6d7e] {
+  "name" nvarchar(128) [not null]
+  "principal_id" int [not null]
+  "diagram_id" int [pk, increment, not null]
+  "version" int
+  "definition" varbinary(max)
+}
+
+Ref "FK_DimAccount_DimAccount": dbo."DimAccount"."ParentAccountKey" > dbo."DimAccount"."AccountKey"
+Ref "FK_DimCustomer_DimGeography": dbo."DimCustomer"."GeographyKey" > dbo."DimGeography"."GeographyKey"
+Ref "FK_DimDepartmentGroup_DimDepartmentGroup": dbo."DimDepartmentGroup"."ParentDepartmentGroupKey" > dbo."DimDepartmentGroup"."DepartmentGroupKey"
+Ref "FK_DimEmployee_DimEmployee": dbo."DimEmployee"."ParentEmployeeKey" > dbo."DimEmployee"."EmployeeKey"
+Ref "FK_DimEmployee_DimSalesTerritory": dbo."DimEmployee"."SalesTerritoryKey" > dbo."DimSalesTerritory"."SalesTerritoryKey"
+Ref "FK_DimGeography_DimSalesTerritory": dbo."DimGeography"."SalesTerritoryKey" > dbo."DimSalesTerritory"."SalesTerritoryKey"
+Ref "FK_DimOrganization_DimCurrency": dbo."DimOrganization"."CurrencyKey" > dbo."DimCurrency"."CurrencyKey"
+Ref "FK_DimOrganization_DimOrganization": dbo."DimOrganization"."ParentOrganizationKey" > dbo."DimOrganization"."OrganizationKey"
+Ref "FK_DimProduct_DimProductSubcategory": dbo."DimProduct"."ProductSubcategoryKey" > dbo."DimProductSubcategory"."ProductSubcategoryKey"
+Ref "FK_DimProductSubcategory_DimProductCategory": dbo."DimProductSubcategory"."ProductCategoryKey" > dbo."DimProductCategory"."ProductCategoryKey"
+Ref "FK_DimReseller_DimGeography": dbo."DimReseller"."GeographyKey" > dbo."DimGeography"."GeographyKey"
+Ref "FK_FactCallCenter_DimDate": dbo."FactCallCenter"."DateKey" > dbo."DimDate"."DateKey"
+Ref "FK_FactCurrencyRate_DimCurrency": dbo."FactCurrencyRate"."CurrencyKey" > dbo."DimCurrency"."CurrencyKey"
+Ref "FK_FactCurrencyRate_DimDate": dbo."FactCurrencyRate"."DateKey" > dbo."DimDate"."DateKey"
+Ref "FK_FactFinance_DimAccount": dbo."FactFinance"."AccountKey" > dbo."DimAccount"."AccountKey"
+Ref "FK_FactFinance_DimDate": dbo."FactFinance"."DateKey" > dbo."DimDate"."DateKey"
+Ref "FK_FactFinance_DimDepartmentGroup": dbo."FactFinance"."DepartmentGroupKey" > dbo."DimDepartmentGroup"."DepartmentGroupKey"
+Ref "FK_FactFinance_DimOrganization": dbo."FactFinance"."OrganizationKey" > dbo."DimOrganization"."OrganizationKey"
+Ref "FK_FactFinance_DimScenario": dbo."FactFinance"."ScenarioKey" > dbo."DimScenario"."ScenarioKey"
+Ref "FK_FactInternetSales_DimCurrency": dbo."FactInternetSales"."CurrencyKey" > dbo."DimCurrency"."CurrencyKey"
+Ref "FK_FactInternetSales_DimCustomer": dbo."FactInternetSales"."CustomerKey" > dbo."DimCustomer"."CustomerKey"
+Ref "FK_FactInternetSales_DimDate": dbo."FactInternetSales"."OrderDateKey" > dbo."DimDate"."DateKey"
+Ref "FK_FactInternetSales_DimDate1": dbo."FactInternetSales"."DueDateKey" > dbo."DimDate"."DateKey"
+Ref "FK_FactInternetSales_DimDate2": dbo."FactInternetSales"."ShipDateKey" > dbo."DimDate"."DateKey"
+Ref "FK_FactInternetSales_DimProduct": dbo."FactInternetSales"."ProductKey" > dbo."DimProduct"."ProductKey"
+Ref "FK_FactInternetSales_DimPromotion": dbo."FactInternetSales"."PromotionKey" > dbo."DimPromotion"."PromotionKey"
+Ref "FK_FactInternetSales_DimSalesTerritory": dbo."FactInternetSales"."SalesTerritoryKey" > dbo."DimSalesTerritory"."SalesTerritoryKey"
+Ref "FK_FactInternetSalesReason_DimSalesReason": dbo."FactInternetSalesReason"."SalesReasonKey" > dbo."DimSalesReason"."SalesReasonKey"
+Ref "FK_FactInternetSalesReason_FactInternetSales": dbo."FactInternetSalesReason".("SalesOrderNumber", "SalesOrderLineNumber") > dbo."FactInternetSales".("SalesOrderNumber", "SalesOrderLineNumber")
+Ref "FK_FactProductInventory_DimDate": dbo."FactProductInventory"."DateKey" > dbo."DimDate"."DateKey"
+Ref "FK_FactProductInventory_DimProduct": dbo."FactProductInventory"."ProductKey" > dbo."DimProduct"."ProductKey"
+Ref "FK_FactResellerSales_DimCurrency": dbo."FactResellerSales"."CurrencyKey" > dbo."DimCurrency"."CurrencyKey"
+Ref "FK_FactResellerSales_DimDate": dbo."FactResellerSales"."OrderDateKey" > dbo."DimDate"."DateKey"
+Ref "FK_FactResellerSales_DimDate1": dbo."FactResellerSales"."DueDateKey" > dbo."DimDate"."DateKey"
+Ref "FK_FactResellerSales_DimDate2": dbo."FactResellerSales"."ShipDateKey" > dbo."DimDate"."DateKey"
+Ref "FK_FactResellerSales_DimEmployee": dbo."FactResellerSales"."EmployeeKey" > dbo."DimEmployee"."EmployeeKey"
+Ref "FK_FactResellerSales_DimProduct": dbo."FactResellerSales"."ProductKey" > dbo."DimProduct"."ProductKey"
+Ref "FK_FactResellerSales_DimPromotion": dbo."FactResellerSales"."PromotionKey" > dbo."DimPromotion"."PromotionKey"
+Ref "FK_FactResellerSales_DimReseller": dbo."FactResellerSales"."ResellerKey" > dbo."DimReseller"."ResellerKey"
+Ref "FK_FactResellerSales_DimSalesTerritory": dbo."FactResellerSales"."SalesTerritoryKey" > dbo."DimSalesTerritory"."SalesTerritoryKey"
+Ref "FK_FactSalesQuota_DimDate": dbo."FactSalesQuota"."DateKey" > dbo."DimDate"."DateKey"
+Ref "FK_FactSalesQuota_DimEmployee": dbo."FactSalesQuota"."EmployeeKey" > dbo."DimEmployee"."EmployeeKey"
+Ref "FK_FactSurveyResponse_CustomerKey": dbo."FactSurveyResponse"."CustomerKey" > dbo."DimCustomer"."CustomerKey"
+Ref "FK_FactSurveyResponse_DateKey": dbo."FactSurveyResponse"."DateKey" > dbo."DimDate"."DateKey"
+
+TableGroup "Otras" {
+  dbo."AdventureWorksDWBuildVersion"
+  dbo."DatabaseLog"
+  dbo."NewFactCurrencyRate"
+  dbo."ProspectiveBuyer"
+  dbo."sysdiagrams"
+}
+
+TableGroup "Dimensiones" {
+  dbo."DimAccount"
+  dbo."DimCurrency"
+  dbo."DimCustomer"
+  dbo."DimDate"
+  dbo."DimDepartmentGroup"
+  dbo."DimEmployee"
+  dbo."DimGeography"
+  dbo."DimOrganization"
+  dbo."DimProduct"
+  dbo."DimProductCategory"
+  dbo."DimProductSubcategory"
+  dbo."DimPromotion"
+  dbo."DimReseller"
+  dbo."DimSalesReason"
+  dbo."DimSalesTerritory"
+  dbo."DimScenario"
+}
+
+TableGroup "Hechos" {
+  dbo."FactAdditionalInternationalProductDescription"
+  dbo."FactCallCenter"
+  dbo."FactCurrencyRate"
+  dbo."FactFinance"
+  dbo."FactInternetSales"
+  dbo."FactInternetSalesReason"
+  dbo."FactProductInventory"
+  dbo."FactResellerSales"
+  dbo."FactSalesQuota"
+  dbo."FactSurveyResponse"
+}

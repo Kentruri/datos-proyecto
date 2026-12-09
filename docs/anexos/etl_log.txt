@@ -1,0 +1,309 @@
+2026-09-27 17:01:14,220 etl            INFO    ========== corrida 20260927_170114: paso 'transform' ==========
+2026-09-27 17:01:15,538 etl.transform  INFO    dimensión dim_date                 1,462 filas x 18 columnas
+2026-09-27 17:01:15,538 etl.transform  INFO    dimensión dim_sales_territory         11 filas x  6 columnas
+2026-09-27 17:01:15,538 etl.transform  INFO    dimensión dim_currency               106 filas x  3 columnas
+2026-09-27 17:01:15,538 etl.transform  INFO    dimensión dim_promotion               17 filas x 10 columnas
+2026-09-27 17:01:15,538 etl.transform  INFO    dimensión dim_sales_reason            11 filas x  4 columnas
+2026-09-27 17:01:15,538 etl.transform  INFO    dimensión dim_product                607 filas x 34 columnas
+2026-09-27 17:01:15,538 etl.transform  INFO    dimensión dim_customer            18,485 filas x 34 columnas
+2026-09-27 17:01:15,538 etl.transform  INFO    dimensión dim_reseller               702 filas x 25 columnas
+2026-09-27 17:01:15,538 etl.transform  INFO    dimensión dim_employee               291 filas x 28 columnas
+2026-09-27 17:01:15,740 etl.transform  INFO    hechos    fact_internet_sales     60,398 filas x 29 columnas
+2026-09-27 17:01:15,740 etl.transform  INFO    hechos    fact_reseller_sales     60,919 filas x 30 columnas
+2026-09-27 17:01:15,740 etl.transform  INFO    hechos    bridge_internet_sales_reason  27,647 filas x  2 columnas
+2026-09-27 17:01:15,740 etl.transform  INFO    control   fact_internet_sales  líneas con product_key desconocido (-1)                                               = 0 (esperado 0)
+2026-09-27 17:01:15,740 etl.transform  INFO    control   fact_internet_sales  líneas con customer_key desconocido (-1)                                              = 0 (esperado 0)
+2026-09-27 17:01:15,740 etl.transform  INFO    control   fact_internet_sales  líneas con promotion_key desconocido (-1)                                             = 0 (esperado 0)
+2026-09-27 17:01:15,740 etl.transform  INFO    control   fact_internet_sales  líneas con currency_key desconocido (-1)                                              = 0 (esperado 0)
+2026-09-27 17:01:15,740 etl.transform  INFO    control   fact_internet_sales  líneas con sales_territory_key desconocido (-1)                                       = 0 (esperado 0)
+2026-09-27 17:01:15,740 etl.transform  INFO    control   fact_internet_sales  líneas con sales_amount ≠ extended_amount - discount_amount (tolerancia 0,01)         = 0 (esperado 0)
+2026-09-27 17:01:15,740 etl.transform  INFO    control   fact_internet_sales  líneas duplicadas (pedido, línea)                                                     = 0 (esperado 0)
+2026-09-27 17:01:15,740 etl.transform  INFO    control   fact_internet_sales  líneas con cantidad <= 0                                                              = 0 (esperado 0)
+2026-09-27 17:01:15,740 etl.transform  INFO    control   fact_reseller_sales  líneas con product_key desconocido (-1)                                               = 0 (esperado 0)
+2026-09-27 17:01:15,740 etl.transform  INFO    control   fact_reseller_sales  líneas con reseller_key desconocido (-1)                                              = 0 (esperado 0)
+2026-09-27 17:01:15,740 etl.transform  INFO    control   fact_reseller_sales  líneas con employee_key desconocido (-1)                                              = 0 (esperado 0)
+2026-09-27 17:01:15,740 etl.transform  INFO    control   fact_reseller_sales  líneas con promotion_key desconocido (-1)                                             = 0 (esperado 0)
+2026-09-27 17:01:15,740 etl.transform  INFO    control   fact_reseller_sales  líneas con currency_key desconocido (-1)                                              = 0 (esperado 0)
+2026-09-27 17:01:15,740 etl.transform  INFO    control   fact_reseller_sales  líneas con sales_territory_key desconocido (-1)                                       = 0 (esperado 0)
+2026-09-27 17:01:15,740 etl.transform  INFO    control   fact_reseller_sales  líneas con sales_amount ≠ extended_amount - discount_amount (tolerancia 0,01)         = 0 (esperado 0)
+2026-09-27 17:01:15,740 etl.transform  INFO    control   fact_reseller_sales  líneas duplicadas (pedido, línea)                                                     = 0 (esperado 0)
+2026-09-27 17:01:15,740 etl.transform  INFO    control   fact_reseller_sales  líneas con cantidad <= 0                                                              = 0 (esperado 0)
+2026-09-27 17:01:15,740 etl.transform  INFO    control   ambas                impuesto prorrateado - impuesto de encabezados (diferencia absoluta)                  = 0.0 (esperado 0)
+2026-09-27 17:01:15,740 etl.transform  INFO    control   ambas                flete prorrateado - flete de encabezados (diferencia absoluta)                        = 0.0 (esperado 0)
+2026-09-27 17:01:15,740 etl.transform  INFO    control   ambas                líneas que usaron versión de producto fuera de su vigencia (respaldo a la más cercana) = 64 (esperado informativo)
+2026-09-27 17:01:48,321 etl            INFO    ========== corrida 20260927_170148: paso 'transform' ==========
+2026-09-27 17:01:48,679 etl.transform  INFO    dimensión dim_date                 1,462 filas x 18 columnas
+2026-09-27 17:01:48,679 etl.transform  INFO    dimensión dim_sales_territory         11 filas x  6 columnas
+2026-09-27 17:01:48,679 etl.transform  INFO    dimensión dim_currency               106 filas x  3 columnas
+2026-09-27 17:01:48,679 etl.transform  INFO    dimensión dim_promotion               17 filas x 10 columnas
+2026-09-27 17:01:48,679 etl.transform  INFO    dimensión dim_sales_reason            11 filas x  4 columnas
+2026-09-27 17:01:48,679 etl.transform  INFO    dimensión dim_product                607 filas x 34 columnas
+2026-09-27 17:01:48,679 etl.transform  INFO    dimensión dim_customer            18,485 filas x 34 columnas
+2026-09-27 17:01:48,679 etl.transform  INFO    dimensión dim_reseller               702 filas x 25 columnas
+2026-09-27 17:01:48,679 etl.transform  INFO    dimensión dim_employee               291 filas x 28 columnas
+2026-09-27 17:01:48,890 etl.transform  INFO    hechos    fact_internet_sales     60,398 filas x 29 columnas
+2026-09-27 17:01:48,890 etl.transform  INFO    hechos    fact_reseller_sales     60,919 filas x 30 columnas
+2026-09-27 17:01:48,890 etl.transform  INFO    hechos    bridge_internet_sales_reason  27,647 filas x  2 columnas
+2026-09-27 17:01:48,890 etl.transform  INFO    control   fact_internet_sales  líneas con product_key desconocido (-1)                                               = 0 (esperado 0)
+2026-09-27 17:01:48,890 etl.transform  INFO    control   fact_internet_sales  líneas con customer_key desconocido (-1)                                              = 0 (esperado 0)
+2026-09-27 17:01:48,890 etl.transform  INFO    control   fact_internet_sales  líneas con promotion_key desconocido (-1)                                             = 0 (esperado 0)
+2026-09-27 17:01:48,890 etl.transform  INFO    control   fact_internet_sales  líneas con currency_key desconocido (-1)                                              = 0 (esperado 0)
+2026-09-27 17:01:48,890 etl.transform  INFO    control   fact_internet_sales  líneas con sales_territory_key desconocido (-1)                                       = 0 (esperado 0)
+2026-09-27 17:01:48,890 etl.transform  INFO    control   fact_internet_sales  líneas con sales_amount ≠ extended_amount - discount_amount (tolerancia 0,01)         = 0 (esperado 0)
+2026-09-27 17:01:48,890 etl.transform  INFO    control   fact_internet_sales  líneas duplicadas (pedido, línea)                                                     = 0 (esperado 0)
+2026-09-27 17:01:48,890 etl.transform  INFO    control   fact_internet_sales  líneas con cantidad <= 0                                                              = 0 (esperado 0)
+2026-09-27 17:01:48,890 etl.transform  INFO    control   fact_reseller_sales  líneas con product_key desconocido (-1)                                               = 0 (esperado 0)
+2026-09-27 17:01:48,890 etl.transform  INFO    control   fact_reseller_sales  líneas con reseller_key desconocido (-1)                                              = 0 (esperado 0)
+2026-09-27 17:01:48,890 etl.transform  INFO    control   fact_reseller_sales  líneas con employee_key desconocido (-1)                                              = 0 (esperado 0)
+2026-09-27 17:01:48,890 etl.transform  INFO    control   fact_reseller_sales  líneas con promotion_key desconocido (-1)                                             = 0 (esperado 0)
+2026-09-27 17:01:48,890 etl.transform  INFO    control   fact_reseller_sales  líneas con currency_key desconocido (-1)                                              = 0 (esperado 0)
+2026-09-27 17:01:48,890 etl.transform  INFO    control   fact_reseller_sales  líneas con sales_territory_key desconocido (-1)                                       = 0 (esperado 0)
+2026-09-27 17:01:48,891 etl.transform  INFO    control   fact_reseller_sales  líneas con sales_amount ≠ extended_amount - discount_amount (tolerancia 0,01)         = 0 (esperado 0)
+2026-09-27 17:01:48,891 etl.transform  INFO    control   fact_reseller_sales  líneas duplicadas (pedido, línea)                                                     = 0 (esperado 0)
+2026-09-27 17:01:48,891 etl.transform  INFO    control   fact_reseller_sales  líneas con cantidad <= 0                                                              = 0 (esperado 0)
+2026-09-27 17:01:48,891 etl.transform  INFO    control   ambas                impuesto prorrateado - impuesto de encabezados (diferencia absoluta)                  = 0.0 (esperado 0)
+2026-09-27 17:01:48,891 etl.transform  INFO    control   ambas                flete prorrateado - flete de encabezados (diferencia absoluta)                        = 0.0 (esperado 0)
+2026-09-27 17:01:48,891 etl.transform  INFO    control   ambas                líneas que usaron versión de producto fuera de su vigencia (respaldo a la más cercana) = 64 (esperado informativo)
+2026-09-27 17:01:48,971 etl            INFO    TRANSFORM terminado: 12 tablas en 0.7 s
+2026-09-27 17:01:48,971 etl            INFO    corrida 20260927_170148 finalizada en 0.7 s
+2026-09-27 17:01:49,273 etl            INFO    ========== corrida 20260927_170149: paso 'load' ==========
+2026-09-27 17:01:49,427 etl.load       INFO    esquema creado desde sql/datamart_schema.sql
+2026-09-27 17:01:49,439 etl.load       ERROR   fallo cargando dim_date: value too long for type character varying(10)
+CONTEXT:  COPY dim_date, line 1, column day_name_es: "Desconocido"
+2026-09-27 17:01:49,746 etl            INFO    ========== corrida 20260927_170149: paso 'validate' ==========
+2026-09-27 17:02:16,024 etl            INFO    ========== corrida 20260927_170216: paso 'load' ==========
+2026-09-27 17:02:16,151 etl.load       INFO    esquema creado desde sql/datamart_schema.sql
+2026-09-27 17:02:16,161 etl.load       INFO    cargada dim_date                           1,462 filas en   0.0 s
+2026-09-27 17:02:16,162 etl.load       INFO    cargada dim_sales_territory                   11 filas en   0.0 s
+2026-09-27 17:02:16,163 etl.load       INFO    cargada dim_currency                         106 filas en   0.0 s
+2026-09-27 17:02:16,168 etl.load       ERROR   fallo cargando dim_promotion: invalid input syntax for type integer: "14.0"
+CONTEXT:  COPY dim_promotion, line 3, column max_qty: "14.0"
+2026-09-27 17:02:16,470 etl            INFO    ========== corrida 20260927_170216: paso 'validate' ==========
+2026-09-27 17:02:47,435 etl            INFO    ========== corrida 20260927_170247: paso 'load' ==========
+2026-09-27 17:02:47,558 etl.load       INFO    esquema creado desde sql/datamart_schema.sql
+2026-09-27 17:02:47,568 etl.load       INFO    cargada dim_date                           1,462 filas en   0.0 s
+2026-09-27 17:02:47,570 etl.load       INFO    cargada dim_sales_territory                   11 filas en   0.0 s
+2026-09-27 17:02:47,571 etl.load       INFO    cargada dim_currency                         106 filas en   0.0 s
+2026-09-27 17:02:47,573 etl.load       INFO    cargada dim_promotion                         17 filas en   0.0 s
+2026-09-27 17:02:47,573 etl.load       INFO    cargada dim_sales_reason                      11 filas en   0.0 s
+2026-09-27 17:02:47,582 etl.load       INFO    cargada dim_product                          607 filas en   0.0 s
+2026-09-27 17:02:47,692 etl.load       ERROR   fallo cargando dim_customer: null value in column "last_name" of relation "dim_customer" violates not-null constraint
+DETAIL:  Failing row contains (-1, -1, null, N/A, null, Desconocido, null, null, null, Desconocido, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null).
+CONTEXT:  COPY dim_customer, line 1: "-1,-1,,N/A,,Desconocido,,,,Desconocido,,,,,,,,,,,,,,,,,,,,,,,,"
+2026-09-27 17:02:47,992 etl            INFO    ========== corrida 20260927_170247: paso 'validate' ==========
+2026-09-27 17:03:02,333 etl            INFO    ========== corrida 20260927_170302: paso 'transform' ==========
+2026-09-27 17:03:02,691 etl.transform  INFO    dimensión dim_date                 1,462 filas x 18 columnas
+2026-09-27 17:03:02,691 etl.transform  INFO    dimensión dim_sales_territory         11 filas x  6 columnas
+2026-09-27 17:03:02,691 etl.transform  INFO    dimensión dim_currency               106 filas x  3 columnas
+2026-09-27 17:03:02,691 etl.transform  INFO    dimensión dim_promotion               17 filas x 10 columnas
+2026-09-27 17:03:02,691 etl.transform  INFO    dimensión dim_sales_reason            11 filas x  4 columnas
+2026-09-27 17:03:02,691 etl.transform  INFO    dimensión dim_product                607 filas x 34 columnas
+2026-09-27 17:03:02,691 etl.transform  INFO    dimensión dim_customer            18,485 filas x 34 columnas
+2026-09-27 17:03:02,691 etl.transform  INFO    dimensión dim_reseller               702 filas x 25 columnas
+2026-09-27 17:03:02,691 etl.transform  INFO    dimensión dim_employee               291 filas x 28 columnas
+2026-09-27 17:03:02,896 etl.transform  INFO    hechos    fact_internet_sales     60,398 filas x 29 columnas
+2026-09-27 17:03:02,896 etl.transform  INFO    hechos    fact_reseller_sales     60,919 filas x 30 columnas
+2026-09-27 17:03:02,896 etl.transform  INFO    hechos    bridge_internet_sales_reason  27,647 filas x  2 columnas
+2026-09-27 17:03:02,896 etl.transform  INFO    control   fact_internet_sales  líneas con product_key desconocido (-1)                                               = 0 (esperado 0)
+2026-09-27 17:03:02,896 etl.transform  INFO    control   fact_internet_sales  líneas con customer_key desconocido (-1)                                              = 0 (esperado 0)
+2026-09-27 17:03:02,896 etl.transform  INFO    control   fact_internet_sales  líneas con promotion_key desconocido (-1)                                             = 0 (esperado 0)
+2026-09-27 17:03:02,896 etl.transform  INFO    control   fact_internet_sales  líneas con currency_key desconocido (-1)                                              = 0 (esperado 0)
+2026-09-27 17:03:02,896 etl.transform  INFO    control   fact_internet_sales  líneas con sales_territory_key desconocido (-1)                                       = 0 (esperado 0)
+2026-09-27 17:03:02,896 etl.transform  INFO    control   fact_internet_sales  líneas con sales_amount ≠ extended_amount - discount_amount (tolerancia 0,01)         = 0 (esperado 0)
+2026-09-27 17:03:02,896 etl.transform  INFO    control   fact_internet_sales  líneas duplicadas (pedido, línea)                                                     = 0 (esperado 0)
+2026-09-27 17:03:02,896 etl.transform  INFO    control   fact_internet_sales  líneas con cantidad <= 0                                                              = 0 (esperado 0)
+2026-09-27 17:03:02,896 etl.transform  INFO    control   fact_reseller_sales  líneas con product_key desconocido (-1)                                               = 0 (esperado 0)
+2026-09-27 17:03:02,896 etl.transform  INFO    control   fact_reseller_sales  líneas con reseller_key desconocido (-1)                                              = 0 (esperado 0)
+2026-09-27 17:03:02,896 etl.transform  INFO    control   fact_reseller_sales  líneas con employee_key desconocido (-1)                                              = 0 (esperado 0)
+2026-09-27 17:03:02,896 etl.transform  INFO    control   fact_reseller_sales  líneas con promotion_key desconocido (-1)                                             = 0 (esperado 0)
+2026-09-27 17:03:02,896 etl.transform  INFO    control   fact_reseller_sales  líneas con currency_key desconocido (-1)                                              = 0 (esperado 0)
+2026-09-27 17:03:02,896 etl.transform  INFO    control   fact_reseller_sales  líneas con sales_territory_key desconocido (-1)                                       = 0 (esperado 0)
+2026-09-27 17:03:02,896 etl.transform  INFO    control   fact_reseller_sales  líneas con sales_amount ≠ extended_amount - discount_amount (tolerancia 0,01)         = 0 (esperado 0)
+2026-09-27 17:03:02,896 etl.transform  INFO    control   fact_reseller_sales  líneas duplicadas (pedido, línea)                                                     = 0 (esperado 0)
+2026-09-27 17:03:02,896 etl.transform  INFO    control   fact_reseller_sales  líneas con cantidad <= 0                                                              = 0 (esperado 0)
+2026-09-27 17:03:02,896 etl.transform  INFO    control   ambas                impuesto prorrateado - impuesto de encabezados (diferencia absoluta)                  = 0.0 (esperado 0)
+2026-09-27 17:03:02,896 etl.transform  INFO    control   ambas                flete prorrateado - flete de encabezados (diferencia absoluta)                        = 0.0 (esperado 0)
+2026-09-27 17:03:02,896 etl.transform  INFO    control   ambas                líneas que usaron versión de producto fuera de su vigencia (respaldo a la más cercana) = 64 (esperado informativo)
+2026-09-27 17:03:02,975 etl            INFO    TRANSFORM terminado: 12 tablas en 0.6 s
+2026-09-27 17:03:02,975 etl            INFO    corrida 20260927_170302 finalizada en 0.6 s
+2026-09-27 17:03:03,278 etl            INFO    ========== corrida 20260927_170303: paso 'load' ==========
+2026-09-27 17:03:03,399 etl.load       INFO    esquema creado desde sql/datamart_schema.sql
+2026-09-27 17:03:03,409 etl.load       INFO    cargada dim_date                           1,462 filas en   0.0 s
+2026-09-27 17:03:03,410 etl.load       INFO    cargada dim_sales_territory                   11 filas en   0.0 s
+2026-09-27 17:03:03,411 etl.load       INFO    cargada dim_currency                         106 filas en   0.0 s
+2026-09-27 17:03:03,412 etl.load       INFO    cargada dim_promotion                         17 filas en   0.0 s
+2026-09-27 17:03:03,413 etl.load       INFO    cargada dim_sales_reason                      11 filas en   0.0 s
+2026-09-27 17:03:03,422 etl.load       INFO    cargada dim_product                          607 filas en   0.0 s
+2026-09-27 17:03:03,615 etl.load       INFO    cargada dim_customer                      18,485 filas en   0.2 s
+2026-09-27 17:03:03,627 etl.load       INFO    cargada dim_reseller                         702 filas en   0.0 s
+2026-09-27 17:03:03,636 etl.load       ERROR   fallo cargando dim_employee: null value in column "last_name" of relation "dim_employee" violates not-null constraint
+DETAIL:  Failing row contains (-1, -1, null, null, Desconocido, null, null, Desconocido, null, null, null, null, null, null, null, null, null, null, null, null, f, null, null, null, null, null, null, null).
+CONTEXT:  COPY dim_employee, line 1: "-1,-1,,,Desconocido,,,Desconocido,,,,,,,,,,,,,False,,,,,,,"
+2026-09-27 17:03:03,938 etl            INFO    ========== corrida 20260927_170303: paso 'validate' ==========
+2026-09-27 17:03:14,828 etl            INFO    ========== corrida 20260927_170314: paso 'transform' ==========
+2026-09-27 17:03:15,169 etl.transform  INFO    dimensión dim_date                 1,462 filas x 18 columnas
+2026-09-27 17:03:15,169 etl.transform  INFO    dimensión dim_sales_territory         11 filas x  6 columnas
+2026-09-27 17:03:15,169 etl.transform  INFO    dimensión dim_currency               106 filas x  3 columnas
+2026-09-27 17:03:15,169 etl.transform  INFO    dimensión dim_promotion               17 filas x 10 columnas
+2026-09-27 17:03:15,169 etl.transform  INFO    dimensión dim_sales_reason            11 filas x  4 columnas
+2026-09-27 17:03:15,169 etl.transform  INFO    dimensión dim_product                607 filas x 34 columnas
+2026-09-27 17:03:15,169 etl.transform  INFO    dimensión dim_customer            18,485 filas x 34 columnas
+2026-09-27 17:03:15,169 etl.transform  INFO    dimensión dim_reseller               702 filas x 25 columnas
+2026-09-27 17:03:15,169 etl.transform  INFO    dimensión dim_employee               291 filas x 28 columnas
+2026-09-27 17:03:15,364 etl.transform  INFO    hechos    fact_internet_sales     60,398 filas x 29 columnas
+2026-09-27 17:03:15,364 etl.transform  INFO    hechos    fact_reseller_sales     60,919 filas x 30 columnas
+2026-09-27 17:03:15,364 etl.transform  INFO    hechos    bridge_internet_sales_reason  27,647 filas x  2 columnas
+2026-09-27 17:03:15,364 etl.transform  INFO    control   fact_internet_sales  líneas con product_key desconocido (-1)                                               = 0 (esperado 0)
+2026-09-27 17:03:15,364 etl.transform  INFO    control   fact_internet_sales  líneas con customer_key desconocido (-1)                                              = 0 (esperado 0)
+2026-09-27 17:03:15,364 etl.transform  INFO    control   fact_internet_sales  líneas con promotion_key desconocido (-1)                                             = 0 (esperado 0)
+2026-09-27 17:03:15,364 etl.transform  INFO    control   fact_internet_sales  líneas con currency_key desconocido (-1)                                              = 0 (esperado 0)
+2026-09-27 17:03:15,364 etl.transform  INFO    control   fact_internet_sales  líneas con sales_territory_key desconocido (-1)                                       = 0 (esperado 0)
+2026-09-27 17:03:15,364 etl.transform  INFO    control   fact_internet_sales  líneas con sales_amount ≠ extended_amount - discount_amount (tolerancia 0,01)         = 0 (esperado 0)
+2026-09-27 17:03:15,364 etl.transform  INFO    control   fact_internet_sales  líneas duplicadas (pedido, línea)                                                     = 0 (esperado 0)
+2026-09-27 17:03:15,364 etl.transform  INFO    control   fact_internet_sales  líneas con cantidad <= 0                                                              = 0 (esperado 0)
+2026-09-27 17:03:15,364 etl.transform  INFO    control   fact_reseller_sales  líneas con product_key desconocido (-1)                                               = 0 (esperado 0)
+2026-09-27 17:03:15,364 etl.transform  INFO    control   fact_reseller_sales  líneas con reseller_key desconocido (-1)                                              = 0 (esperado 0)
+2026-09-27 17:03:15,364 etl.transform  INFO    control   fact_reseller_sales  líneas con employee_key desconocido (-1)                                              = 0 (esperado 0)
+2026-09-27 17:03:15,364 etl.transform  INFO    control   fact_reseller_sales  líneas con promotion_key desconocido (-1)                                             = 0 (esperado 0)
+2026-09-27 17:03:15,364 etl.transform  INFO    control   fact_reseller_sales  líneas con currency_key desconocido (-1)                                              = 0 (esperado 0)
+2026-09-27 17:03:15,364 etl.transform  INFO    control   fact_reseller_sales  líneas con sales_territory_key desconocido (-1)                                       = 0 (esperado 0)
+2026-09-27 17:03:15,364 etl.transform  INFO    control   fact_reseller_sales  líneas con sales_amount ≠ extended_amount - discount_amount (tolerancia 0,01)         = 0 (esperado 0)
+2026-09-27 17:03:15,364 etl.transform  INFO    control   fact_reseller_sales  líneas duplicadas (pedido, línea)                                                     = 0 (esperado 0)
+2026-09-27 17:03:15,364 etl.transform  INFO    control   fact_reseller_sales  líneas con cantidad <= 0                                                              = 0 (esperado 0)
+2026-09-27 17:03:15,364 etl.transform  INFO    control   ambas                impuesto prorrateado - impuesto de encabezados (diferencia absoluta)                  = 0.0 (esperado 0)
+2026-09-27 17:03:15,364 etl.transform  INFO    control   ambas                flete prorrateado - flete de encabezados (diferencia absoluta)                        = 0.0 (esperado 0)
+2026-09-27 17:03:15,364 etl.transform  INFO    control   ambas                líneas que usaron versión de producto fuera de su vigencia (respaldo a la más cercana) = 64 (esperado informativo)
+2026-09-27 17:03:15,446 etl            INFO    TRANSFORM terminado: 12 tablas en 0.6 s
+2026-09-27 17:03:15,446 etl            INFO    corrida 20260927_170314 finalizada en 0.6 s
+2026-09-27 17:03:15,746 etl            INFO    ========== corrida 20260927_170315: paso 'load' ==========
+2026-09-27 17:03:15,886 etl.load       INFO    esquema creado desde sql/datamart_schema.sql
+2026-09-27 17:03:15,896 etl.load       INFO    cargada dim_date                           1,462 filas en   0.0 s
+2026-09-27 17:03:15,897 etl.load       INFO    cargada dim_sales_territory                   11 filas en   0.0 s
+2026-09-27 17:03:15,898 etl.load       INFO    cargada dim_currency                         106 filas en   0.0 s
+2026-09-27 17:03:15,899 etl.load       INFO    cargada dim_promotion                         17 filas en   0.0 s
+2026-09-27 17:03:15,900 etl.load       INFO    cargada dim_sales_reason                      11 filas en   0.0 s
+2026-09-27 17:03:15,909 etl.load       INFO    cargada dim_product                          607 filas en   0.0 s
+2026-09-27 17:03:16,159 etl.load       INFO    cargada dim_customer                      18,485 filas en   0.3 s
+2026-09-27 17:03:16,173 etl.load       INFO    cargada dim_reseller                         702 filas en   0.0 s
+2026-09-27 17:03:16,183 etl.load       INFO    cargada dim_employee                         291 filas en   0.0 s
+2026-09-27 17:03:18,049 etl.load       INFO    cargada fact_internet_sales               60,398 filas en   1.9 s
+2026-09-27 17:03:20,051 etl.load       INFO    cargada fact_reseller_sales               60,919 filas en   2.0 s
+2026-09-27 17:03:20,157 etl.load       INFO    cargada bridge_internet_sales_reason      27,647 filas en   0.1 s
+2026-09-27 17:03:20,481 etl.load       INFO    transacción confirmada (170,656 filas en 12 tablas)
+2026-09-27 17:03:20,481 etl            INFO    LOAD terminado: 170,656 filas en 4.7 s
+2026-09-27 17:03:20,481 etl            INFO    corrida 20260927_170315 finalizada en 4.7 s
+2026-09-27 17:03:20,813 etl            INFO    ========== corrida 20260927_170320: paso 'validate' ==========
+2026-09-27 17:03:21,329 etl            INFO    informe de validación -> docs/anexos/etl_validacion.md (CON DIFERENCIAS)
+2026-09-27 17:03:21,331 etl            INFO    VALIDATE terminado: con diferencias
+2026-09-27 17:03:21,331 etl            INFO    corrida 20260927_170320 finalizada en 0.5 s
+2026-09-27 17:04:04,168 etl            INFO    ========== corrida 20260927_170404: paso 'transform' ==========
+2026-09-27 17:04:04,516 etl.transform  INFO    dimensión dim_date                 1,462 filas x 18 columnas
+2026-09-27 17:04:04,516 etl.transform  INFO    dimensión dim_sales_territory         11 filas x  6 columnas
+2026-09-27 17:04:04,516 etl.transform  INFO    dimensión dim_currency               106 filas x  3 columnas
+2026-09-27 17:04:04,516 etl.transform  INFO    dimensión dim_promotion               17 filas x 10 columnas
+2026-09-27 17:04:04,516 etl.transform  INFO    dimensión dim_sales_reason            11 filas x  4 columnas
+2026-09-27 17:04:04,516 etl.transform  INFO    dimensión dim_product                607 filas x 34 columnas
+2026-09-27 17:04:04,516 etl.transform  INFO    dimensión dim_customer            18,485 filas x 34 columnas
+2026-09-27 17:04:04,516 etl.transform  INFO    dimensión dim_reseller               702 filas x 25 columnas
+2026-09-27 17:04:04,516 etl.transform  INFO    dimensión dim_employee               291 filas x 28 columnas
+2026-09-27 17:04:04,711 etl.transform  INFO    hechos    fact_internet_sales     60,398 filas x 29 columnas
+2026-09-27 17:04:04,711 etl.transform  INFO    hechos    fact_reseller_sales     60,919 filas x 30 columnas
+2026-09-27 17:04:04,711 etl.transform  INFO    hechos    bridge_internet_sales_reason  27,647 filas x  2 columnas
+2026-09-27 17:04:04,711 etl.transform  INFO    control   fact_internet_sales  líneas con product_key desconocido (-1)                                               = 0 (esperado 0)
+2026-09-27 17:04:04,711 etl.transform  INFO    control   fact_internet_sales  líneas con customer_key desconocido (-1)                                              = 0 (esperado 0)
+2026-09-27 17:04:04,711 etl.transform  INFO    control   fact_internet_sales  líneas con promotion_key desconocido (-1)                                             = 0 (esperado 0)
+2026-09-27 17:04:04,711 etl.transform  INFO    control   fact_internet_sales  líneas con currency_key desconocido (-1)                                              = 0 (esperado 0)
+2026-09-27 17:04:04,711 etl.transform  INFO    control   fact_internet_sales  líneas con sales_territory_key desconocido (-1)                                       = 0 (esperado 0)
+2026-09-27 17:04:04,711 etl.transform  INFO    control   fact_internet_sales  líneas con sales_amount ≠ extended_amount - discount_amount (tolerancia 0,01)         = 0 (esperado 0)
+2026-09-27 17:04:04,711 etl.transform  INFO    control   fact_internet_sales  líneas duplicadas (pedido, línea)                                                     = 0 (esperado 0)
+2026-09-27 17:04:04,711 etl.transform  INFO    control   fact_internet_sales  líneas con cantidad <= 0                                                              = 0 (esperado 0)
+2026-09-27 17:04:04,711 etl.transform  INFO    control   fact_reseller_sales  líneas con product_key desconocido (-1)                                               = 0 (esperado 0)
+2026-09-27 17:04:04,711 etl.transform  INFO    control   fact_reseller_sales  líneas con reseller_key desconocido (-1)                                              = 0 (esperado 0)
+2026-09-27 17:04:04,711 etl.transform  INFO    control   fact_reseller_sales  líneas con employee_key desconocido (-1)                                              = 0 (esperado 0)
+2026-09-27 17:04:04,711 etl.transform  INFO    control   fact_reseller_sales  líneas con promotion_key desconocido (-1)                                             = 0 (esperado 0)
+2026-09-27 17:04:04,711 etl.transform  INFO    control   fact_reseller_sales  líneas con currency_key desconocido (-1)                                              = 0 (esperado 0)
+2026-09-27 17:04:04,711 etl.transform  INFO    control   fact_reseller_sales  líneas con sales_territory_key desconocido (-1)                                       = 0 (esperado 0)
+2026-09-27 17:04:04,711 etl.transform  INFO    control   fact_reseller_sales  líneas con sales_amount ≠ extended_amount - discount_amount (tolerancia 0,01)         = 0 (esperado 0)
+2026-09-27 17:04:04,711 etl.transform  INFO    control   fact_reseller_sales  líneas duplicadas (pedido, línea)                                                     = 0 (esperado 0)
+2026-09-27 17:04:04,711 etl.transform  INFO    control   fact_reseller_sales  líneas con cantidad <= 0                                                              = 0 (esperado 0)
+2026-09-27 17:04:04,711 etl.transform  INFO    control   ambas                impuesto prorrateado - impuesto de encabezados (diferencia absoluta)                  = 0.0 (esperado 0)
+2026-09-27 17:04:04,711 etl.transform  INFO    control   ambas                flete prorrateado - flete de encabezados (diferencia absoluta)                        = 0.0 (esperado 0)
+2026-09-27 17:04:04,711 etl.transform  INFO    control   ambas                líneas que usaron versión de producto fuera de su vigencia (respaldo a la más cercana) = 64 (esperado informativo)
+2026-09-27 17:04:04,791 etl            INFO    TRANSFORM terminado: 12 tablas en 0.6 s
+2026-09-27 17:04:04,791 etl            INFO    corrida 20260927_170404 finalizada en 0.6 s
+2026-09-27 17:04:05,090 etl            INFO    ========== corrida 20260927_170405: paso 'validate' ==========
+2026-09-27 17:04:05,544 etl            INFO    informe de validación -> docs/anexos/etl_validacion.md (CON DIFERENCIAS)
+2026-09-27 17:04:05,546 etl            INFO    VALIDATE terminado: con diferencias
+2026-09-27 17:04:05,547 etl            INFO    corrida 20260927_170405 finalizada en 0.5 s
+2026-09-27 17:04:23,496 etl            INFO    ========== corrida 20260927_170423: paso 'validate' ==========
+2026-09-27 17:04:24,028 etl            INFO    informe de validación -> docs/anexos/etl_validacion.md (OK)
+2026-09-27 17:04:24,030 etl            INFO    VALIDATE terminado: OK
+2026-09-27 17:04:24,030 etl            INFO    corrida 20260927_170423 finalizada en 0.5 s
+2026-09-27 17:26:30,396 etl            INFO    ========== corrida 20260927_172630: paso 'all' ==========
+2026-09-27 17:26:30,602 etl.extract    INFO    extraído sales_territory               10 filas x  5 columnas -> data/staging/sales_territory.parquet
+2026-09-27 17:26:30,605 etl.extract    INFO    extraído currency                     105 filas x  2 columnas -> data/staging/currency.parquet
+2026-09-27 17:26:30,609 etl.extract    INFO    extraído special_offer                 16 filas x  9 columnas -> data/staging/special_offer.parquet
+2026-09-27 17:26:30,612 etl.extract    INFO    extraído sales_reason                  10 filas x  3 columnas -> data/staging/sales_reason.parquet
+2026-09-27 17:26:30,627 etl.extract    INFO    extraído product                      504 filas x 25 columnas -> data/staging/product.parquet
+2026-09-27 17:26:30,631 etl.extract    INFO    extraído product_price_history        395 filas x  5 columnas -> data/staging/product_price_history.parquet
+2026-09-27 17:26:31,323 etl.extract    INFO    extraído customer                  18,484 filas x 21 columnas -> data/staging/customer.parquet
+2026-09-27 17:26:31,368 etl.extract    INFO    extraído reseller                     701 filas x 15 columnas -> data/staging/reseller.parquet
+2026-09-27 17:26:31,382 etl.extract    INFO    extraído employee                     290 filas x 26 columnas -> data/staging/employee.parquet
+2026-09-27 17:26:32,968 etl.extract    INFO    extraído sales_order              121,317 filas x 28 columnas -> data/staging/sales_order.parquet
+2026-09-27 17:26:33,005 etl.extract    INFO    extraído sales_order_reason        27,647 filas x  2 columnas -> data/staging/sales_order_reason.parquet
+2026-09-27 17:26:33,005 etl            INFO    EXTRACT terminado: 169,479 filas de 11 fuentes en 2.6 s
+2026-09-27 17:26:33,376 etl.transform  INFO    dimensión dim_date                 1,462 filas x 18 columnas
+2026-09-27 17:26:33,376 etl.transform  INFO    dimensión dim_sales_territory         11 filas x  6 columnas
+2026-09-27 17:26:33,376 etl.transform  INFO    dimensión dim_currency               106 filas x  3 columnas
+2026-09-27 17:26:33,377 etl.transform  INFO    dimensión dim_promotion               17 filas x 10 columnas
+2026-09-27 17:26:33,377 etl.transform  INFO    dimensión dim_sales_reason            11 filas x  4 columnas
+2026-09-27 17:26:33,377 etl.transform  INFO    dimensión dim_product                607 filas x 34 columnas
+2026-09-27 17:26:33,377 etl.transform  INFO    dimensión dim_customer            18,485 filas x 34 columnas
+2026-09-27 17:26:33,377 etl.transform  INFO    dimensión dim_reseller               702 filas x 25 columnas
+2026-09-27 17:26:33,377 etl.transform  INFO    dimensión dim_employee               291 filas x 28 columnas
+2026-09-27 17:26:33,578 etl.transform  INFO    hechos    fact_internet_sales     60,398 filas x 29 columnas
+2026-09-27 17:26:33,578 etl.transform  INFO    hechos    fact_reseller_sales     60,919 filas x 30 columnas
+2026-09-27 17:26:33,578 etl.transform  INFO    hechos    bridge_internet_sales_reason  27,647 filas x  2 columnas
+2026-09-27 17:26:33,578 etl.transform  INFO    control   fact_internet_sales  líneas con product_key desconocido (-1)                                               = 0 (esperado 0)
+2026-09-27 17:26:33,578 etl.transform  INFO    control   fact_internet_sales  líneas con customer_key desconocido (-1)                                              = 0 (esperado 0)
+2026-09-27 17:26:33,578 etl.transform  INFO    control   fact_internet_sales  líneas con promotion_key desconocido (-1)                                             = 0 (esperado 0)
+2026-09-27 17:26:33,578 etl.transform  INFO    control   fact_internet_sales  líneas con currency_key desconocido (-1)                                              = 0 (esperado 0)
+2026-09-27 17:26:33,578 etl.transform  INFO    control   fact_internet_sales  líneas con sales_territory_key desconocido (-1)                                       = 0 (esperado 0)
+2026-09-27 17:26:33,578 etl.transform  INFO    control   fact_internet_sales  líneas con sales_amount ≠ extended_amount - discount_amount (tolerancia 0,01)         = 0 (esperado 0)
+2026-09-27 17:26:33,578 etl.transform  INFO    control   fact_internet_sales  líneas duplicadas (pedido, línea)                                                     = 0 (esperado 0)
+2026-09-27 17:26:33,578 etl.transform  INFO    control   fact_internet_sales  líneas con cantidad <= 0                                                              = 0 (esperado 0)
+2026-09-27 17:26:33,578 etl.transform  INFO    control   fact_reseller_sales  líneas con product_key desconocido (-1)                                               = 0 (esperado 0)
+2026-09-27 17:26:33,578 etl.transform  INFO    control   fact_reseller_sales  líneas con reseller_key desconocido (-1)                                              = 0 (esperado 0)
+2026-09-27 17:26:33,578 etl.transform  INFO    control   fact_reseller_sales  líneas con employee_key desconocido (-1)                                              = 0 (esperado 0)
+2026-09-27 17:26:33,578 etl.transform  INFO    control   fact_reseller_sales  líneas con promotion_key desconocido (-1)                                             = 0 (esperado 0)
+2026-09-27 17:26:33,578 etl.transform  INFO    control   fact_reseller_sales  líneas con currency_key desconocido (-1)                                              = 0 (esperado 0)
+2026-09-27 17:26:33,578 etl.transform  INFO    control   fact_reseller_sales  líneas con sales_territory_key desconocido (-1)                                       = 0 (esperado 0)
+2026-09-27 17:26:33,578 etl.transform  INFO    control   fact_reseller_sales  líneas con sales_amount ≠ extended_amount - discount_amount (tolerancia 0,01)         = 0 (esperado 0)
+2026-09-27 17:26:33,578 etl.transform  INFO    control   fact_reseller_sales  líneas duplicadas (pedido, línea)                                                     = 0 (esperado 0)
+2026-09-27 17:26:33,578 etl.transform  INFO    control   fact_reseller_sales  líneas con cantidad <= 0                                                              = 0 (esperado 0)
+2026-09-27 17:26:33,578 etl.transform  INFO    control   ambas                impuesto prorrateado - impuesto de encabezados (diferencia absoluta)                  = 0.0 (esperado 0)
+2026-09-27 17:26:33,578 etl.transform  INFO    control   ambas                flete prorrateado - flete de encabezados (diferencia absoluta)                        = 0.0 (esperado 0)
+2026-09-27 17:26:33,578 etl.transform  INFO    control   ambas                líneas que usaron versión de producto fuera de su vigencia (respaldo a la más cercana) = 64 (esperado informativo)
+2026-09-27 17:26:33,663 etl            INFO    TRANSFORM terminado: 12 tablas en 0.7 s
+2026-09-27 17:26:33,761 etl.load       INFO    esquema creado desde sql/datamart_schema.sql
+2026-09-27 17:26:33,769 etl.load       INFO    cargada dim_date                           1,462 filas en   0.0 s
+2026-09-27 17:26:33,770 etl.load       INFO    cargada dim_sales_territory                   11 filas en   0.0 s
+2026-09-27 17:26:33,770 etl.load       INFO    cargada dim_currency                         106 filas en   0.0 s
+2026-09-27 17:26:33,772 etl.load       INFO    cargada dim_promotion                         17 filas en   0.0 s
+2026-09-27 17:26:33,772 etl.load       INFO    cargada dim_sales_reason                      11 filas en   0.0 s
+2026-09-27 17:26:33,780 etl.load       INFO    cargada dim_product                          607 filas en   0.0 s
+2026-09-27 17:26:33,992 etl.load       INFO    cargada dim_customer                      18,485 filas en   0.2 s
+2026-09-27 17:26:34,004 etl.load       INFO    cargada dim_reseller                         702 filas en   0.0 s
+2026-09-27 17:26:34,010 etl.load       INFO    cargada dim_employee                         291 filas en   0.0 s
+2026-09-27 17:26:35,707 etl.load       INFO    cargada fact_internet_sales               60,398 filas en   1.7 s
+2026-09-27 17:26:37,696 etl.load       INFO    cargada fact_reseller_sales               60,919 filas en   2.0 s
+2026-09-27 17:26:37,787 etl.load       INFO    cargada bridge_internet_sales_reason      27,647 filas en   0.1 s
+2026-09-27 17:26:38,165 etl.load       INFO    transacción confirmada (170,656 filas en 12 tablas)
+2026-09-27 17:26:38,165 etl            INFO    LOAD terminado: 170,656 filas en 4.5 s
+2026-09-27 17:26:38,493 etl            INFO    informe de validación -> docs/anexos/etl_validacion.md (OK)
+2026-09-27 17:26:38,495 etl            INFO    VALIDATE terminado: OK
+2026-09-27 17:26:38,495 etl            INFO    corrida 20260927_172630 finalizada en 8.1 s
+2026-10-25 10:58:04,905 etl            INFO    ========== corrida 20261025_105804: paso 'validate' ==========
+2026-10-25 10:58:05,918 etl            INFO    informe de validación -> docs/anexos/etl_validacion.md (OK)
+2026-10-25 10:58:05,923 etl            INFO    VALIDATE terminado: OK
+2026-10-25 10:58:05,923 etl            INFO    corrida 20261025_105804 finalizada en 1.0 s
