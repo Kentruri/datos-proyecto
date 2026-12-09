@@ -85,6 +85,12 @@ def validate(run_id: str, checks: list[dict] | None) -> bool:
     except Exception as exc:  # noqa: BLE001
         log.warning("no se pudo comparar con la DW oficial: %s", exc)
 
+    # 5. columnas de control: filas en cada tabla vs filas registradas en la bitácora etl_run_log
+    pc.execute("SELECT object_name, rows_affected FROM etl_run_log WHERE step = 'load' AND "
+               "run_id = (SELECT max(run_id) FROM etl_run_log WHERE step = 'load')")
+    bitacora = dict(pc.fetchall())
+    _LAST.update(rows=rows, counts=counts, bitacora=bitacora)
+
     ok_all = all(r["ok"] for r in rows) and all(str(c["esperado"]) != "0" or float(c["valor"]) == 0 for c in (checks or []))
     lines = [f"# Validación del ETL (corrida {run_id})", "",
              f"Fecha: {datetime.now():%Y-%m-%d %H:%M} · Resultado global: **{'OK' if ok_all else 'CON DIFERENCIAS'}**", "",
@@ -114,6 +120,67 @@ def validate(run_id: str, checks: list[dict] | None) -> bool:
                     (run_id, sum(counts.values()), "OK" if ok_all else "DIFF", str(REPORT.relative_to(ROOT))))
     pg.close(); ms.close()
     return ok_all
+
+
+# ----------------------------------------------------------------------------
+# resumen visual de la validación (terminal)
+# ----------------------------------------------------------------------------
+_LAST: dict = {}
+LABELS = {"líneas de pedido": "líneas de pedido", "pedidos distintos": "pedidos", "cantidad total": "unidades vendidas",
+          "ventas (SUM LineTotal vs SUM sales_amount)": "ventas $",
+          "ventas (SUM SubTotal vs SUM extended-discount)": "ventas $ (vs subtotal)",
+          "impuesto (encabezados vs prorrateado)": "impuesto $",
+          "flete (encabezados vs prorrateado)": "flete $"}
+
+
+def _fmt(v) -> str:
+    if isinstance(v, float):
+        return f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+    return f"{int(v):,}".replace(",", ".")
+
+
+def print_summary(elapsed: float) -> None:
+    if not _LAST:
+        return
+    tty = sys.stdout.isatty()
+    G, R, B, D, X = (("\033[32m", "\033[31m", "\033[1m", "\033[2m", "\033[0m") if tty else ("",) * 5)
+    ok_mark, bad_mark = f"{G}✔ OK{X}", f"{R}✘ DIF{X}"
+    W = (38, 16, 16, 6)
+    line = lambda l, m, r: "  " + l + m.join("─" * (w + 2) for w in W) + r
+    def row(a, b, c, d, bold=False):
+        a = f"{B}{a:<{W[0]}}{X}" if bold else f"{a:<{W[0]}}"
+        return f"  │ {a} │ {b:>{W[1]}} │ {c:>{W[2]}} │ {d:<{W[3]}} │"
+
+    rows, counts, bit = _LAST["rows"], _LAST["counts"], _LAST["bitacora"]
+    out = ["", f"  {B}VALIDACIÓN DEL ETL{X}   SQL Server (origen)  vs  aw_datamart (destino)", line("┌", "┬", "┐"),
+           row("Control", "SQL Server", "Datamart", "", bold=True), line("├", "┼", "┤")]
+    n_ok = n = 0
+    for canal, grupo in (("Internet", "Internet Sales"), ("Revendedores", "Reseller Sales")):
+        for r in (r for r in rows if r["grupo"] == grupo):
+            num = (lambda v: _fmt(int(v))) if r["control"] == "cantidad total" else _fmt
+            out.append(row(f"{canal} · {LABELS.get(r['control'], r['control'])}", num(r["oltp"]), num(r["datamart"]),
+                           ok_mark if r["ok"] else bad_mark))
+            n += 1; n_ok += r["ok"]
+        out.append(line("├", "┼", "┤"))
+    integ = [r for r in rows if r["grupo"] not in ("Internet Sales", "Reseller Sales")]
+    for label, sub in (("ventas con llave desconocida (-1)", [r for r in integ if "-1" in r["control"]]),
+                       ("motivos de compra sin pedido", [r for r in integ if "-1" not in r["control"]])):
+        ok = all(r["ok"] for r in sub)
+        out.append(row(label, "0", _fmt(sum(int(r["datamart"]) for r in sub)), ok_mark if ok else bad_mark))
+        n += 1; n_ok += ok
+    out.append(line("├", "┼", "┤"))
+    out.append(row("Columnas de control vs bitácora", "Bitácora", "Tablas", "", bold=True))
+    for t, c in counts.items():
+        ok = bit.get(t) == c
+        out.append(row(f"  {t}", _fmt(bit.get(t, 0)), _fmt(c), ok_mark if ok else bad_mark))
+        n += 1; n_ok += ok
+    out.append(line("└", "┴", "┘"))
+    all_ok = n_ok == n
+    res = f"{G}{B}✔ {n_ok} de {n} controles OK{X}" if all_ok else f"{R}{B}✘ {n - n_ok} de {n} controles con diferencias{X}"
+    secs = f"{elapsed:.1f}".replace(".", ",")
+    out += [f"  Resultado: {res}   {D}·  {_fmt(sum(counts.values()))} filas en {len(counts)} tablas  ·  {secs} s{X}",
+            f"  {D}Detalle: {REPORT.relative_to(ROOT)}{X}", ""]
+    print("\n".join(out), flush=True)
 
 
 # ----------------------------------------------------------------------------
@@ -153,6 +220,7 @@ def main(argv=None):
         ok = validate(run_id, checks)
         log.info("VALIDATE terminado: %s", "OK" if ok else "con diferencias")
     log.info("corrida %s finalizada en %.1f s", run_id, time.time() - t0)
+    print_summary(time.time() - t0)
 
 
 if __name__ == "__main__":
