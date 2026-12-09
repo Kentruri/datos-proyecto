@@ -3,7 +3,7 @@
 PY=.venv/bin/python
 SHELL:=/bin/bash
 
-.PHONY: setup sqlserver restore metadata migrate etl etl-limpio datamart-diagrams dashboard test docs all
+.PHONY: setup sqlserver restore metadata migrate etl etl-limpio powerbi datamart-diagrams dashboard test docs all
 
 setup:                     ## entorno virtual y dependencias
 	python3 -m venv .venv && $(PY) -m pip install -q -r requirements.txt
@@ -40,6 +40,9 @@ etl-limpio:                ## demo: borra la bodega aw_datamart y la llena desde
 	@$(MAKE) --no-print-directory etl
 	@echo "== 3. La bodega quedó llena =="
 	@psql -h localhost -d aw_datamart -q -f sql/demo_bodega.sql
+
+powerbi:                   ## exporta la bodega cargada por el ETL a powerbi/aw_datamart_powerbi.xlsx
+	$(PY) -m etl.export_powerbi
 
 datamart-diagrams: etl     ## diagramas y diccionario del datamart
 	$(PY) scripts/extract_pg_schema.py aw_datamart && $(PY) scripts/make_diagrams.py dm
